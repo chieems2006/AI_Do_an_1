@@ -1,0 +1,70 @@
+{
+ "db": "msa.sqlite",
+ "n_products": 4813,
+ "by_source": {
+  "fpi": 4385,
+  "vimrhp": 428
+ },
+ "by_source_type": {
+  "fpi/accessory": 700,
+  "fpi/clothing": 2000,
+  "fpi/footwear": 1400,
+  "fpi/headwear": 285,
+  "vimrhp/accessory": 12,
+  "vimrhp/clothing": 174,
+  "vimrhp/footwear": 170,
+  "vimrhp/headwear": 5,
+  "vimrhp/out_of_scope": 67
+ },
+ "n_reviews": 9317,
+ "n_reviews_active": 9317,
+ "products_with_reviews": {
+  "fpi": 0,
+  "vimrhp": 428
+ },
+ "vimrhp": {
+  "with_image": 428,
+  "out_of_scope": 67,
+  "color_inferred_from_title": {
+   "unknown": 375,
+   "multi": 20,
+   "white": 12,
+   "black": 9,
+   "yellow": 7,
+   "purple": 1,
+   "pink": 1,
+   "blue": 1,
+   "grey": 1,
+   "red": 1
+  },
+  "gender_inferred": {
+   "Women": 228,
+   "Unisex": 121,
+   "Men": 79
+  }
+ },
+ "fpi_color_dist": {
+  "black": 1070,
+  "blue": 752,
+  "white": 585,
+  "brown": 429,
+  "grey": 356,
+  "red": 324,
+  "green": 244,
+  "purple": 173,
+  "pink": 165,
+  "yellow": 126,
+  "beige": 92,
+  "orange": 44,
+  "multi": 25
+ },
+ "author_name_vimrhp": "Khách hàng Shopee (ẩn danh)",
+ "author_name_reason": "ViMRHP Fashion không có trường tên người review (chỉ UserId, Anonymous)",
+ "inputs": {
+  "fpi": "data/build/catalog_clean.parquet (03_clean.py)",
+  "vimrhp": "vimrhp_fashion_products.jsonl",
+  "taxonomy": "01_Trung/data/vimrhp_taxonomy_v1.csv"
+ },
+ "elapsed_s": 0.98,
+ "command": "python scripts/build_catalog.py --force"
+}

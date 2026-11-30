@@ -1,0 +1,22 @@
+{
+ "model": "dinov2_s",
+ "opset": 17,
+ "export_s": 1.9,
+ "quantize_s": 3.3,
+ "size_mb": {
+  "fp32": 84.3,
+  "int8": 23.1
+ },
+ "cosine_vs_torch_16_images": {
+  "fp32": {
+   "min": 1.0,
+   "mean": 1.0
+  },
+  "int8": {
+   "min": 0.8877,
+   "mean": 0.94848
+  }
+ },
+ "quantization": "onnxruntime quantize_dynamic, weight QInt8",
+ "command": "python scripts/export_onnx.py --model dinov2_s"
+}

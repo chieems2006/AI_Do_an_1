@@ -1,0 +1,169 @@
+{
+ "n_reviews_corpus": 9317,
+ "n_questions_answerable": 209,
+ "split_counts": {
+  "val": 95,
+  "test": 114
+ },
+ "eval_file": "03_Chien/eval/eval_qa.jsonl (gốc, không sửa)",
+ "label": "[Thật–tổng hợp] [Chưa người duyệt]",
+ "threads": 2,
+ "encode": {
+  "e5_small": {
+   "model": "intfloat/multilingual-e5-small",
+   "dim": 384,
+   "load_s": 15.85,
+   "passage_ms_per_review_500": 44.12,
+   "query_ms_p50": 31.76,
+   "query_ms_p95": 39.79,
+   "full_corpus_encode_s": 350.2,
+   "full_corpus_from_cache": false,
+   "needs_word_segmentation": false
+  },
+  "bkai_vi": {
+   "model": "bkai-foundation-models/vietnamese-bi-encoder",
+   "dim": 768,
+   "load_s": 0.69,
+   "passage_ms_per_review_500": 123.88,
+   "query_ms_p50": 88.97,
+   "query_ms_p95": 108.67,
+   "full_corpus_encode_s": 891.2,
+   "full_corpus_from_cache": false,
+   "needs_word_segmentation": true
+  }
+ },
+ "configs": {
+  "bm25": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.3368,
+    "hit@5": 0.8632,
+    "mrr@10": 0.5409
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.6228,
+    "hit@5": 0.8947,
+    "mrr@10": 0.7372
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.4928,
+    "hit@5": 0.8804,
+    "mrr@10": 0.648
+   },
+   "search_ms_mean_100q": 0.13
+  },
+  "tfidf_char": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.3368,
+    "hit@5": 0.8526,
+    "mrr@10": 0.544
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.5439,
+    "hit@5": 0.9035,
+    "mrr@10": 0.6913
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.4498,
+    "hit@5": 0.8804,
+    "mrr@10": 0.6243
+   },
+   "search_ms_mean_100q": 0.99
+  },
+  "dense_e5_small": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.3368,
+    "hit@5": 0.7895,
+    "mrr@10": 0.5315
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.4298,
+    "hit@5": 0.8158,
+    "mrr@10": 0.606
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.3876,
+    "hit@5": 0.8038,
+    "mrr@10": 0.5722
+   },
+   "search_ms_mean_100q": 37.16
+  },
+  "hybrid_bm25_e5_small": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.3579,
+    "hit@5": 0.8421,
+    "mrr@10": 0.5711
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.614,
+    "hit@5": 0.8947,
+    "mrr@10": 0.7346
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.4976,
+    "hit@5": 0.8708,
+    "mrr@10": 0.6603
+   },
+   "search_ms_mean_100q": 36.43
+  },
+  "dense_bkai_vi": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.3895,
+    "hit@5": 0.8421,
+    "mrr@10": 0.5747
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.4123,
+    "hit@5": 0.8509,
+    "mrr@10": 0.5896
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.4019,
+    "hit@5": 0.8469,
+    "mrr@10": 0.5828
+   },
+   "search_ms_mean_100q": 78.94
+  },
+  "hybrid_bm25_bkai_vi": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.4632,
+    "hit@5": 0.8211,
+    "mrr@10": 0.6335
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.5965,
+    "hit@5": 0.8772,
+    "mrr@10": 0.7144
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.5359,
+    "hit@5": 0.8517,
+    "mrr@10": 0.6776
+   },
+   "search_ms_mean_100q": 95.17
+  }
+ },
+ "selection_rule": "hybrid có Hit@5 val cao nhất → MRR@10 val → mã hoá nhanh hơn",
+ "selected": {
+  "config": "hybrid_bm25_e5_small",
+  "model_key": "e5_small"
+ },
+ "command": "python eval/eval_retrieval.py"
+}

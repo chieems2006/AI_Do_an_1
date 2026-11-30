@@ -1,0 +1,12 @@
+# Cấu hình Streamlit cho demo (đọc khi chạy `streamlit run app/main.py` ở thư mục gốc dự án).
+[server]
+# Chỉ mở trên máy này; muốn cho máy khác trong LAN truy cập thì chạy thêm --server.address 0.0.0.0
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

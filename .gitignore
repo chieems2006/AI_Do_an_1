@@ -36,3 +36,9 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Dữ liệu sinh ra cho app Streamlit (SQLite, Chroma, ảnh ViMRHP, index hợp nhất) – tái tạo bằng scripts/build_*.py
+MSA/MSA_DoAn1_HoanChinh/data/
+
+# Log request của app Streamlit (logs/requests.jsonl)
+MSA/MSA_DoAn1_HoanChinh/logs/

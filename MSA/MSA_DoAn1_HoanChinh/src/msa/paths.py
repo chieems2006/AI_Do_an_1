@@ -18,6 +18,45 @@ KHOA = PROJECT_ROOT / "04_Khoa"
 HOANG = PROJECT_ROOT / "05_Hoang"
 
 
+def load_env_paths(env_file: str | os.PathLike | None = None, prefixes: tuple[str, ...] = ("MSA_", "HF_")) -> list[str]:
+    """Nạp CHỈ các biến đường dẫn/cấu hình (MSA_*, HF_*) từ `.env` vào os.environ nếu chưa đặt.
+
+    Không bao giờ nạp/in key (GEMINI_API_KEY do LLMGateway tự đọc). Trả tên biến đã nạp.
+    """
+    p = Path(env_file or os.environ.get("MSA_ENV_FILE") or PROJECT_ROOT / ".env")
+    if not p.is_file():
+        return []
+    loaded = []
+    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+        k, sep, v = line.strip().partition("=")
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if sep and k.startswith(prefixes) and k not in os.environ and v and not v.startswith("<"):
+            os.environ[k] = v
+            loaded.append(k)
+    return loaded
+
+
+def env_value(name: str, env_file: str | os.PathLike | None = None) -> str | None:
+    """Giá trị 1 biến: ưu tiên os.environ, sau đó `.env` (KHÔNG ghi vào os.environ, không in ra).
+
+    Dùng cho GEMINI_API_KEY / GEMINI_MODEL khi khởi tạo LLMGateway(api_key=...).
+    """
+    if os.environ.get(name):
+        return os.environ[name]
+    p = Path(env_file or os.environ.get("MSA_ENV_FILE") or PROJECT_ROOT / ".env")
+    if not p.is_file():
+        return None
+    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+        k, sep, v = line.strip().partition("=")
+        if sep and k.strip().removeprefix("export ").strip() == name:
+            v = v.strip().strip('"').strip("'")
+            if v.startswith("<") and v.endswith(">"):  # .env của nhóm ghi key dạng <...>; "<điền key>" là chỗ trống
+                inner = v[1:-1].strip()
+                return inner if inner and not any(ch.isspace() for ch in inner) else None
+            return v or None
+    return None
+
+
 def env_path(var: str, default: str | os.PathLike) -> Path:
     """Đường dẫn từ biến môi trường `var`, nếu không đặt thì dùng `default`."""
     v = os.environ.get(var)
@@ -57,3 +96,54 @@ def visual_index_dir() -> Path:
 def runtime_dir() -> Path:
     """Thư mục ghi log/cache khi chạy hệ thống (không commit)."""
     return env_path("MSA_RUNTIME_DIR", PROJECT_ROOT / "runtime")
+
+
+# ---- dữ liệu của app Streamlit (catalog hợp nhất FPI + ViMRHP, review runtime) – không commit
+def data_dir() -> Path:
+    """Gốc dữ liệu sinh ra cho app: SQLite, Chroma, ảnh ViMRHP, index hợp nhất."""
+    return env_path("MSA_DATA_DIR", PROJECT_ROOT / "data")
+
+
+def db_path() -> Path:
+    """SQLite catalog + review (bảng products, reviews)."""
+    return env_path("MSA_DB_PATH", data_dir() / "msa.sqlite")
+
+
+def chroma_dir() -> Path:
+    """ChromaDB persistent cho vector review."""
+    return env_path("MSA_CHROMA_DIR", data_dir() / "chroma")
+
+
+def vimrhp_images_dir() -> Path:
+    """Ảnh đại diện 428 SP ViMRHP tải về (data/images/vimrhp/<product_id>.jpg)."""
+    return env_path("MSA_VIMRHP_IMAGES", data_dir() / "images" / "vimrhp")
+
+
+def clean_catalog_path() -> Path:
+    """Catalog FPI sau làm sạch (4.385 SP) – sinh bằng 02_TuanDat/src/scripts/03_clean.py --out data/build."""
+    return env_path("MSA_CLEAN_CATALOG", data_dir() / "build" / "catalog_clean.parquet")
+
+
+def unified_index_dir(model: str | None = None) -> Path:
+    """Index FAISS hợp nhất (FPI + ViMRHP) cho app; mặc định DINOv2-S."""
+    m = model or os.environ.get("MSA_VISUAL_MODEL", "dinov2_s")
+    return env_path("MSA_UNIFIED_INDEX", data_dir() / "indexes" / f"unified_{m}")
+
+
+def results_dir() -> Path:
+    """Kết quả đo của app (eval, latency, tối ưu)."""
+    return env_path("MSA_RESULTS_DIR", PROJECT_ROOT / "results")
+
+
+# image_path trong SQLite lưu tương đối, có tiền tố gốc → không có đường dẫn tuyệt đối trong DB
+IMAGE_ROOTS = {"fpi": shared_data, "vimrhp": vimrhp_images_dir}
+
+
+def resolve_image(image_path: str | None) -> Path | None:
+    """'fpi:fpi_images/123.jpg' → <MSA_SHARED_DATA>/fpi_images/123.jpg; 'vimrhp:x.jpg' → <ảnh ViMRHP>/x.jpg."""
+    if not image_path:
+        return None
+    root, _, rel = image_path.partition(":")
+    if root not in IMAGE_ROOTS or not rel:
+        return Path(image_path)
+    return IMAGE_ROOTS[root]() / rel

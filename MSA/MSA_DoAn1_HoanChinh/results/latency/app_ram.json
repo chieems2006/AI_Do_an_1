@@ -1,0 +1,48 @@
+{
+ "rss_idle_mb": 64,
+ "rss_loaded_mb": 1819,
+ "rss_peak_mb": 1819,
+ "limit_mb": 4096,
+ "under_limit": true,
+ "loaded_detected": true,
+ "seconds_to_stable": 38.3,
+ "machine_total_ram_gb": 15.3,
+ "cpu_affinity": [
+  0,
+  1
+ ],
+ "browser": "Edge headless",
+ "samples": [
+  {
+   "t_s": 0.0,
+   "rss_mb": 64
+  },
+  {
+   "t_s": 6.1,
+   "rss_mb": 600
+  },
+  {
+   "t_s": 12.1,
+   "rss_mb": 749
+  },
+  {
+   "t_s": 18.1,
+   "rss_mb": 1393
+  },
+  {
+   "t_s": 24.2,
+   "rss_mb": 1817
+  },
+  {
+   "t_s": 30.2,
+   "rss_mb": 1819
+  },
+  {
+   "t_s": 36.3,
+   "rss_mb": 1819
+  }
+ ],
+ "label": "[Thật–thật] tiến trình server streamlit run app/main.py",
+ "note": "RSS sau khi trang Trợ lý nạp đủ tài nguyên; mỗi lượt xử lý tăng thêm ~70 MB đỉnh (results/latency/latency_final.json)",
+ "command": "python eval/measure_app_ram.py"
+}

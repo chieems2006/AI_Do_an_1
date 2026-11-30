@@ -1,0 +1,203 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "rag_grounded_v2.0 (khối user_batch)",
+ "batch_size": 47,
+ "n_calls": 6,
+ "batches": [
+  {
+   "batch": 0,
+   "n": 47,
+   "n_parsed": 47,
+   "error": null,
+   "cached": false,
+   "tokens_in": 20338,
+   "tokens_out": 3034,
+   "latency_ms": 8602.440099995874,
+   "model": "gemini-3.5-flash-lite",
+   "parse_error": null,
+   "finish_reason": "STOP"
+  },
+  {
+   "batch": 1,
+   "n": 47,
+   "n_parsed": 47,
+   "error": null,
+   "cached": false,
+   "tokens_in": 19727,
+   "tokens_out": 3492,
+   "latency_ms": 8122.311799997988,
+   "model": "gemini-3.5-flash-lite",
+   "parse_error": null,
+   "finish_reason": "STOP"
+  },
+  {
+   "batch": 2,
+   "n": 47,
+   "n_parsed": 47,
+   "error": null,
+   "cached": false,
+   "tokens_in": 17449,
+   "tokens_out": 2894,
+   "latency_ms": 6956.337099996745,
+   "model": "gemini-3.5-flash-lite",
+   "parse_error": null,
+   "finish_reason": "STOP"
+  },
+  {
+   "batch": 3,
+   "n": 47,
+   "n_parsed": 47,
+   "error": null,
+   "cached": false,
+   "tokens_in": 19544,
+   "tokens_out": 3002,
+   "latency_ms": 6944.989900002838,
+   "model": "gemini-3.5-flash-lite",
+   "parse_error": null,
+   "finish_reason": "STOP"
+  },
+  {
+   "batch": 4,
+   "n": 47,
+   "n_parsed": 47,
+   "error": null,
+   "cached": false,
+   "tokens_in": 20470,
+   "tokens_out": 3587,
+   "latency_ms": 8485.210200000438,
+   "model": "gemini-3.5-flash-lite",
+   "parse_error": null,
+   "finish_reason": "STOP"
+  },
+  {
+   "batch": 5,
+   "n": 45,
+   "n_parsed": 45,
+   "error": null,
+   "cached": false,
+   "tokens_in": 19511,
+   "tokens_out": 2979,
+   "latency_ms": 7006.475099995441,
+   "model": "gemini-3.5-flash-lite",
+   "parse_error": null,
+   "finish_reason": "STOP"
+  }
+ ],
+ "elapsed_s": 46.2,
+ "label": "[Thật–tổng hợp] [Chưa người duyệt] – mọi số dưới đây kiểm bằng code",
+ "in_scope": {
+  "n": 235,
+  "n_answerable": 175,
+  "n_unanswerable": 60,
+  "llm_missing": 0,
+  "retrieval_hit@5_answerable": {
+   "value": 0.9143,
+   "num": 160,
+   "den": 175
+  },
+  "refusal_accuracy_unanswerable": {
+   "value": 0.9667,
+   "num": 58,
+   "den": 60
+  },
+  "false_refusal_rate_answerable": {
+   "value": 0.0057,
+   "num": 1,
+   "den": 175
+  },
+  "false_refusal_when_gold_retrieved": {
+   "value": 0.0063,
+   "num": 1,
+   "den": 160
+  },
+  "cited_gold_rate_answered_answerable": {
+   "value": 0.8736,
+   "num": 152,
+   "den": 174
+  },
+  "citation_validity_raw_ids": {
+   "value": 0.9655,
+   "num": 448,
+   "den": 464
+  },
+  "raw_ids_from_other_batch_items": {
+   "value": 0.0345,
+   "num": 16,
+   "den": 464
+  },
+  "raw_factual_sentences_with_valid_cite": {
+   "value": 0.9944,
+   "num": 176,
+   "den": 177
+  },
+  "answers_with_guard_drop": {
+   "value": 0.034,
+   "num": 8,
+   "den": 235
+  },
+  "citation_validity_after_guard": {
+   "value": 1.0,
+   "num": 176,
+   "den": 176
+  }
+ },
+ "all_280": {
+  "n": 280,
+  "n_answerable": 209,
+  "n_unanswerable": 71,
+  "llm_missing": 0,
+  "retrieval_hit@5_answerable": {
+   "value": 0.9139,
+   "num": 191,
+   "den": 209
+  },
+  "refusal_accuracy_unanswerable": {
+   "value": 0.9718,
+   "num": 69,
+   "den": 71
+  },
+  "false_refusal_rate_answerable": {
+   "value": 0.0048,
+   "num": 1,
+   "den": 209
+  },
+  "false_refusal_when_gold_retrieved": {
+   "value": 0.0052,
+   "num": 1,
+   "den": 191
+  },
+  "cited_gold_rate_answered_answerable": {
+   "value": 0.875,
+   "num": 182,
+   "den": 208
+  },
+  "citation_validity_raw_ids": {
+   "value": 0.9651,
+   "num": 525,
+   "den": 544
+  },
+  "raw_ids_from_other_batch_items": {
+   "value": 0.0312,
+   "num": 17,
+   "den": 544
+  },
+  "raw_factual_sentences_with_valid_cite": {
+   "value": 0.9813,
+   "num": 210,
+   "den": 214
+  },
+  "answers_with_guard_drop": {
+   "value": 0.0464,
+   "num": 13,
+   "den": 280
+  },
+  "citation_validity_after_guard": {
+   "value": 1.0,
+   "num": 210,
+   "den": 210
+  }
+ },
+ "note": "Sinh theo lô (tiết kiệm quota); app hỏi từng câu. Retrieval + guard giống hệt app.",
+ "command": "python eval/eval_rag.py generate --batch 47",
+ "rescored": "2026-11-30 08:39 – guard cắt vế có mã không hợp lệ (qa074)"
+}

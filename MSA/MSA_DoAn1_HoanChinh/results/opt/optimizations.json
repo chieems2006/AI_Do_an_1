@@ -1,0 +1,166 @@
+{
+ "visual": {
+  "torch_fp32": {
+   "variant": "torch_fp32",
+   "model": "dinov2_s",
+   "load_s": 7.18,
+   "rss_model_mb": 257.4,
+   "embed_ms_p50": 226.3,
+   "embed_ms_p95": 233.9,
+   "n_latency": 60,
+   "cpu_affinity": [
+    0,
+    1
+   ],
+   "R@1_fpi_instance": 0.7532,
+   "R@5_fpi_instance": 0.8442,
+   "n_fpi_instance": 231,
+   "R@1_shopee_synth": 0.9844,
+   "R@5_shopee_synth": 1.0,
+   "n_shopee_synth": 257,
+   "R@1_all": 0.875,
+   "R@5_all": 0.9262,
+   "n_all": 488,
+   "rss_peak_mb": 1047.4,
+   "top1_agree_with_torch": 1.0
+  },
+  "onnx_fp32": {
+   "variant": "onnx_fp32",
+   "model": "dinov2_s-onnx-fp32",
+   "load_s": 0.4,
+   "rss_model_mb": 115.7,
+   "embed_ms_p50": 327.6,
+   "embed_ms_p95": 443.6,
+   "n_latency": 60,
+   "cpu_affinity": [
+    0,
+    1
+   ],
+   "R@1_fpi_instance": 0.7532,
+   "R@5_fpi_instance": 0.8442,
+   "n_fpi_instance": 231,
+   "R@1_shopee_synth": 0.9844,
+   "R@5_shopee_synth": 1.0,
+   "n_shopee_synth": 257,
+   "R@1_all": 0.875,
+   "R@5_all": 0.9262,
+   "n_all": 488,
+   "rss_peak_mb": 922.6,
+   "top1_agree_with_torch": 1.0
+  },
+  "onnx_int8": {
+   "variant": "onnx_int8",
+   "model": "dinov2_s-onnx-int8",
+   "load_s": 0.37,
+   "rss_model_mb": 57.1,
+   "embed_ms_p50": 267.2,
+   "embed_ms_p95": 325.8,
+   "n_latency": 60,
+   "cpu_affinity": [
+    0,
+    1
+   ],
+   "R@1_fpi_instance": 0.6537,
+   "R@5_fpi_instance": 0.7879,
+   "n_fpi_instance": 231,
+   "R@1_shopee_synth": 0.9805,
+   "R@5_shopee_synth": 1.0,
+   "n_shopee_synth": 257,
+   "R@1_all": 0.8258,
+   "R@5_all": 0.8996,
+   "n_all": 488,
+   "rss_peak_mb": 830.3,
+   "top1_agree_with_torch": 0.8955
+  },
+  "onnx_int8_reindex": {
+   "variant": "onnx_int8_reindex",
+   "model": "dinov2_s-onnx-int8",
+   "load_s": 0.38,
+   "rss_model_mb": 56.7,
+   "embed_ms_p50": 292.1,
+   "embed_ms_p95": 334.1,
+   "n_latency": 60,
+   "cpu_affinity": [
+    0,
+    1
+   ],
+   "reindex_s": 816.8,
+   "R@1_fpi_instance": 0.671,
+   "R@5_fpi_instance": 0.7922,
+   "n_fpi_instance": 231,
+   "R@1_shopee_synth": 0.9805,
+   "R@5_shopee_synth": 1.0,
+   "n_shopee_synth": 257,
+   "R@1_all": 0.834,
+   "R@5_all": 0.9016,
+   "n_all": 488,
+   "rss_peak_mb": 838.9,
+   "top1_agree_with_torch": 0.873
+  },
+  "fashionclip": {
+   "variant": "fashionclip",
+   "model": "fashionclip",
+   "load_s": 28.25,
+   "rss_model_mb": 816.9,
+   "embed_ms_p50": 237.3,
+   "embed_ms_p95": 308.0,
+   "n_latency": 60,
+   "cpu_affinity": [
+    0,
+    1
+   ],
+   "quality": "không đo trên index hợp nhất (khác không gian vector) – xem 04_Khoa/results/bench_image_embed.csv",
+   "rss_peak_mb": 1404.9
+  },
+  "cache": {
+   "n": 30,
+   "miss_ms_p50": 267.28,
+   "hit_ms_p50": 0.04,
+   "hit_ms_p95": 0.051,
+   "stats": {
+    "hits": 30,
+    "misses": 35,
+    "hit_rate": 0.4615,
+    "size": 35
+   }
+  }
+ },
+ "router": {
+  "before": {
+   "what": "Gemini 3.5 flash-lite làm router cho mọi tin nhắn (Đạt, đo thật)",
+   "n": 14,
+   "accuracy_same14": 0.8571,
+   "latency_ms_p50": 684.0,
+   "latency_ms_p95": 857.5,
+   "llm_calls_per_100_msgs": 100,
+   "tokens_in_per_call": 315.8
+  },
+  "after": {
+   "what": "luật → TF-IDF char + LR → Gemini chỉ khi < τ_intent (0,6)",
+   "n": 14,
+   "accuracy_same14_without_llm_tier": 0.9286,
+   "same14_would_call_llm": 2,
+   "latency_ms_p50_local": 0.31,
+   "latency_ms_p95_local": 1.48,
+   "llm_calls_per_100_msgs_heldout": 16.3,
+   "accuracy_heldout_49": 0.9184,
+   "accuracy_tuning_78": 0.9103
+  }
+ },
+ "answer_cache": {
+  "n": 26,
+  "miss_pipeline_ms_p50": 52.5,
+  "hit_ms_p50": 2.8,
+  "hit_ms_p95": 3.3,
+  "note": "trượt cache thật = pipeline + 1 lời gọi Gemini (p50 thật xem results/latency/latency_final.json)"
+ },
+ "gemini_real": {
+  "n": 11,
+  "p50_ms": 935.1,
+  "p95_ms": 1576.0,
+  "max_ms": 1788.4,
+  "note": "lời gọi gemini-3.5-flash-lite thật trong 24 giờ qua có < 3.000 token vào: QA đơn, chitchat, và 2 lời gọi lô của eval router (~0,5k token); không gồm lô RAG (~20k token). n < 30 vì free tier 20 lời gọi/ngày → CHƯA ĐỦ 30 lượt/luồng có LLM"
+ },
+ "label": "[Thật–tổng hợp]; Router TRƯỚC là số đo thật của Đạt (02_TuanDat), không gọi lại Gemini",
+ "command": "python eval/report_optimizations.py"
+}

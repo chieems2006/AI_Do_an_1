@@ -1,0 +1,90 @@
+{
+ "tag": "final",
+ "encoder": "torch",
+ "img_cache": true,
+ "cpu_affinity": [
+  0,
+  1
+ ],
+ "threads": 2,
+ "llm": "InstantLLM (giả, 0 ms) – độ trễ Gemini thật xem gemini_real",
+ "load_s": 16.5,
+ "rss_start_mb": 573,
+ "rss_loaded_mb": 1775,
+ "flows": {
+  "image": {
+   "n": 30,
+   "p50_ms": 238.4,
+   "p95_ms": 255.9,
+   "mean_ms": 239.1,
+   "routes": {
+    "visual": 30
+   }
+  },
+  "image_question": {
+   "n": 30,
+   "p50_ms": 286.0,
+   "p95_ms": 327.2,
+   "mean_ms": 287.0,
+   "routes": {
+    "visual": 5,
+    "visual+qa": 25
+   }
+  },
+  "qa": {
+   "n": 30,
+   "p50_ms": 52.2,
+   "p95_ms": 65.4,
+   "mean_ms": 46.1,
+   "routes": {
+    "qa": 25,
+    "gemini_ood": 5
+   }
+  },
+  "search": {
+   "n": 30,
+   "p50_ms": 5.2,
+   "p95_ms": 8.8,
+   "mean_ms": 4.9,
+   "routes": {
+    "search": 21,
+    "gemini_ood": 9
+   }
+  },
+  "compare": {
+   "n": 30,
+   "p50_ms": 5.4,
+   "p95_ms": 6.3,
+   "mean_ms": 5.5,
+   "routes": {
+    "compare": 30
+   }
+  },
+  "chitchat": {
+   "n": 30,
+   "p50_ms": 0.2,
+   "p95_ms": 1.4,
+   "mean_ms": 0.4,
+   "routes": {
+    "gemini_chitchat": 9,
+    "clarify": 1,
+    "gemini_ood": 20
+   }
+  }
+ },
+ "rss_peak_mb": 1846,
+ "img_cache_stats": {
+  "hits": 0,
+  "misses": 70,
+  "hit_rate": 0.0,
+  "size": 70
+ },
+ "gemini_real": {
+  "n": 11,
+  "p50_ms": 935.1,
+  "p95_ms": 1576.0,
+  "max_ms": 1788.4,
+  "note": "lời gọi gemini-3.5-flash-lite thật trong 24 giờ qua có < 3.000 token vào: QA đơn, chitchat, và 2 lời gọi lô của eval router (~0,5k token); không gồm lô RAG (~20k token). n < 30 vì free tier 20 lời gọi/ngày → CHƯA ĐỦ 30 lượt/luồng có LLM"
+ },
+ "command": "python eval/bench_latency.py --encoder torch --img-cache --tag final"
+}

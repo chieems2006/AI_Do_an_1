@@ -1,0 +1,60 @@
+{
+ "model_key": "e5_small",
+ "collection": "reviews__e5_small",
+ "n_active_reviews": 9317,
+ "n_questions": 209,
+ "consistency": true,
+ "label": "[Thật–tổng hợp] [Chưa người duyệt]",
+ "threads": 2,
+ "configs": {
+  "bm25_per_product": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.4105,
+    "hit@5": 0.8842,
+    "mrr@10": 0.6099
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.6228,
+    "hit@5": 0.9123,
+    "mrr@10": 0.7485
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.5263,
+    "hit@5": 0.8995,
+    "mrr@10": 0.6855
+   },
+   "latency_ms": {
+    "p50": 0.15,
+    "p95": 0.24
+   }
+  },
+  "hybrid_runtime": {
+   "val": {
+    "n": 95,
+    "hit@1": 0.3895,
+    "hit@5": 0.9053,
+    "mrr@10": 0.5944
+   },
+   "test": {
+    "n": 114,
+    "hit@1": 0.5789,
+    "hit@5": 0.9211,
+    "mrr@10": 0.7211
+   },
+   "all": {
+    "n": 209,
+    "hit@1": 0.4928,
+    "hit@5": 0.9139,
+    "mrr@10": 0.6635
+   },
+   "latency_ms": {
+    "p50": 42.45,
+    "p95": 47.39
+   }
+  }
+ },
+ "command": "python eval/eval_retrieval_runtime.py --model e5_small"
+}

@@ -1,0 +1,112 @@
+# Tổng hợp kết quả – App MSA (Streamlit + SQLite + Chroma + FAISS), 30/11/2026
+
+Mọi số dưới đây có file kết quả trong `results/` và lệnh tái lập. Nhãn loại số liệu theo `00_Chung/THUAT_NGU.md`.
+Máy đo: Windows, 16 CPU / 15,3 GB, **mọi phép đo hiệu năng ghim 2 lõi CPU + torch 2 luồng** (giả lập máy đích 2 CPU).
+Dữ liệu: `shared_data v1` + catalog sau làm sạch (`03_clean.py`) + 428 ảnh ViMRHP tải về.
+
+## 1. Dữ liệu (Giai đoạn 1) – [Thật–thật]
+
+| Hạng mục | Số | File |
+|---|---|---|
+| SP FPI (sau làm sạch; giày 1.400 / quần áo 2.000 / phụ kiện 700 / mũ 285) | 4.385 | `results/data/catalog_build.json` |
+| SP ViMRHP (bỏ đồng hồ; 67 SP `in_scope=0` theo QUYET_DINH mục B) | 428 | như trên |
+| Review ViMRHP (author_name = "Khách hàng Shopee (ẩn danh)" – dataset không có tên) | 9.317 | như trên |
+| Ảnh ViMRHP tải được | 428/428 | `results/data/vimrhp_images.json` |
+| Vector ảnh trong index hợp nhất DINOv2-S (dùng lại 4.385 vector của Khoa) | 4.813 | `results/data/unified_index_dinov2_s.json` |
+| Vector review Chroma (= review active SQLite) | 9.317 = 9.317 | `results/data/review_vectors_e5_small.json` |
+
+## 2. CRUD review + đồng bộ (Giai đoạn 2) – [Thật–thật], 30 lượt/thao tác
+
+| Thao tác | p50 | p95 |
+|---|---|---|
+| Thêm (mã hoá + SQLite + Chroma + BM25 + xoá cache) | 58,0 ms | 67,0 ms |
+| Sửa nội dung | 60,7 ms | 64,1 ms |
+| Xoá mềm | 21,5 ms | 24,0 ms |
+
+Sau 90 thao tác SQLite ⇄ Chroma vẫn khớp. File: `results/crud/bench_crud.json` · `python scripts/bench_crud.py --n 30`.
+
+## 3. Retrieval + RAG grounded (Giai đoạn 3, 5) – [Thật–tổng hợp] [Chưa người duyệt]
+
+Chọn embedding (`results/rag/retrieval_compare.md`): **BM25 + e5-small (RRF)** theo quy tắc định trước (Hit@5 val);
+BM25 một mình đã ngang hybrid ở Hit@5, embedding chỉ nhích MRR; bkai mã hoá chậm 2,8×.
+Retriever của app (BM25 theo SP + Chroma): **Hit@5 0,914**, MRR@10 0,664 trên 209 câu (`results/rag/retrieval_runtime.json`).
+
+Sinh câu trả lời (gemini-3.5-flash-lite, prompt v2, **theo lô 47 câu – 6 lời gọi**), guard bằng code như app.
+Số chính trên **235 câu in_scope** (`results/rag/rag_eval_summary.json` · `python eval/eval_rag.py generate`):
+
+| Độ đo (kiểm bằng code) | Giá trị |
+|---|---|
+| Retrieval Hit@5 (câu có đáp án) | 0,914 (160/175) |
+| Refusal accuracy (câu không đáp án) | **0,967** (58/60) |
+| False-refusal (câu có đáp án) | **0,006** (1/175) |
+| Trích trúng review bằng chứng (câu đã trả lời) | 0,874 (152/174) |
+| Mã review hợp lệ trong câu trả lời THÔ của LLM | 0,966 (448/464) |
+| … trong đó mã thuộc câu hỏi KHÁC cùng lô (hệ quả của sinh theo lô) | 0,034 (16/464) |
+| Câu trả lời bị guard cắt ≥ 1 câu/vế | 0,034 (8/235) |
+| **Citation validity sau guard** | **1,000** (176/176) |
+
+[LLM chấm] – giám khảo **gemini-3.5-flash** (khác model sinh), 50 câu (40 có trả lời + 10 từ chối, seed 42),
+`results/rag/rag_llm_judge.json`: faithfulness trung bình **0,992**, 97,5% câu trả lời bám nguồn hoàn toàn,
+answer relevance 1,96/2, 10/10 câu từ chối được coi là đúng. Giám khảo cùng họ Gemini có thể dễ dãi → **cần người chấm**:
+`results/rag/human_rating_50.csv` (2 người điền) rồi `python eval/eval_rag.py agreement`. Hiện: **CHƯA ĐO**.
+
+LLM phụ Ollama qwen2.5:1.5b (CPU, 30 câu): p50 10,9 s, 6,7% còn trích dẫn hợp lệ → **không bật** (`results/rag/bench_ollama.json`).
+
+## 4. Router / Agent (Giai đoạn 4) – [Thật–tổng hợp] [Chưa người duyệt]
+
+`results/agent/router_eval.md` · `python eval/eval_router.py --llm`
+
+| Cấu hình | Tuning 78 (đã dùng chỉnh luật) | **Held-out 49** | Gọi LLM |
+|---|---|---|---|
+| Luật (router v1 Trung) | 0,923 | 0,878 | 0% |
+| Luật + LR | 0,936 | 0,878 | 0% |
+| Luật + LR + Gemini khi < τ (dùng trong app) | 0,910 | **0,918** | 16,3% |
+
+Cổng "ảnh + câu hỏi" (`results/agent/visual_gate.json`): chỉ τ_v → precision gắn SP 0,710 (test); **τ_v + δ=0,08** →
+0,941; ảnh Shopee gắn đúng 92,6%, ảnh không chắc → hiện top-3 cho khách chọn.
+
+## 5. Độ trễ từng luồng (Giai đoạn 5) – 30 lượt/luồng sau 5 lượt warm-up, 2 lõi CPU
+
+`results/latency/latency_final.json` · `python eval/bench_latency.py --encoder torch --img-cache --tag final`
+LLM được thay bằng LLM giả 0 ms → đây là độ trễ **pipeline của hệ thống**:
+
+| Luồng | p50 | p95 |
+|---|---|---|
+| Chỉ ảnh (top-5) | 238 ms | 256 ms |
+| Ảnh + câu hỏi (gắn SP → RAG) | 286 ms | 327 ms |
+| QA (retrieval hybrid + guard) | 52 ms | 65 ms |
+| Search (TF-IDF + bộ lọc) | 5 ms | 9 ms |
+| Compare (bảng thuộc tính + số review sống) | 5 ms | 6 ms |
+| Chitchat (router) | 0,2 ms | 1,4 ms |
+
+Gemini thật (lời gọi đơn, 24 giờ qua): **n = 11**, p50 935 ms, p95 1.576 ms → luồng QA / chitchat / ảnh+câu hỏi
+cộng thêm ~1 s khi gọi Gemini (trúng cache câu trả lời: 2,6 ms). **30 lượt Gemini thật mỗi luồng: CHƯA ĐO**
+(free tier 20 lời gọi/ngày/model) – chạy dần theo ngày: `python eval/bench_latency.py --img-cache --real-llm --flows qa --n 15 --tag real_qa_day1`.
+
+## 6. RAM
+
+| Đo | RSS |
+|---|---|
+| **Server `streamlit run app/main.py` sau khi nạp đủ model** (e5 + Chroma + DINOv2-S + FAISS + Agent) | **1.819 MB** (< 4 GB ✓) |
+| Tiến trình đo latency, đỉnh trong 180 lượt | 1.846 MB |
+
+`results/latency/app_ram.json` · `python eval/measure_app_ram.py` (Edge headless mở trang để kích hoạt nạp).
+
+## 7. Tối ưu cho 2 CPU / 7 GB – Trước / Sau / Δ
+
+Chi tiết: `results/opt/optimizations.md`.
+
+| Tối ưu | Trước | Sau | Δ | Quyết định |
+|---|---|---|---|---|
+| Encoder ảnh ONNX int8 | torch 226 ms/ảnh, R@1 FPI 0,753 | 267 ms/ảnh, R@1 0,654, RAM −200 MB | chậm hơn, kém hơn | **Không áp dụng** |
+| Cache embedding theo hash ảnh | 267 ms | 0,04 ms (ảnh gửi lại) | −267 ms | Áp dụng |
+| DINOv2-S thay FashionCLIP | RAM +817 MB, nạp 28 s | RAM +257 MB, nạp 7 s | −560 MB, −21 s | Áp dụng |
+| Router phân tầng thay Gemini mọi tin | 684 ms, 100 lời gọi/100 tin | 0,3 ms cục bộ, 16,3 lời gọi/100 tin | −684 ms, −84 lời gọi | Áp dụng |
+| Cache câu trả lời QA | 52 ms + Gemini ~935 ms | 2,6 ms | ≈ −984 ms | Áp dụng |
+
+## 8. Việc còn thiếu (không ước lượng thay)
+
+- **CHƯA ĐO**: 2 người chấm lại 50 câu RAG (`results/rag/human_rating_50.csv`); 30 lượt Gemini thật/luồng có LLM;
+  ảnh khách chụp ngoài đời cho cổng δ và τ_v (hiện chỉ ảnh biến đổi tổng hợp); accuracy của Gemini-router trên held-out.
+- Sinh câu trả lời khi đánh giá chạy THEO LÔ; app hỏi từng câu → số RAG có thể khác nhẹ khi hỏi từng câu.
+- Nhãn eval_router / eval_qa chưa có người duyệt; một số "lỗi" router là bất đồng nhãn (trang sức – mục B).

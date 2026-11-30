@@ -1,0 +1,97 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "rag_grounded_v2.0",
+ "label": "[Thật–thật] chạy thử, chưa chấm",
+ "rows": [
+  {
+   "kind": "answerable",
+   "product_id": "shopee_21930029026",
+   "question": "dep nay chon size sao vay shop, co nen lùi size ko?",
+   "mode": "llm",
+   "refused": false,
+   "answer": "Theo review của khách, có 3 review khuyên nên chọn đúng size [1][2][3], nhưng có 1 review khuyên nên lùi size vì form to [4].",
+   "citations": [
+    "Khách hàng Shopee (ẩn danh) – 10748827263 – ★★★★★ (5/5) – “Chất liệu:cao su Màu sắc:be Đúng với mô tả:đúng màu đẹp lắm giá cx rẻ đi vừa chân luon mn chọn đúng size nha k cần lùi đâu đi vừa đẹp”",
+    "Khách hàng Shopee (ẩn danh) – 10815720842 – ★★★★★ (5/5) – “Đúng với mô tả:đúng Chất liệu:nhựa cao su Màu sắc:đen Dép mang rất êm nha, chân size sao thì chọn size đó, vừa chân.”",
+    "Khách hàng Shopee (ẩn danh) – 11617239932 – ★★★★★ (5/5) – “Cứ chọn đúng size như nhà bán hàng thôi ạ😇.”",
+    "Khách hàng Shopee (ẩn danh) – 10191916077 – ★★★★★ (5/5) – “Chất liệu:cao du Màu sắc:kem Đúng với mô tả:đúng Hàng ok nên mua nhưng lùi sz mn ạ, to dã man lunnn huhu đẹp nhé ạ”"
+   ],
+   "guard": {
+    "kept": 1,
+    "dropped": 0,
+    "dropped_text": [],
+    "no_info": 0,
+    "raw_answer": "Theo review của khách, có 3 review khuyên nên chọn đúng size [10748827263][10815720842][11617239932], nhưng có 1 review khuyên nên lùi size vì form to [10191916077]."
+   },
+   "llm": {
+    "cached": false,
+    "tokens_in": 712,
+    "tokens_out": 79,
+    "tokens_thinking": 0,
+    "latency_ms": 915.4949999992823,
+    "error": null,
+    "source": "gemini",
+    "llm": "gemini-3.5-flash-lite"
+   },
+   "latency_ms": 1064.4
+  },
+  {
+   "kind": "khong_co_du_lieu_gia",
+   "product_id": "shopee_18390665755",
+   "question": "Áo này giá bao nhiêu và còn size XL không?",
+   "mode": "llm",
+   "refused": true,
+   "answer": "Hiện chưa có review nào nói về giá bao nhiêu và còn size XL không.",
+   "citations": [],
+   "guard": {
+    "kept": 0,
+    "dropped": 0,
+    "dropped_text": [],
+    "no_info": 1,
+    "raw_answer": "Hiện chưa có review nào nói về giá bao nhiêu và còn size XL không."
+   },
+   "llm": {
+    "cached": false,
+    "tokens_in": 874,
+    "tokens_out": 16,
+    "tokens_thinking": 0,
+    "latency_ms": 648.885299999165,
+    "error": null,
+    "source": "gemini",
+    "llm": "gemini-3.5-flash-lite"
+   },
+   "latency_ms": 719.4
+  },
+  {
+   "kind": "co_the_mau_thuan",
+   "product_id": "shopee_25530152479",
+   "question": "Áo có bị co hay phai màu sau khi giặt không?",
+   "mode": "llm",
+   "refused": false,
+   "answer": "Theo review của khách, có 2 review đề cập đến việc áo bị ra màu khi giặt [1][2].",
+   "citations": [
+    "Khách hàng Shopee (ẩn danh) – 15591977928 – ★★★★★ (5/5) – “Chất liệu:không biết mà nó có vẻ nóng Màu sắc:đen Đúng với mô tả:đúng Giao hàng nhanh Vải áo kiểu nhuộm màu ý Giặt chậu nước đen xì😢”",
+    "Khách hàng Shopee (ẩn danh) – 15967637301 – ★★★★★ (5/5) – “Áo màu đỏ đô rất đẹp in nổi, có điều áo ra màu nên bị nhiễm hình in nhưng chất vải khá đẹp lên form cũng đẹp tôn dáng cực”"
+   ],
+   "guard": {
+    "kept": 1,
+    "dropped": 0,
+    "dropped_text": [],
+    "no_info": 0,
+    "raw_answer": "Theo review của khách, có 2 review đề cập đến việc áo bị ra màu khi giặt [15591977928][15967637301]."
+   },
+   "llm": {
+    "cached": false,
+    "tokens_in": 681,
+    "tokens_out": 45,
+    "tokens_thinking": 0,
+    "latency_ms": 665.1270000002114,
+    "error": null,
+    "source": "gemini",
+    "llm": "gemini-3.5-flash-lite"
+   },
+   "latency_ms": 762.8
+  }
+ ],
+ "command": "python eval/smoke_gemini_qa.py"
+}

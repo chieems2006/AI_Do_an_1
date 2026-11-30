@@ -1,0 +1,12 @@
+{
+ "n_products": 428,
+ "status": {
+  "ok": 428
+ },
+ "n_with_image": 428,
+ "failed": [],
+ "elapsed_s": 73.1,
+ "max_side_px": 512,
+ "source": "vimrhp_fashion_products.jsonl",
+ "command": "python scripts/download_vimrhp_images.py"
+}

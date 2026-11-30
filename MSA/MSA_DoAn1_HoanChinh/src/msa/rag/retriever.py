@@ -183,11 +183,13 @@ class BM25Retriever(_Base):
 class DenseRetriever(_Base):
     """Dense retrieval với embedder cắm được (cosine trên vector L2-normalized; FAISS Flat nếu có)."""
 
-    def __init__(self, chunks: list[dict], embedder: Embedder, rewrite: bool = False):
+    def __init__(self, chunks: list[dict], embedder: Embedder, rewrite: bool = False,
+                 embeddings: np.ndarray | None = None):
+        """`embeddings`: vector passage đã tính sẵn (cùng thứ tự `chunks`) – bỏ qua bước mã hoá kho."""
         super().__init__(chunks, rewrite)
         self.embedder = embedder
         self.name = f"dense:{getattr(embedder, 'name', 'custom')}"
-        self.E = embedder.encode_passages([c["text"] for c in chunks])
+        self.E = embeddings if embeddings is not None else embedder.encode_passages([c["text"] for c in chunks])
 
     def _scores(self, query: str, idx: np.ndarray) -> np.ndarray:
         q = self.embedder.encode_queries([query])[0]

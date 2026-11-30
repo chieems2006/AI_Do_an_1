@@ -63,6 +63,22 @@ Kết quả lần kiểm định cuối (05/11/2026): Trung **53 passed, 1 skipp
 | `MSA_RUNTIME_DIR` | log request + cache LLM khi chạy API (không commit) | `runtime/` |
 | `GEMINI_API_KEY`, `MSA_ENV_FILE`, `MSA_GEMINI_KEY_FILE` | key Gemini (không commit) | – |
 
+### Cách chạy demo (app Streamlit – catalog hợp nhất + review runtime)
+
+```bash
+pip install -r requirements.txt                       # bản ghim (torch CPU: xem dòng đầu file)
+# .env ở thư mục này: MSA_SHARED_DATA=..., MSA_RAW_DIR=..., GEMINI_API_KEY=... (không commit)
+python 02_TuanDat/src/scripts/03_clean.py --out data/build      # 1 lần: 4.385 SP FPI sau làm sạch
+python scripts/download_vimrhp_images.py                         # 1 lần: ảnh 428 SP Shopee
+python scripts/build_catalog.py                                  # 1 lần: SQLite data/msa.sqlite
+python scripts/build_unified_index.py --model dinov2_s           # 1 lần: FAISS ảnh FPI + Shopee
+python scripts/build_review_vectors.py --model e5_small          # 1 lần: Chroma (~6 phút, 2 luồng)
+python scripts/check_consistency.py                              # SQLite ⇄ Chroma phải khớp
+streamlit run app/main.py                                        # → http://localhost:8501
+```
+Kết quả đánh giá và tối ưu của app (RAG, router, latency 6 luồng, RAM server 1.819 MB, bảng Trước/Sau/Δ): **`results/TONG_HOP_KET_QUA_APP.md`**.
+Trang hiện có: **Trợ lý** (chat chữ / ảnh / ảnh + câu hỏi, nhớ SP đang bàn và kết quả gần nhất, mỗi câu trả lời có nhãn nguồn + route + thời gian), **Sản phẩm** (lọc nguồn/nhóm/loại/màu/có review, phân trang), **Chi tiết & review** (thêm/sửa/xoá mềm review, đồng bộ ngay vào chỉ mục; ô **Hỏi về sản phẩm này** – RAG trích dẫn review_id, tự chuyển chế độ trích xuất khi Gemini hết quota), **Quản trị dữ liệu** (kiểm SQLite ⇄ Chroma, sửa lệch, đồng bộ lại toàn bộ).
+
 ## 3. Dữ liệu đã dùng – nguồn, license, cách tái tạo file nặng
 
 | Nguồn | Dùng cho | Quy mô thực tế | License / ràng buộc |

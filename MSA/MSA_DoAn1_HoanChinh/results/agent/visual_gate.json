@@ -1,0 +1,120 @@
+{
+ "model": "dinov2_s",
+ "index": "unified_dinov2_s",
+ "tau_v": 0.5923,
+ "tau_v_source": "04_Khoa/results/tau_v_analysis.json",
+ "delta": 0.08,
+ "target_precision": 0.95,
+ "rule": "gắn product_id nếu top1 ≥ τ_v và top1−top2 ≥ δ; ngược lại hiện top-3 cho khách chọn",
+ "val": {
+  "n": 433,
+  "n_bound": 232,
+  "precision": 0.9612,
+  "pos_bound_correct_rate": 0.6778,
+  "neg_wrongly_bound_rate": 0.0865,
+  "fpi_category": {
+   "n": 80,
+   "bound_rate": 0.1125,
+   "bound_correct_rate": 0.0
+  },
+  "fpi_instance": {
+   "n": 158,
+   "bound_rate": 0.3861,
+   "bound_correct_rate": 0.3861
+  },
+  "ood": {
+   "n": 24,
+   "bound_rate": 0.0,
+   "bound_correct_rate": 0.0
+  },
+  "shopee_synth": {
+   "n": 171,
+   "bound_rate": 0.9474,
+   "bound_correct_rate": 0.9474
+  }
+ },
+ "test": {
+  "n": 644,
+  "n_bound": 338,
+  "precision": 0.9408,
+  "pos_bound_correct_rate": 0.6516,
+  "neg_wrongly_bound_rate": 0.1282,
+  "fpi_category": {
+   "n": 120,
+   "bound_rate": 0.1583,
+   "bound_correct_rate": 0.0
+  },
+  "fpi_instance": {
+   "n": 231,
+   "bound_rate": 0.3463,
+   "bound_correct_rate": 0.3463
+  },
+  "ood": {
+   "n": 36,
+   "bound_rate": 0.0278,
+   "bound_correct_rate": 0.0
+  },
+  "shopee_synth": {
+   "n": 257,
+   "bound_rate": 0.9261,
+   "bound_correct_rate": 0.9261
+  }
+ },
+ "test_tau_only": {
+  "n": 644,
+  "n_bound": 597,
+  "precision": 0.7102,
+  "pos_bound_correct_rate": 0.8689,
+  "neg_wrongly_bound_rate": 0.7821,
+  "fpi_category": {
+   "n": 120,
+   "bound_rate": 1.0,
+   "bound_correct_rate": 0.0
+  },
+  "fpi_instance": {
+   "n": 231,
+   "bound_rate": 0.9437,
+   "bound_correct_rate": 0.7316
+  },
+  "ood": {
+   "n": 36,
+   "bound_rate": 0.0556,
+   "bound_correct_rate": 0.0
+  },
+  "shopee_synth": {
+   "n": 257,
+   "bound_rate": 1.0,
+   "bound_correct_rate": 0.9922
+  }
+ },
+ "top1_accuracy_pos": {
+  "fpi_instance": 0.7661,
+  "shopee_synth": 0.9836
+ },
+ "gap_median": {
+  "fpi_instance": 0.0613,
+  "fpi_category": 0.0128,
+  "ood": 0.0128,
+  "shopee_synth": 0.2418
+ },
+ "top1_median": {
+  "fpi_instance": 0.8836,
+  "fpi_category": 0.9142,
+  "ood": 0.4412,
+  "shopee_synth": 0.9316
+ },
+ "n_queries": {
+  "fpi_category/test": 120,
+  "fpi_category/val": 80,
+  "fpi_instance/test": 231,
+  "fpi_instance/val": 158,
+  "ood/test": 36,
+  "ood/val": 24,
+  "shopee_synth/test": 257,
+  "shopee_synth/val": 171
+ },
+ "label": "[Thật–tổng hợp] – truy vấn là ảnh thật bị biến đổi; chưa có ảnh khách chụp ngoài đời",
+ "elapsed_s": 19.3,
+ "threads": 2,
+ "command": "python eval/calibrate_visual_gate.py"
+}

@@ -68,6 +68,53 @@ Kết quả pytest trên máy này (12/11/2026, sau khi hợp nhất `src/msa`, 
 
 Mọi test bị skip đều do thiếu file dữ liệu nặng hoặc là test `live`.
 
+## App Streamlit (từ 30/11/2026) – catalog hợp nhất, review runtime
+Làm theo 5 giai đoạn: (1) dữ liệu + SQLite + Chroma ✅, (2) CRUD + đồng bộ ✅, (3) RAG + guard ✅, (4) Router/Agent + UI ✅, (5) đánh giá + tối ưu ✅. **Mọi số của app: `results/TONG_HOP_KET_QUA_APP.md`.**
+Chạy app: `.venv/Scripts/python.exe -m streamlit run app/main.py` → http://localhost:8501 (`.streamlit/config.toml`: chỉ localhost, tắt telemetry). Trang ở `app/views/`; tài nguyên nặng nạp 1 lần trong `app/resources.py` (`st.cache_resource`).
+
+**CRUD review** – mọi ghi đi qua `msa.store.review_service.ReviewService` (không UPDATE bảng `reviews` trực tiếp, vì Chroma sẽ lệch):
+mã hoá NGOÀI transaction → `BEGIN IMMEDIATE` → SQLite (+ `has_reviews`) → Chroma theo review_id → COMMIT. Chroma lỗi ⇒ ROLLBACK + `ReviewSyncError`; COMMIT lỗi sau khi Chroma đã ghi ⇒ bù trừ vector về bản chụp trước đó. Sau commit: dựng lại BM25 của SP (`bm25_cache.py`), xoá cache trả lời + cache LLM của SP (`answer_cache.py`, lưu `llm_key` của LLMGateway), gọi hook `on_change`. Review gốc ViMRHP chỉ xoá mềm, không sửa nội dung. Nhật ký: `runtime/logs/review_ops.jsonl`. Đo độ trễ: `scripts/bench_crud.py` (chạy trên bản sao `data/`).
+
+**RAG grounded** – `msa.rag.grounded.GroundedQA` (prompt `03_Chien/prompts/rag_grounded_v2.md`, v1 giữ nguyên vì số cũ):
+retrieve `msa.rag.review_retriever.ReviewHybridRetriever` (BM25 theo SP + Chroma lọc product_id, RRF k=60, top-5; embedder e5-small – chọn bằng `eval/eval_retrieval.py`) → Gemini qua LLMGateway (temperature 0, cache) → guard bằng code (bỏ câu không trích `[review_id]` thuộc các review đã đưa vào; 0 câu ⇒ "Hiện chưa có review nào nói về …"). Lỗi/429 ⇒ `CircuitBreaker` mở (PerDay 1 h, phút 60 s, lỗi khác 30 s) ⇒ chế độ trích xuất (2–3 câu review nguyên văn, không LLM). SP không review ⇒ thông báo hệ thống + gợi ý thêm review. Ollama (`msa.rag.ollama_llm`, `MSA_LOCAL_LLM`) **tắt** – đo ở `results/rag/bench_ollama.json` (CPU p50 ~10,9 s, 6,7% còn trích dẫn hợp lệ). Ollama tự dùng GPU nếu có → luôn truyền `num_gpu=0` khi đo cho máy đích.
+Key Gemini trong `.env` có dạng `<...>`: đọc bằng `msa.paths.env_value("GEMINI_API_KEY")` (không ghi vào os.environ) rồi truyền `LLMGateway(api_key=...)`. Eval RAG: `eval/eval_retrieval.py` (so model), `eval/eval_retrieval_runtime.py` (đúng retriever của app), `eval/smoke_gemini_qa.py` (3 lời gọi thật).
+
+**Agent** – `msa.agent.shop_agent.ShopAgent` (ghép bằng `build_agent`, dùng chung cho app/test/đo): chỉ ảnh → visual top-5; ảnh + câu hỏi → gắn SP khi top1 ≥ τ_v **và** top1−top2 ≥ δ (δ = 0,08 từ `results/agent/visual_gate.json`, `eval/calibrate_visual_gate.py`), không chắc → top-3 + `pending_question`, khách chọn rồi mới trả lời; chỉ text → `msa.agent.intent_clf.IntentRouter`: luật của Trung → TF-IDF char + LR (seed) → Gemini chỉ khi < τ_intent=0,6 (dùng chung `CircuitBreaker` với QA). Search/compare dùng lại `TextSearcher`/`compare_products` của Hoàng trên `catalog_frame()` (số review đọc sống từ SQLite). Mỗi response có `label` (store/gemini/system → 3 nhãn UI), `route`, `stage`, `latency_ms`; log `logs/requests.jsonl` (`MSA_REQUEST_LOG`; không ghi ảnh, session băm). Đánh giá router: `eval/eval_router.py [--llm]` (tuning 78 ≠ held-out 49). Router của Trung đã sửa 2 regex thiếu `` (`o to` khớp "có tốt", `tat` khớp "tất cả").
+
+**Đánh giá + tối ưu (Giai đoạn 5)** – script trong `eval/`, kết quả trong `results/`:
+```bash
+$PY eval/eval_rag.py generate      # 280 câu, Gemini THEO LÔ (~6 lời gọi), guard như app → rag_eval_summary.json
+$PY eval/eval_rag.py rescore       # chấm lại từ câu trả lời thô đã lưu (sau khi sửa guard) – không gọi LLM
+$PY eval/eval_rag.py judge         # 50 câu, giám khảo gemini-3.5-flash [LLM chấm] (2 lời gọi)
+$PY eval/eval_rag.py export        # results/rag/human_rating_50.csv cho 2 người chấm; sau đó: eval_rag.py agreement
+$PY eval/eval_router.py --llm      # router: tuning 78 vs held-out 49 (+ tầng Gemini, 1 lời gọi lô/tập)
+$PY eval/bench_latency.py --encoder torch --img-cache --tag final   # 6 luồng × 30 lượt, ghim 2 lõi, LLM giả
+$PY eval/bench_visual_opt.py       # torch vs ONNX fp32/int8 vs FashionCLIP + cache hash ảnh (mỗi biến thể 1 tiến trình)
+$PY eval/report_optimizations.py   # bảng Trước/Sau/Δ → results/opt/optimizations.md
+$PY eval/measure_app_ram.py        # RAM server streamlit thật (Edge headless mở trang để nạp model)
+```
+Quota Gemini free tier = 20 lời gọi/ngày/MỖI model: mọi đánh giá dùng lô + cache `runtime/cache/llm_cache_eval.sqlite`; đếm lời gọi trong `runtime/logs/llm_calls.jsonl` trước khi chạy. Đo hiệu năng luôn ghim 2 lõi (`psutil.Process().cpu_affinity([0, 1])`) – máy dev có 16 CPU. ONNX int8 đã đo là chậm hơn + kém hơn trên máy này → mặc định torch (`MSA_VISUAL_ENCODER` để đổi). `log llm_calls.jsonl` chứa cả lượt đo cũ của thành viên → lọc theo `ts` khi thống kê.
+
+| Thành phần | Vị trí |
+|---|---|
+| SQLite `products` + `reviews` (+ `meta`) | `src/msa/store/db.py` → `data/msa.sqlite` |
+| Vector review (Chroma, 1 review = 1 vector, id = review_id, collection `reviews__<model>`) | `src/msa/store/review_vectors.py` → `data/chroma/` |
+| Index ảnh hợp nhất FPI + ViMRHP (FAISS Flat, chỉ đọc) | `scripts/build_unified_index.py` → `data/indexes/unified_dinov2_s/` |
+| Script dựng dữ liệu, kiểm SQLite ⇄ Chroma | `scripts/` |
+| Test của app | `tests/app/` (chạy cùng `python -m pytest -q` ở thư mục này) |
+| Số đo của app | `results/` (gốc dự án) |
+
+Dựng dữ liệu (theo thứ tự; `data/` không commit; đường dẫn lấy từ `MSA_*` trong `.env` qua `msa.paths.load_env_paths()`, hàm này không bao giờ đọc key):
+```bash
+$PY 02_TuanDat/src/scripts/03_clean.py --out data/build   # 4.385 SP FPI (không ghi đè results/ của Đạt)
+$PY scripts/download_vimrhp_images.py                      # 428 ảnh → data/images/vimrhp/
+$PY scripts/build_catalog.py [--force]                     # SQLite; --force XOÁ review người dùng
+$PY scripts/build_unified_index.py --model dinov2_s        # dùng lại vector FPI của Khoa, chỉ mã hoá 428 ảnh mới
+$PY scripts/build_review_vectors.py --model e5_small       # ~6 phút trên 2 luồng
+$PY scripts/check_consistency.py                           # exit 0 nếu số review active = số vector
+```
+Quy ước: `image_path` trong DB có dạng `fpi:<rel>` / `vimrhp:<rel>` (giải bằng `msa.paths.resolve_image`), không lưu đường dẫn tuyệt đối. Review ViMRHP: `author_name = "Khách hàng Shopee (ẩn danh)"` (dataset không có tên người review); review do nhóm thêm thì bắt buộc nhập tên (CHECK trong schema). Biến môi trường mới: `MSA_DATA_DIR`, `MSA_DB_PATH`, `MSA_CHROMA_DIR`, `MSA_VIMRHP_IMAGES`, `MSA_CLEAN_CATALOG`, `MSA_UNIFIED_INDEX`, `MSA_VISUAL_MODEL`, `MSA_REVIEW_EMBEDDER`, `MSA_RESULTS_DIR`. Thư viện ghim ở `requirements.txt` (gốc dự án).
+
 ## Quy ước BẮT BUỘC
 - **Không commit `.env`** hay bất kỳ key nào. Key Gemini đặt qua `GEMINI_API_KEY` hoặc `MSA_ENV_FILE`/`MSA_GEMINI_KEY_FILE`. Không in key ra màn hình, không ghi key vào log, kết quả, README hay test.
 - **Không bịa số liệu.** Số nào chưa đo thì ghi `CHƯA ĐO`, kèm lệnh/script sẽ sinh ra số đó. Thông tin công khai mà không chắc chắn (giá API, license, tên model) thì gắn nhãn `[cần xác minh]`.

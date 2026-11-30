@@ -1,0 +1,542 @@
+{
+ "label": "[LLM chấm] – giám khảo gemini, KHÁC model sinh; chưa có người chấm lại",
+ "judge_model": "gemini-3.5-flash",
+ "generator_model": "gemini-3.5-flash-lite",
+ "n_sample": 50,
+ "n_scored": 50,
+ "sample_rule": "seed 42: 40 câu có trả lời + 10 câu từ chối, trong số câu in_scope",
+ "batches": [
+  {
+   "error": null,
+   "cached": false,
+   "tokens_in": 10357,
+   "tokens_out": 1246,
+   "tokens_thinking": 0,
+   "latency_ms": 6980.475399999705,
+   "model": "gemini-3.5-flash",
+   "parse_error": null,
+   "n": 25
+  },
+  {
+   "error": null,
+   "cached": false,
+   "tokens_in": 10394,
+   "tokens_out": 1228,
+   "tokens_thinking": 0,
+   "latency_ms": 5122.697999999218,
+   "model": "gemini-3.5-flash",
+   "parse_error": null,
+   "n": 25
+  }
+ ],
+ "faithfulness_mean_answered": 0.9917,
+ "answers_fully_faithful_rate": 0.975,
+ "relevance_mean_0_2": 1.96,
+ "relevance_2_rate": 0.98,
+ "refusals_judged_appropriate": "10/10",
+ "items": [
+  {
+   "qid": "qa259",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa037",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa009",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa101",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 3,
+   "claims_supported": 3,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa090",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa083",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa046",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa034",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa226",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 5,
+   "claims_supported": 5,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa030",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa242",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa186",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa011",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa010",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa031",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 3,
+   "claims_supported": 3,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa081",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa086",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa214",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 3,
+   "claims_supported": 3,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa246",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 3,
+   "claims_supported": 3,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa269",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa232",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 3,
+   "claims_supported": 2,
+   "faithfulness": 0.6666666666666666,
+   "relevance": 2,
+   "unsupported": [
+    "nỉ bông"
+   ]
+  },
+  {
+   "qid": "qa074",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa263",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 3,
+   "claims_supported": 3,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa185",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa082",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa194",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa102",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa002",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa053",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa260",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa158",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa240",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa051",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa256",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa157",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa264",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa257",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa171",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 1,
+   "claims_supported": 1,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa032",
+   "answerable": false,
+   "refused": false,
+   "claims_total": 2,
+   "claims_supported": 2,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa163",
+   "answerable": true,
+   "refused": false,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 0,
+   "unsupported": []
+  },
+  {
+   "qid": "qa276",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa104",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa208",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa080",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa273",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa012",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa243",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa172",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa192",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  },
+  {
+   "qid": "qa036",
+   "answerable": false,
+   "refused": true,
+   "claims_total": 0,
+   "claims_supported": 0,
+   "faithfulness": 1.0,
+   "relevance": 2,
+   "unsupported": []
+  }
+ ],
+ "command": "python eval/eval_rag.py judge --model gemini-3.5-flash"
+}

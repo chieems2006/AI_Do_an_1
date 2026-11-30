@@ -1,0 +1,127 @@
+{
+ "n_per_op": 30,
+ "model": "intfloat/multilingual-e5-small",
+ "threads": 2,
+ "embedder_load_s": 19.47,
+ "warmup_ops": 6,
+ "ops": {
+  "add": {
+   "bm25_ms": {
+    "p50": 2.28,
+    "p95": 3.42,
+    "mean": 2.37
+   },
+   "cache_ms": {
+    "p50": 0.22,
+    "p95": 0.3,
+    "mean": 0.23
+   },
+   "chroma_ms": {
+    "p50": 17.63,
+    "p95": 20.2,
+    "mean": 17.72
+   },
+   "embed_ms": {
+    "p50": 37.18,
+    "p95": 41.4,
+    "mean": 37.43
+   },
+   "end_to_end_ms": {
+    "p50": 58.0,
+    "p95": 66.96,
+    "mean": 59.73
+   },
+   "sqlite_ms": {
+    "p50": 0.1,
+    "p95": 0.12,
+    "mean": 0.1
+   },
+   "total_ms": {
+    "p50": 22.36,
+    "p95": 25.26,
+    "mean": 22.3
+   }
+  },
+  "update": {
+   "bm25_ms": {
+    "p50": 2.38,
+    "p95": 3.44,
+    "mean": 2.41
+   },
+   "cache_ms": {
+    "p50": 0.23,
+    "p95": 0.32,
+    "mean": 0.23
+   },
+   "chroma_ms": {
+    "p50": 19.07,
+    "p95": 21.58,
+    "mean": 20.45
+   },
+   "embed_ms": {
+    "p50": 36.76,
+    "p95": 38.99,
+    "mean": 36.25
+   },
+   "end_to_end_ms": {
+    "p50": 60.73,
+    "p95": 64.12,
+    "mean": 61.45
+   },
+   "sqlite_ms": {
+    "p50": 0.04,
+    "p95": 0.06,
+    "mean": 0.05
+   },
+   "total_ms": {
+    "p50": 23.67,
+    "p95": 26.48,
+    "mean": 25.2
+   }
+  },
+  "delete": {
+   "bm25_ms": {
+    "p50": 2.1,
+    "p95": 2.84,
+    "mean": 2.09
+   },
+   "cache_ms": {
+    "p50": 0.2,
+    "p95": 0.32,
+    "mean": 0.23
+   },
+   "chroma_ms": {
+    "p50": 16.91,
+    "p95": 19.72,
+    "mean": 17.13
+   },
+   "end_to_end_ms": {
+    "p50": 21.48,
+    "p95": 24.02,
+    "mean": 21.38
+   },
+   "sqlite_ms": {
+    "p50": 0.05,
+    "p95": 0.06,
+    "mean": 0.05
+   },
+   "total_ms": {
+    "p50": 21.48,
+    "p95": 24.02,
+    "mean": 21.38
+   }
+  }
+ },
+ "consistency_after": {
+  "collection": "reviews__e5_small",
+  "n_active_sqlite": 9317,
+  "n_vectors_chroma": 9317,
+  "n_missing_vectors": 0,
+  "n_orphan_vectors": 0,
+  "missing_sample": [],
+  "orphan_sample": [],
+  "ok": true
+ },
+ "note": "Đo trên bản sao data/ (SQLite WAL + Chroma persistent); end_to_end = mã hoá + SQLite + Chroma + BM25 + xoá cache. Máy phát triển 16 CPU, torch giới hạn 2 luồng.",
+ "command": "python scripts/bench_crud.py --n 30"
+}

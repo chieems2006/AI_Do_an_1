@@ -5,6 +5,9 @@
 - Router v0 = luật từ khoá trên văn bản đã chuẩn hoá (bỏ dấu, teencode) + ngữ cảnh phiên (SP đang xem, kết quả vừa tìm).
 - Tuỳ chọn: bộ phân loại embedding (prototype k-NN, multilingual-e5-small) chỉ dùng khi luật không chắc.
 - Hỏi lại tối đa 1 lần (clarify) rồi chuyển Gemini.
+
+Sửa 30/11/2026 (app Streamlit): `o to` (ô tô) thiếu ranh giới từ nên khớp "c[o to]t" → "có tốt không" bị đẩy sang
+gemini_ood; `tat\b` (tất/vớ) khớp "tất cả". Đã thêm `\b`. Số v1 cũ giữ nguyên ở 01_Trung/results/router_eval_v1.json.
 """
 from __future__ import annotations
 
@@ -56,8 +59,8 @@ CUES: dict[str, list[tuple[str, float]]] = {
     "gemini_ood": [
         (r"thoi tiet|gia vang|ty gia|gia xang|bong da|tran dau|ty so|code|python|java|lap trinh|nau an|mon an|cong thuc|chinh tri|bau cu|"
          r"phuong trinh|\btoan\b|lich su|dich (sang|giup)|tieng anh la|bitcoin|chung khoan|co phieu|dien thoai|iphone|laptop(?! bag)|"
-         r"may tinh|xe may|o to|\bphim\b|bai hat|ca si|ve may bay|khach san|benh|thuoc|bac si|"
-         r"dong ho|trang suc|khuyen tai|nhan cuoi|vong tay|my pham|son moi|nuoc hoa|kem chong nang|tat\b|\bvo\b", 2.0),
+         r"may tinh|xe may|\bo to\b|\bphim\b|bai hat|ca si|ve may bay|khach san|benh|thuoc|bac si|"
+         r"dong ho|trang suc|khuyen tai|nhan cuoi|vong tay|my pham|son moi|nuoc hoa|kem chong nang|\btat\b(?! ca\b)|\bvo\b", 2.0),
         (r"cach phoi|phoi do|mix do|xu huong|\btrend\b|cach giat|giat (giay|ao|quan)|bao quan|ve sinh (giay|tui|ao)|"
          r"mac gi (di|cho|khi)|hop voi (dang|mau da|tone)|dang nguoi|tone da|phong cach .* la gi|lich su (cua )?(giay|ao)", 1.5),
     ],

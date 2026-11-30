@@ -1,0 +1,14 @@
+{
+ "model_key": "e5_small",
+ "model": "intfloat/multilingual-e5-small",
+ "collection": "reviews__e5_small",
+ "n_reviews_sqlite_active": 9317,
+ "n_vectors_chroma": 9317,
+ "dim": 384,
+ "embedder_load_s": 24.09,
+ "encode_s": 362.26,
+ "encode_ms_per_review": 38.88,
+ "chroma_upsert_s": 9.7,
+ "threads": 2,
+ "command": "python scripts/build_review_vectors.py --model e5_small"
+}
