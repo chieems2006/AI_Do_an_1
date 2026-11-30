@@ -1,0 +1,56 @@
+{
+ "src_name": "dataset_quan_ao_mu_giay",
+ "n_images": 400,
+ "dry_run": false,
+ "by_folder": {
+  "ao": 100,
+  "giay": 100,
+  "mu": 100,
+  "quan": 100
+ },
+ "match": {
+  "ten_file": 89,
+  "phash": 311
+ },
+ "filename_id_hash_agrees": 89,
+ "n_filename_ids": 89,
+ "phash_best_dist_max": 6,
+ "phash_ambiguous_ties": 12,
+ "status": {
+  "add": 265,
+  "skip_đã": 134,
+  "skip_trùng": 1
+ },
+ "added_by_type": {
+  "clothing/top": 85,
+  "clothing/outerwear": 5,
+  "clothing/dress": 1,
+  "footwear/heel_flat": 25,
+  "footwear/leather_shoe": 7,
+  "footwear/sneaker": 57,
+  "clothing/bottom": 85
+ },
+ "catalog_after": {
+  "fpi/accessory": 700,
+  "fpi/clothing": 2176,
+  "fpi/footwear": 1489,
+  "fpi/headwear": 285,
+  "vimrhp/accessory": 12,
+  "vimrhp/clothing": 174,
+  "vimrhp/footwear": 170,
+  "vimrhp/headwear": 5,
+  "vimrhp/out_of_scope": 67
+ },
+ "n_products_after": 5078,
+ "params": {
+  "max_dist": 8,
+  "dup_rule": "03_clean drop_b: phash=0 & cùng type/brand/màu & Jaccard≥0.6",
+  "max_side": 512
+ },
+ "raw_fpi_items": 44072,
+ "raw_hash_s": 27.5,
+ "total_s": 66.6,
+ "label": "[Thật–thật] đếm từ dữ liệu",
+ "command": "python scripts/import_extra_images.py --src <thư mục> ",
+ "next": "python scripts/build_unified_index.py --model dinov2_s --reuse-from data/indexes/unified_dinov2_s"
+}

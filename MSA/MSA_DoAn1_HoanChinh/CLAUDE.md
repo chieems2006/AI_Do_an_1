@@ -109,11 +109,12 @@ Dựng dữ liệu (theo thứ tự; `data/` không commit; đường dẫn lấ
 $PY 02_TuanDat/src/scripts/03_clean.py --out data/build   # 4.385 SP FPI (không ghi đè results/ của Đạt)
 $PY scripts/download_vimrhp_images.py                      # 428 ảnh → data/images/vimrhp/
 $PY scripts/build_catalog.py [--force]                     # SQLite; --force XOÁ review người dùng
-$PY scripts/build_unified_index.py --model dinov2_s        # dùng lại vector FPI của Khoa, chỉ mã hoá 428 ảnh mới
+$PY scripts/import_extra_images.py --src <thư mục>          # tuỳ chọn: SP FPI bổ sung từ thư mục ảnh {ao,quan,giay,mu} (đã nhập 265 SP từ dataset_quan_ao_mu_giay)
+$PY scripts/build_unified_index.py --model dinov2_s        # dùng lại vector FPI của Khoa, chỉ mã hoá 428 ảnh mới (sau nhập bổ sung: --reuse-from data/indexes/unified_dinov2_s)
 $PY scripts/build_review_vectors.py --model e5_small       # ~6 phút trên 2 luồng
 $PY scripts/check_consistency.py                           # exit 0 nếu số review active = số vector
 ```
-Quy ước: `image_path` trong DB có dạng `fpi:<rel>` / `vimrhp:<rel>` (giải bằng `msa.paths.resolve_image`), không lưu đường dẫn tuyệt đối. Review ViMRHP: `author_name = "Khách hàng Shopee (ẩn danh)"` (dataset không có tên người review); review do nhóm thêm thì bắt buộc nhập tên (CHECK trong schema). Biến môi trường mới: `MSA_DATA_DIR`, `MSA_DB_PATH`, `MSA_CHROMA_DIR`, `MSA_VIMRHP_IMAGES`, `MSA_CLEAN_CATALOG`, `MSA_UNIFIED_INDEX`, `MSA_VISUAL_MODEL`, `MSA_REVIEW_EMBEDDER`, `MSA_RESULTS_DIR`. Thư viện ghim ở `requirements.txt` (gốc dự án).
+Quy ước: `image_path` trong DB có dạng `fpi:<rel>` / `vimrhp:<rel>` / `extra:<product_id>.jpg` (ảnh bổ sung, `MSA_EXTRA_IMAGES`; metadata tra từ FPI gốc `MSA_FPI_RAW`) (giải bằng `msa.paths.resolve_image`), không lưu đường dẫn tuyệt đối. Review ViMRHP: `author_name = "Khách hàng Shopee (ẩn danh)"` (dataset không có tên người review); review do nhóm thêm thì bắt buộc nhập tên (CHECK trong schema). Biến môi trường mới: `MSA_DATA_DIR`, `MSA_DB_PATH`, `MSA_CHROMA_DIR`, `MSA_VIMRHP_IMAGES`, `MSA_CLEAN_CATALOG`, `MSA_UNIFIED_INDEX`, `MSA_VISUAL_MODEL`, `MSA_REVIEW_EMBEDDER`, `MSA_RESULTS_DIR`, `MSA_EXTRA_IMAGES`, `MSA_FPI_RAW`, `MSA_EXTRA_SRC`. Thư viện ghim ở `requirements.txt` (gốc dự án).
 
 ## Quy ước BẮT BUỘC
 - **Không commit `.env`** hay bất kỳ key nào. Key Gemini đặt qua `GEMINI_API_KEY` hoặc `MSA_ENV_FILE`/`MSA_GEMINI_KEY_FILE`. Không in key ra màn hình, không ghi key vào log, kết quả, README hay test.

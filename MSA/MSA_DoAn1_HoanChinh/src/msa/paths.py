@@ -135,8 +135,18 @@ def results_dir() -> Path:
     return env_path("MSA_RESULTS_DIR", PROJECT_ROOT / "results")
 
 
+def extra_images_dir() -> Path:
+    """Ảnh SP FPI bổ sung nhập từ thư mục ngoài (scripts/import_extra_images.py → data/images/extra/<product_id>.jpg)."""
+    return env_path("MSA_EXTRA_IMAGES", data_dir() / "images" / "extra")
+
+
+def fpi_raw_dir() -> Path:
+    """Bản gốc FPI từ HuggingFace (parquet có id + metadata + ảnh 60×80) – để tra metadata ảnh bổ sung."""
+    return env_path("MSA_FPI_RAW", shared_data().parent / "raw" / "fpi" / "data")
+
+
 # image_path trong SQLite lưu tương đối, có tiền tố gốc → không có đường dẫn tuyệt đối trong DB
-IMAGE_ROOTS = {"fpi": shared_data, "vimrhp": vimrhp_images_dir}
+IMAGE_ROOTS = {"fpi": shared_data, "vimrhp": vimrhp_images_dir, "extra": extra_images_dir}
 
 
 def resolve_image(image_path: str | None) -> Path | None:

@@ -1,6 +1,6 @@
 {
  "model": "dinov2_s",
- "n_items": 4813,
+ "n_items": 5078,
  "dim": 384,
  "index": "IndexFlatIP",
  "tau_v": 0.5923,
@@ -9,21 +9,21 @@
  "tau_v_note": "τ_v hiệu chỉnh trên OOD là ảnh studio FPI; ảnh Shopee chưa có trong tập hiệu chỉnh",
  "gate_tau": 0.0,
  "by_source": {
-  "fpi": 4385,
+  "fpi": 4650,
   "vimrhp": 428
  },
  "image_path_format": "<root>:<rel>",
- "n_reused": 4385,
- "n_embedded": 428,
- "embedder_load_s": 13.04,
- "embed_new_s": 74.19,
- "embed_ms_per_image": 173.3,
+ "n_reused": 4813,
+ "n_embedded": 265,
+ "embedder_load_s": 11.19,
+ "embed_new_s": 63.65,
+ "embed_ms_per_image": 240.2,
  "reuse_check": {
   "n": 20,
   "cos_min": 1.0,
   "cos_mean": 1.0
  },
- "build_total_s": 90.68,
+ "build_total_s": 80.26,
  "threads": 2,
  "command": "python scripts/build_unified_index.py --model dinov2_s"
 }

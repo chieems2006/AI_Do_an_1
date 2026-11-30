@@ -12,8 +12,29 @@ Dữ liệu: `shared_data v1` + catalog sau làm sạch (`03_clean.py`) + 428 �
 | SP ViMRHP (bỏ đồng hồ; 67 SP `in_scope=0` theo QUYET_DINH mục B) | 428 | như trên |
 | Review ViMRHP (author_name = "Khách hàng Shopee (ẩn danh)" – dataset không có tên) | 9.317 | như trên |
 | Ảnh ViMRHP tải được | 428/428 | `results/data/vimrhp_images.json` |
-| Vector ảnh trong index hợp nhất DINOv2-S (dùng lại 4.385 vector của Khoa) | 4.813 | `results/data/unified_index_dinov2_s.json` |
+| Vector ảnh trong index hợp nhất DINOv2-S (dùng lại 4.385 vector của Khoa) | 4.813 (trước khi nhập bổ sung) → **5.078** | `results/data/unified_index_dinov2_s.json` |
 | Vector review Chroma (= review active SQLite) | 9.317 = 9.317 | `results/data/review_vectors_e5_small.json` |
+
+### 1b. Nhập SP bổ sung từ thư mục ảnh (`dataset_quan_ao_mu_giay`, 400 ảnh, không kèm metadata) – [Thật–thật]
+
+Ảnh là bản gốc độ phân giải cao của FPI. Metadata tra từ FPI gốc (44.072 SP): 89 ảnh tên file là id FPI (89/89 khớp cả
+hash), 311 ảnh còn lại nhận id bằng pHash+dHash ảnh 60×80 (khoảng cách lớn nhất 6/128; 12 ca hoà điểm, 11 ca hai ứng viên
+cùng metadata, 1 ca khác màu `giay_074` Brown/Maroon – FPI dùng chung một ảnh). Làm sạch theo đúng quy tắc 03_clean.py.
+
+| Kết quả | Số |
+|---|---|
+| Thêm mới (áo 85 top + 5 outerwear + 1 dress, quần 85, giày 57 sneaker + 25 heel_flat + 7 leather_shoe) | **265** |
+| Bỏ – đã có trong catalog (98/100 ảnh `mu/`) | 134 |
+| Bỏ – trùng ảnh theo quy tắc drop_b của 03_clean | 1 |
+| Catalog sau nhập: FPI 4.650 + ViMRHP 428 | 5.078 |
+
+`results/data/extra_import.json` + `.csv` (lý do từng ảnh) · `python scripts/import_extra_images.py --src <thư mục>`
+rồi `python scripts/build_unified_index.py --model dinov2_s --reuse-from data/indexes/unified_dinov2_s` (chỉ mã hoá 265 ảnh, 64 s, 2 luồng).
+
+Kiểm tra bằng chính ảnh trong thư mục làm truy vấn (`results/data/extra_import_check.json` · `python eval/check_extra_import.py --src <thư mục>`)
+[Thật–tổng hợp]: SP mới top-1 đúng **265/265**; SP đã có (vector dựng từ ảnh 60×80) chỉ **87/135** – ảnh độ phân giải cao
+của cùng SP lệch miền so với ảnh 60×80 trong index (lỗi chủ yếu ở mũ: nhầm sang mũ cùng kiểu khác màu/logo).
+Các số latency/RAM/cổng δ ở mục 4–6 đo TRƯỚC khi nhập (index 4.813); index tăng 265 × 384 float ≈ 0,4 MB.
 
 ## 2. CRUD review + đồng bộ (Giai đoạn 2) – [Thật–thật], 30 lượt/thao tác
 

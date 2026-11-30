@@ -71,7 +71,8 @@ pip install -r requirements.txt                       # bản ghim (torch CPU: x
 python 02_TuanDat/src/scripts/03_clean.py --out data/build      # 1 lần: 4.385 SP FPI sau làm sạch
 python scripts/download_vimrhp_images.py                         # 1 lần: ảnh 428 SP Shopee
 python scripts/build_catalog.py                                  # 1 lần: SQLite data/msa.sqlite
-python scripts/build_unified_index.py --model dinov2_s           # 1 lần: FAISS ảnh FPI + Shopee
+python scripts/import_extra_images.py --src <thư mục ảnh>         # tuỳ chọn: thêm SP FPI từ thư mục {ao,quan,giay,mu}/*.jpg
+python scripts/build_unified_index.py --model dinov2_s           # 1 lần: FAISS ảnh FPI + Shopee (+ ảnh bổ sung)
 python scripts/build_review_vectors.py --model e5_small          # 1 lần: Chroma (~6 phút, 2 luồng)
 python scripts/check_consistency.py                              # SQLite ⇄ Chroma phải khớp
 streamlit run app/main.py                                        # → http://localhost:8501

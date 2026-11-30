@@ -1,0 +1,355 @@
+{
+ "by_status": {
+  "add": {
+   "n": 265,
+   "top1_correct": 265,
+   "s1_median": 0.9992
+  },
+  "skip": {
+   "n": 135,
+   "top1_correct": 87,
+   "s1_median": 0.8856
+  }
+ },
+ "misses": [
+  {
+   "file": "ao/10029.jpg",
+   "product_id": "fpi_10029",
+   "top1": "fpi_10017",
+   "s1": 0.8547000288963318,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "ao/10662.jpg",
+   "product_id": "fpi_10662",
+   "top1": "fpi_10665",
+   "s1": 0.9045000076293945,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "ao/12808.jpg",
+   "product_id": "fpi_12808",
+   "top1": "fpi_12809",
+   "s1": 0.9287999868392944,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "ao/ao_063.jpg",
+   "product_id": "fpi_13329",
+   "top1": "fpi_13330",
+   "s1": 0.7694000005722046,
+   "reason": "trùng ảnh với fpi_13330"
+  },
+  {
+   "file": "giay/giay_003.jpg",
+   "product_id": "fpi_15739",
+   "top1": "fpi_12691",
+   "s1": 0.8866000175476074,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "giay/giay_009.jpg",
+   "product_id": "fpi_7230",
+   "top1": "fpi_21103",
+   "s1": 0.9021999835968018,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "giay/giay_031.jpg",
+   "product_id": "fpi_14498",
+   "top1": "fpi_54536",
+   "s1": 0.8776999711990356,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "giay/giay_038.jpg",
+   "product_id": "fpi_22101",
+   "top1": "fpi_8962",
+   "s1": 0.8855999708175659,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "giay/giay_062.jpg",
+   "product_id": "fpi_13844",
+   "top1": "fpi_5464",
+   "s1": 0.8849999904632568,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "giay/giay_073.jpg",
+   "product_id": "fpi_7379",
+   "top1": "fpi_8072",
+   "s1": 0.8572999835014343,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "giay/giay_079.jpg",
+   "product_id": "fpi_3459",
+   "top1": "fpi_4641",
+   "s1": 0.8673999905586243,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "giay/giay_089.jpg",
+   "product_id": "fpi_56679",
+   "top1": "fpi_14356",
+   "s1": 0.8385999798774719,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/10785.jpg",
+   "product_id": "fpi_10785",
+   "top1": "fpi_10784",
+   "s1": 0.8999000191688538,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_001.jpg",
+   "product_id": "fpi_58150",
+   "top1": "fpi_38564",
+   "s1": 0.8646000027656555,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_006.jpg",
+   "product_id": "fpi_49242",
+   "top1": "fpi_18214",
+   "s1": 0.870199978351593,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_007.jpg",
+   "product_id": "fpi_40062",
+   "top1": "fpi_9977",
+   "s1": 0.8919000029563904,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_012.jpg",
+   "product_id": "fpi_29107",
+   "top1": "fpi_49240",
+   "s1": 0.8496999740600586,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_013.jpg",
+   "product_id": "fpi_19886",
+   "top1": "fpi_3436",
+   "s1": 0.8802000284194946,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_014.jpg",
+   "product_id": "fpi_25715",
+   "top1": "fpi_25709",
+   "s1": 0.8608999848365784,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_019.jpg",
+   "product_id": "fpi_30641",
+   "top1": "fpi_3615",
+   "s1": 0.871999979019165,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_020.jpg",
+   "product_id": "fpi_19971",
+   "top1": "fpi_19969",
+   "s1": 0.9021000266075134,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_021.jpg",
+   "product_id": "fpi_19433",
+   "top1": "fpi_17951",
+   "s1": 0.8883000016212463,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_023.jpg",
+   "product_id": "fpi_43073",
+   "top1": "fpi_1656",
+   "s1": 0.8849999904632568,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_026.jpg",
+   "product_id": "fpi_40766",
+   "top1": "fpi_40765",
+   "s1": 0.7847999930381775,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_027.jpg",
+   "product_id": "fpi_17954",
+   "top1": "fpi_19434",
+   "s1": 0.847000002861023,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_028.jpg",
+   "product_id": "fpi_15025",
+   "top1": "fpi_18212",
+   "s1": 0.852400004863739,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_030.jpg",
+   "product_id": "fpi_2360",
+   "top1": "fpi_49239",
+   "s1": 0.8101000189781189,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_039.jpg",
+   "product_id": "fpi_25711",
+   "top1": "fpi_25709",
+   "s1": 0.9064000248908997,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_040.jpg",
+   "product_id": "fpi_25710",
+   "top1": "fpi_25709",
+   "s1": 0.8978999853134155,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_041.jpg",
+   "product_id": "fpi_49807",
+   "top1": "fpi_18214",
+   "s1": 0.8511999845504761,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_043.jpg",
+   "product_id": "fpi_49238",
+   "top1": "fpi_9977",
+   "s1": 0.8790000081062317,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_051.jpg",
+   "product_id": "fpi_34793",
+   "top1": "fpi_34796",
+   "s1": 0.82669997215271,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_055.jpg",
+   "product_id": "fpi_29029",
+   "top1": "fpi_3615",
+   "s1": 0.8797000050544739,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_056.jpg",
+   "product_id": "fpi_36082",
+   "top1": "fpi_36087",
+   "s1": 0.8831999897956848,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_065.jpg",
+   "product_id": "fpi_9978",
+   "top1": "fpi_9977",
+   "s1": 0.8831999897956848,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_067.jpg",
+   "product_id": "fpi_19973",
+   "top1": "fpi_19969",
+   "s1": 0.8629000186920166,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_068.jpg",
+   "product_id": "fpi_29122",
+   "top1": "fpi_19951",
+   "s1": 0.8458999991416931,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_069.jpg",
+   "product_id": "fpi_29032",
+   "top1": "fpi_3615",
+   "s1": 0.8676000237464905,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_072.jpg",
+   "product_id": "fpi_43553",
+   "top1": "fpi_3449",
+   "s1": 0.864799976348877,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_073.jpg",
+   "product_id": "fpi_9434",
+   "top1": "fpi_38565",
+   "s1": 0.7361000180244446,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_075.jpg",
+   "product_id": "fpi_17957",
+   "top1": "fpi_3615",
+   "s1": 0.8751000165939331,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_079.jpg",
+   "product_id": "fpi_18904",
+   "top1": "fpi_3615",
+   "s1": 0.8819000124931335,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "mu/mu_084.jpg",
+   "product_id": "fpi_17533",
+   "top1": "fpi_19433",
+   "s1": 0.8668000102043152,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "quan/quan_035.jpg",
+   "product_id": "fpi_16517",
+   "top1": "fpi_28795",
+   "s1": 0.9513999819755554,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "quan/quan_049.jpg",
+   "product_id": "fpi_15749",
+   "top1": "fpi_14123",
+   "s1": 0.9406999945640564,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "quan/quan_054.jpg",
+   "product_id": "fpi_16613",
+   "top1": "fpi_15114",
+   "s1": 0.9546999931335449,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "quan/quan_067.jpg",
+   "product_id": "fpi_30616",
+   "top1": "fpi_32644",
+   "s1": 0.9283999800682068,
+   "reason": "đã có trong catalog"
+  },
+  {
+   "file": "quan/quan_072.jpg",
+   "product_id": "fpi_30610",
+   "top1": "fpi_14024",
+   "s1": 0.9290000200271606,
+   "reason": "đã có trong catalog"
+  }
+ ],
+ "index_items": 5078,
+ "label": "[Thật–tổng hợp] truy vấn = ảnh gốc độ phân giải cao trong thư mục nhập",
+ "command": "python eval/check_extra_import.py --src <thư mục>"
+}
