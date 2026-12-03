@@ -26,13 +26,13 @@ from msa.textnorm import normalize
 TEXT_ROUTES = [r for r in ROUTES if r != "visual"]
 TAU_INTENT = 0.6
 LLM_SYSTEM = (
-    "Bạn là bộ phân loại ý định cho trợ lý mua sắm thời trang (giày dép, quần áo, mũ, phụ kiện túi/thắt lưng/kính). "
+    "Bạn là bộ phân loại ý định cho trợ lý mua sắm thời trang (giày dép, quần áo, mũ, phụ kiện: túi/balo/thắt lưng/kính, trang sức, phụ kiện tóc, tất/vớ, khẩu trang). "
     "Chọn ĐÚNG MỘT nhãn cho tin nhắn của khách:\n"
     "- qa: hỏi về một sản phẩm cụ thể đang bàn (chất liệu, size, độ bền, giao hàng, review...)\n"
     "- search: muốn tìm/xem sản phẩm theo loại, màu, giới tính, giá...\n"
     "- compare: so sánh 2-3 sản phẩm\n"
     "- gemini_chitchat: chào hỏi, cảm ơn, nói chuyện phiếm\n"
-    "- gemini_ood: ngoài phạm vi cửa hàng (thời tiết, công nghệ, trang sức/đồng hồ/mỹ phẩm, cách phối đồ chung...)\n"
+    "- gemini_ood: ngoài phạm vi cửa hàng (thời tiết, công nghệ, đồng hồ/mỹ phẩm/nước hoa, phong thuỷ, cách phối đồ chung...)\n"
     "- clarify: quá mơ hồ, không đủ thông tin để làm gì\n"
     'Trả về JSON: {"route": "<nhãn>", "confidence": <0..1>}'
 )
@@ -126,6 +126,11 @@ class IntentRouter:
             probs = self.clf.predict_proba(text, session)
             best = max(probs, key=probs.get)
             alt = max((k for k in probs if k != "clarify"), key=probs.get)
+            # Câu CHỈ có danh từ SP ("vòng tay", "tất cả giày nam"), không có tín hiệu so sánh/hỏi đáp nào: LR không được
+            # đổi thành compare/qa chỉ vì phiên đang có kết quả trước (token ctxlast) – giữ quyết định search của luật.
+            bare_noun = rr is not None and rr.reason == "chi_co_danh_tu_sp" and rr.route == "search"
+            if bare_noun and best in ("compare", "qa") and rr.scores.get(best, 0.0) == 0.0:
+                return self._finish("search", rr.confidence, "rule", session, reason="chi_co_danh_tu_sp+chan_lr")
             if probs[best] >= self.tau:
                 return self._finish(best, probs[best], "lr", session, alt=alt,
                                     probs={k: round(v, 3) for k, v in probs.items()})

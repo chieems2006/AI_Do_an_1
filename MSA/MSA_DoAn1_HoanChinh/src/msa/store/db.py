@@ -5,6 +5,7 @@
   giải bằng `msa.paths.resolve_image` → DB không chứa đường dẫn tuyệt đối của máy nào.
 - `reviews.source` ∈ {vimrhp, user}; xoá là xoá mềm (`is_deleted=1`); `author_name` bắt buộc khác rỗng.
 - `products.has_reviews` = còn ≥ 1 review chưa xoá; cập nhật trong cùng transaction với thao tác review.
+- `collections(name, product_id, folder, file)`: bộ sưu tập SP (thư mục ảnh nhập bổ sung) cho trang Cửa hàng.
 """
 from __future__ import annotations
 
@@ -52,6 +53,15 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE INDEX IF NOT EXISTS ix_reviews_product ON reviews (product_id, is_deleted);
 
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+
+-- bộ sưu tập SP (vd "dataset_quan_ao_mu_giay": 399 SP từ thư mục ảnh nhập bổ sung) – trang Cửa hàng hiển thị theo bộ
+CREATE TABLE IF NOT EXISTS collections (
+    name       TEXT NOT NULL,
+    product_id TEXT NOT NULL REFERENCES products (product_id),
+    folder     TEXT,
+    file       TEXT,
+    PRIMARY KEY (name, product_id)
+);
 """
 
 PRODUCT_COLS = ["product_id", "source", "title", "product_type", "sub_category", "color", "gender", "image_path",
@@ -136,3 +146,15 @@ def active_reviews(con: sqlite3.Connection, product_id: str | None = None) -> li
 
 def count_active_reviews(con: sqlite3.Connection) -> int:
     return con.execute("SELECT COUNT(*) FROM reviews WHERE is_deleted = 0").fetchone()[0]
+
+
+def collection_names(con: sqlite3.Connection) -> list[tuple[str, int]]:
+    return [(r[0], r[1]) for r in con.execute("SELECT name, COUNT(*) FROM collections GROUP BY name ORDER BY name")]
+
+
+def set_collection(con: sqlite3.Connection, name: str, rows: Iterable[dict[str, Any]]) -> int:
+    """Ghi lại toàn bộ thành viên của 1 bộ sưu tập (xoá cũ, chèn mới) – gọi trong transaction()."""
+    con.execute("DELETE FROM collections WHERE name = ?", (name,))
+    data = [(name, r["product_id"], r.get("folder"), r.get("file")) for r in rows]
+    con.executemany("INSERT OR IGNORE INTO collections VALUES (?,?,?,?)", data)
+    return len(data)

@@ -22,7 +22,8 @@ import streamlit as st  # noqa: E402
 st.set_page_config(page_title="MSA – Trợ lý mua sắm thời trang", page_icon="👟", layout="wide")
 
 pages = [
-    st.Page("views/chat.py", title="Trợ lý", icon="🤖", default=True),
+    st.Page("views/shop.py", title="Cửa hàng", icon="🏬", default=True),
+    st.Page("views/chat.py", title="Trợ lý", icon="🤖"),
     st.Page("views/products.py", title="Sản phẩm", icon="🛍️"),
     st.Page("views/product_detail.py", title="Chi tiết & review", icon="📝"),
     st.Page("views/admin.py", title="Quản trị dữ liệu", icon="⚙️"),

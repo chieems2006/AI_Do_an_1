@@ -1,0 +1,31 @@
+{
+ "dry_run": false,
+ "n_out_of_scope_before": 67,
+ "n_moved_in_scope": 53,
+ "by_new_sub": {
+  "jewelry": 31,
+  "hair_accessory": 12,
+  "socks": 7,
+  "mask": 3
+ },
+ "reviews_now_searchable": 1226,
+ "still_out_of_scope": [
+  "BỘ NGỦ NỮ CAXA 🦋 SET PIJAMA MẶC NHÀ 2 MÀU XANH CAM🦋",
+  "Áo lót không gọng nâng ngực thời trang dành cho nữ",
+  "【SIYA Magic Tattoo】Hình xăm dán tạm thời 6cm x 10cm chống thấm nước kéo dài 10~1",
+  "Khăn lau kính Nano, khăn giấy chống bám hơi nước, giấy lau kính chống mờ sương, ",
+  "Dụng cụ bấm lỗ tai Neko sử dụng một lần tiện lợi dành cho người lớn và trẻ em kh",
+  "Áo ngực nữ cotton không gọng nâng ngực, áo lót nữ mềm mại thoáng mát tôn vòng 1 ",
+  "Dù Gấp Tự Động Chống Tia UV Kích Thước Lớn Bảo Vệ Tuyệt Vời",
+  "Áo lót mặc bầu và sau sinh chống chảy xệ cho bé bú Chicmom, chất su tăm mềm mịn,",
+  "Quần ngủ dài dáng rộng in họa tiết hoạt hình phong cách Hàn Quốc thời trang mùa ",
+  "Keo Dán Giày Siêu Dính - Keo Dán Giày Dép Chuyên Dụng 1630 Aodegu 60 ml - Dính S",
+  "100 Huy hiệu QIHE JEWELRY họa tiết mèo hoạt hình dễ thương làm phụ kiện balo quà",
+  "ICON Dù Gấp Tự Động 2 Chiều8 24 Xương UV Sunscreen Automatic Umbrella Retractabl",
+  "Bộ 2 Ống Tay Chống Nắng, Găng Tay Chống Nắng Hàn Quốc Let's slim",
+  "( HÀNG CHUẨN L1)_Áo lót, áo ngực Nữ,chống tụt Cài Trước đệm dày 5cm, siêu nâng, "
+ ],
+ "in_scope_after": 5064,
+ "label": "[Thật–thật] đếm từ dữ liệu",
+ "command": "python scripts/expand_scope.py"
+}

@@ -98,3 +98,12 @@ def get_agent():
     log = os.environ.get("MSA_REQUEST_LOG") or str(paths.PROJECT_ROOT / "logs" / "requests.jsonl")
     return build_agent(get_review_service(), qa, llm=get_gateway(), breaker=qa.breaker, visual=get_visual(),
                        log_path=log)
+
+
+@st.cache_resource(show_spinner="Đang dựng bộ tìm kiếm sản phẩm…")
+def get_precise():
+    """Tìm chính xác theo loại + màu + giới tính (dùng cho trang Cửa hàng; không nạp model nào)."""
+    from msa.agent.shop_agent import catalog_frame
+    from msa.api.product_query import PreciseSearcher
+
+    return PreciseSearcher(catalog_frame(db.connect(paths.db_path())))

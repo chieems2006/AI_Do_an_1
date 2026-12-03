@@ -13,17 +13,17 @@
   "vimrhp": 428
  },
  "image_path_format": "<root>:<rel>",
- "n_reused": 4813,
- "n_embedded": 265,
- "embedder_load_s": 11.19,
- "embed_new_s": 63.65,
- "embed_ms_per_image": 240.2,
+ "n_reused": 5078,
+ "n_embedded": 0,
+ "embedder_load_s": 8.09,
+ "embed_new_s": 0.0,
+ "embed_ms_per_image": 0.0,
  "reuse_check": {
   "n": 20,
   "cos_min": 1.0,
   "cos_mean": 1.0
  },
- "build_total_s": 80.26,
+ "build_total_s": 12.85,
  "threads": 2,
  "command": "python scripts/build_unified_index.py --model dinov2_s"
 }

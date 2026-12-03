@@ -6,6 +6,7 @@ import math
 
 import streamlit as st
 
+from msa.rag.grounded import review_stats
 from msa.store import db
 from msa.store.catalog import product_reviews, vi
 from msa.store.review_service import ReviewSyncError, ReviewValidationError
@@ -14,13 +15,14 @@ from ui_common import product_caption, render_answer, show_image, source_badge, 
 
 PAGE_SIZE = 10
 PRODUCTS_PAGE = "views/products.py"
+SHOP_PAGE = "views/shop.py"
 con = db_con()
 
 pid = st.query_params.get("pid") or st.session_state.get("product_id")
 if not pid:
-    st.info("Chọn một sản phẩm ở trang **Sản phẩm** để xem chi tiết.")
-    if st.button("← Về danh sách sản phẩm"):
-        st.switch_page(PRODUCTS_PAGE)
+    st.info("Chọn một sản phẩm ở trang **Cửa hàng** hoặc **Sản phẩm** để xem chi tiết.")
+    if st.button("← Về cửa hàng"):
+        st.switch_page(SHOP_PAGE)
     st.stop()
 p = db.get_product(con, pid)
 if p is None:
@@ -35,7 +37,10 @@ svc = get_review_service()  # nạp model 1 lần (cache_resource)
 if msg := st.session_state.pop("_flash", None):
     getattr(st, msg[0])(msg[1])
 
-if st.button("← Danh sách sản phẩm"):
+b1, b2, _ = st.columns([1, 1, 4])
+if b1.button("← Cửa hàng", use_container_width=True):
+    st.switch_page(SHOP_PAGE)
+if b2.button("Tất cả sản phẩm", use_container_width=True):
     st.switch_page(PRODUCTS_PAGE)
 c_img, c_info = st.columns([1, 2])
 with c_img:
@@ -54,6 +59,37 @@ with c_info:
 
 _, total = product_reviews(con, pid, 1, 1)
 avg = con.execute("SELECT AVG(rating) FROM reviews WHERE product_id=? AND is_deleted=0", (pid,)).fetchone()[0]
+
+# ------------------------------------------------------------------ đánh giá tổng quan (thống kê bằng code + tóm tắt AI)
+st.divider()
+st.subheader("📊 Đánh giá tổng quan")
+stats = review_stats(con, pid)
+if stats["n"] == 0:
+    st.caption("Chưa có review – thêm review ở cuối trang, phần tổng quan và trợ lý sẽ cập nhật ngay.")
+else:
+    s1, s2 = st.columns([1, 2])
+    with s1:
+        st.metric("Điểm trung bình", f"{stats['avg']:.2f} / 5".replace(".", ","), help="Tính bằng code từ mọi review")
+        st.caption(f"{stats['n']} review · {stats['pos_share'] * 100:.0f}% từ 4★ · {stats['neg_share'] * 100:.0f}% từ 2★ trở xuống")
+    with s2:
+        for star in range(5, 0, -1):
+            c = stats["dist"][star]
+            a, b, d = st.columns([0.6, 4, 0.8])
+            a.caption(f"{star}★")
+            b.progress(c / stats["n"])
+            d.caption(str(c))
+    sum_key = f"sum_{pid}"
+    if st.button("✨ Tóm tắt khách quan ưu / nhược điểm (AI)", key=f"btn_{sum_key}",
+                 help="1 lời gọi Gemini, có trích dẫn review; hết quota → trích nguyên văn review khen / chê"):
+        with st.spinner("Đang đọc review và tóm tắt…"):
+            st.session_state[sum_key] = get_qa().summarize(pid)
+    if (summ := st.session_state.get(sum_key)) and summ.get("stats", {}).get("n") == stats["n"]:
+        with st.container(border=True):
+            st.caption(f"Dựa trên {summ.get('n_used', stats['n'])}/{stats['n']} review (chọn cân bằng theo số sao). "
+                       "Mỗi ý kèm số review ủng hộ do hệ thống đếm; ý không có nguồn đã bị loại.")
+            render_answer(summ)
+    elif summ:
+        st.caption("Review đã thay đổi – bấm lại nút để tóm tắt theo review mới nhất.")
 
 # ------------------------------------------------------------------ hỏi đáp về SP (Module 2)
 st.divider()

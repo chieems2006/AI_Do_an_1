@@ -35,6 +35,8 @@ def env(tmp_path_factory):
                                  "text": "đẹp", "created_at": "2024-01-01", "updated_at": "2024-01-01",
                                  "source": "vimrhp"}])
         db.refresh_has_reviews(con)
+        db.set_collection(con, "bo_test", [{"product_id": f"p{i}", "folder": "giay" if i < 8 else "ao",
+                                            "file": f"{i}.jpg"} for i in range(12)])
     for p in (str(APP), str(ROOT / "src")):
         if p not in sys.path:
             sys.path.insert(0, p)
@@ -43,7 +45,7 @@ def env(tmp_path_factory):
     def _clear():
         resources._local.__dict__.clear()
         for f in (resources.get_review_service, resources.get_gateway, resources.get_qa, resources.get_visual,
-                  resources.get_agent):
+                  resources.get_agent, resources.get_precise):
             f.clear()
 
     _clear()
@@ -125,10 +127,35 @@ def test_chat_page_text_turns_with_memory_and_log(env):
     at.chat_input[0].set_value("tìm giày test cho nam").run()
     assert not at.exception
     md = " ".join(m.value for m in at.markdown)
-    assert "sản phẩm phù hợp" in md and "Từ dữ liệu cửa hàng" in md
+    assert "giày cho nam trong cửa hàng" in md and "Từ dữ liệu cửa hàng" in md  # câu trả lời của PreciseSearcher
     assert any("route: `search`" in c.value for c in at.caption)
+    caps = " ".join(c.value for c in at.caption)
+    assert "✓ giày" in caps and "điểm 0" not in caps   # nhãn khớp thay cho điểm TF-IDF
     at.chat_input[0].set_value("chào shop").run()   # gateway mock → nhãn Gemini
     md = " ".join(m.value for m in at.markdown)
     assert "Trả lời bởi Gemini" in md
     recs = [json.loads(l) for l in open(os.environ["MSA_REQUEST_LOG"], encoding="utf-8")]
     assert [r["route"] for r in recs][-2:] == ["search", "gemini_chitchat"]
+
+
+def test_shop_page_lists_collection_and_searches(env):
+    at = _run("shop.py")
+    assert not at.exception
+    assert "12 sản phẩm" in at.caption[0].value and "đã có review" in at.caption[0].value
+    assert len([b for b in at.button if b.label == "Xem & review"]) == 12
+    at.text_input(key="shop_q").input("giày nam").run()           # tìm chính xác trong bộ sưu tập
+    assert not at.exception
+    assert any("giày cho nam trong bộ sưu tập" in i.value for i in at.info)
+    assert len([b for b in at.button if b.label == "Xem & review"]) == 12  # chỉ SP trong bộ (p0–p11), không lấy p12–p29
+    at.text_input(key="shop_q").input("áo khoác").run()           # bộ không có áo khoác → nói rõ, không lấp bằng giày
+    assert any("Bộ sưu tập chưa có áo khoác" in i.value for i in at.info) and not [b for b in at.button if b.label == "Xem & review"]
+
+
+def test_detail_page_summary_falls_back_to_quotes_with_mock_gateway(env):
+    """Gateway mock không trả JSON → tóm tắt chuyển sang trích nguyên văn review khen, có nguồn; thống kê bằng code."""
+    at = _run("product_detail.py", product_id="p0")
+    assert not at.exception and any(m.label == "Điểm trung bình" for m in at.metric)
+    next(b for b in at.button if b.label.startswith("✨ Tóm tắt")).click().run()
+    assert not at.exception
+    md = " ".join(m.value for m in at.markdown)
+    assert "Ưu điểm" in md and "“đẹp”" in md and "r0" in md

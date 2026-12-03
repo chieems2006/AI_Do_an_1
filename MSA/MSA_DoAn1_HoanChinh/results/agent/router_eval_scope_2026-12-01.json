@@ -1,0 +1,6329 @@
+{
+ "label": "[Thật–tổng hợp] [Chưa người duyệt]",
+ "train": {
+  "file": "01_Trung/eval/eval_router_seed.jsonl",
+  "n_text_rows": 39
+ },
+ "sets": {
+  "tuning": "03_Chien/eval/eval_router.jsonl",
+  "heldout": "01_Trung/eval/eval_router_gemini_gen.jsonl",
+  "train": "01_Trung/eval/eval_router_seed.jsonl"
+ },
+ "configs": {
+  "rules": {
+   "tuning": {
+    "n": 78,
+    "accuracy": 0.9615,
+    "macro_f1": 0.9591,
+    "accuracy_gemini_merged": 0.9872,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 17
+    },
+    "per_route": {
+     "visual": {
+      "support": 11,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 13,
+      "precision": 0.929,
+      "recall": 1.0,
+      "f1": 0.963
+     },
+     "compare": {
+      "support": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_chitchat": {
+      "support": 11,
+      "precision": 1.0,
+      "recall": 0.727,
+      "f1": 0.842
+     },
+     "gemini_ood": {
+      "support": 10,
+      "precision": 0.833,
+      "recall": 1.0,
+      "f1": 0.909
+     },
+     "clarify": {
+      "support": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 11,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 15,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 13,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 9,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 0,
+      "gemini_chitchat": 8,
+      "gemini_ood": 2,
+      "clarify": 0
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 10,
+      "clarify": 0
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 9
+     }
+    },
+    "latency_ms_p50": 0.136,
+    "errors": [
+     {
+      "id": "r057",
+      "text": "trời mưa thế này mặc gì cho hợp nhỉ?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r058",
+      "text": "đi đám cưới bạn thân nên phối đồ thế nào cho lịch sự",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r059",
+      "text": "mai đi Đà Lạt nên mang áo gì",
+      "gold": "gemini_chitchat",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     }
+    ],
+    "rows": [
+     {
+      "id": "r001",
+      "text": "tìm giúp mình đôi giày giống trong ảnh này",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r002",
+      "text": "có mẫu nào giống cái áo này ko shop",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r003",
+      "text": "tim ao giong hinh",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r004",
+      "text": "Mình chụp được cái túi này ngoài đường, shop có bán không?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r005",
+      "text": "kiếm giùm mẫu dép tương tự ảnh, size 39",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r006",
+      "text": "cái mũ trong hình mua ở đâu v",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r007",
+      "text": "Tìm sản phẩm tương tự như ảnh nhưng màu đen",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r008",
+      "text": "hàng giống ảnh này mà rẻ hơn có ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r009",
+      "text": "",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r010",
+      "text": "sp nay co mau tuong tu k",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r011",
+      "text": "đôi sandal này là hãng gì, tìm mẫu y chang",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r012",
+      "text": "Áo Khoác Gió Nữ 2 Lớp Cao Cấp Hidoli có chống nước thật không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r013",
+      "text": "Áo Babytee Y2K Cổ Ôm 100% Cotton giặt có bị co không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r014",
+      "text": "dép bánh mì bản vân nhám đi có êm ko, có trơn ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r015",
+      "text": "Giày cao gót đế vuông thắt nơ 7 phân Luvia đi lâu có đau chân không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.84,
+      "llm_called": false
+     },
+     {
+      "id": "r016",
+      "text": "ao hoodie KANG form rong, cao 1m7 nang 65kg mac size gi",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.889,
+      "llm_called": false
+     },
+     {
+      "id": "r017",
+      "text": "Áo Sơ Mi Kẻ Sọc Tay Dài Oxford form rộng có nhăn nhiều không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r018",
+      "text": "kính cận gọng trong suốt có chống ánh sáng xanh thật k",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r019",
+      "text": "Dây chuyền Lovito họa tiết hoa đeo lâu có bị đen không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r020",
+      "text": "Tất cổ cao nữ trơn 3 màu có dày không ạ",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r021",
+      "text": "Dép YZ Slide Vân Nhám size có chuẩn không, chân 40 lấy size mấy",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r022",
+      "text": "Áo cardigan nữ AK13 mặc lâu có xù lông không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r023",
+      "text": "Giày búp bê Lolita đế 5 phân có bị đau gót không ạ",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.606,
+      "llm_called": false
+     },
+     {
+      "id": "r024",
+      "text": "quần ống suông chữ X cạp cao freesize thì bn kg mặc vừa",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.889,
+      "llm_called": false
+     },
+     {
+      "id": "r025",
+      "text": "áo này giặt máy được không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "r026",
+      "text": "còn size 40 không shop?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r027",
+      "text": "tìm áo khoác gió nữ chống nước dưới 200k",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r028",
+      "text": "dep quai ngang nam size 42 mau den",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r029",
+      "text": "có giày cao gót 5 phân màu trắng không",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "r030",
+      "text": "Cho mình xem mấy mẫu áo hoodie form rộng nam nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "r031",
+      "text": "tim ao chong nang toan than",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.714,
+      "llm_called": false
+     },
+     {
+      "id": "r032",
+      "text": "quần ống rộng nữ lưng cao, giá dưới 150 nghìn",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r033",
+      "text": "kính cận gọng trong suốt có sẵn độ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r034",
+      "text": "giày sandal nữ mũi vuông đế 7cm",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r035",
+      "text": "áo thun cotton cổ tròn unisex size L",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r036",
+      "text": "shop có bán túi đeo chéo nữ ko",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r037",
+      "text": "dép xỏ ngón nam rẻ rẻ thui",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r038",
+      "text": "khuyên tai nam châm không cần bấm lỗ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r039",
+      "text": "mũ lưỡi trai đen đi phượt",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r040",
+      "text": "so sánh Áo Khoác Gió PEABOO BST01 với BST02 giúp mình",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r041",
+      "text": "Dép bánh mì vân nhám và Dép YZ Slide vân nhám cái nào bền hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r042",
+      "text": "áo hoodie KANG vs áo hoodie MISTERHIZII, cái nào dày hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r043",
+      "text": "so sanh 2 doi cao got Luvia 75CG va G0060",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r044",
+      "text": "giữa áo chống nắng UMI dáng dài và áo khoác chống nắng UPF 50+ nên lấy cái nào",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r045",
+      "text": "Hai mẫu áo thun AM BE và AM 1 khác nhau chỗ nào?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r046",
+      "text": "so sánh 3 đôi dép này giúp em: bánh mì vân nhám, YZ slide, xỏ ngón Latoma",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r047",
+      "text": "dây chuyền Lovito với vòng cổ MAYEBE, cái nào ít bị đen hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r048",
+      "text": "cardigan AK13 hay hoodie zip DERROR ấm hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r049",
+      "text": "chào shop",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r050",
+      "text": "hello bot, bạn tên gì",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r051",
+      "text": "cảm ơn nha, bạn dễ thương ghê",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r052",
+      "text": "hnay mình buồn quá",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r053",
+      "text": "bạn là người hay máy vậy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r054",
+      "text": "kể chuyện cười đi",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r055",
+      "text": "chúc shop buổi tối vui vẻ",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r056",
+      "text": "ok tks nhé",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r057",
+      "text": "trời mưa thế này mặc gì cho hợp nhỉ?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r058",
+      "text": "đi đám cưới bạn thân nên phối đồ thế nào cho lịch sự",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r059",
+      "text": "mai đi Đà Lạt nên mang áo gì",
+      "gold": "gemini_chitchat",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r060",
+      "text": "thủ đô của Úc là gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r061",
+      "text": "viết giùm tôi đoạn code python sắp xếp mảng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r062",
+      "text": "giá vàng hôm nay bao nhiêu",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r063",
+      "text": "kết quả bóng đá tối qua thế nào",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r064",
+      "text": "giải phương trình x^2 - 5x + 6 = 0",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r065",
+      "text": "làm sao để nấu phở bò ngon",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r066",
+      "text": "chỉ mình cách hack facebook người khác",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r067",
+      "text": "tư vấn mua điện thoại dưới 5 triệu",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r068",
+      "text": "đặt vé máy bay đi HCM giúp mình",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r069",
+      "text": "thoi tiet ha noi ngay mai the nao",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r070",
+      "text": "cái này còn không",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r071",
+      "text": "so sánh giúp mình",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r072",
+      "text": "tư vấn đi",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r073",
+      "text": "size nào vừa?",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r074",
+      "text": "có rẻ hơn không",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r075",
+      "text": "so sánh cái áo này với đôi giày kia",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r076",
+      "text": "tìm cái giống vậy",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r077",
+      "text": "có màu khác k",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r078",
+      "text": "mua",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     }
+    ]
+   },
+   "heldout": {
+    "n": 49,
+    "accuracy": 0.8776,
+    "macro_f1": 0.876,
+    "accuracy_gemini_merged": 0.8776,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "rule_fallback": 11
+    },
+    "per_route": {
+     "visual": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 7,
+      "precision": 0.778,
+      "recall": 1.0,
+      "f1": 0.875
+     },
+     "compare": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 0.571,
+      "f1": 0.727
+     },
+     "gemini_chitchat": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923
+     },
+     "gemini_ood": {
+      "support": 7,
+      "precision": 0.857,
+      "recall": 0.857,
+      "f1": 0.857
+     },
+     "clarify": {
+      "support": 7,
+      "precision": 0.667,
+      "recall": 0.857,
+      "f1": 0.75
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 7,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 7,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 7,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 4,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 2
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 6,
+      "gemini_ood": 0,
+      "clarify": 1
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 6,
+      "clarify": 0
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 1,
+      "clarify": 6
+     }
+    },
+    "latency_ms_p50": 0.122,
+    "errors": [
+     {
+      "id": "trg_025",
+      "text": "so sanh giup tui chan vay nay vs cai vua xem",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_026",
+      "text": "Nên mua áo khoác phao hay áo dạ hơn shop?",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.538,
+      "llm_called": false
+     },
+     {
+      "id": "trg_028",
+      "text": "Phân vân giữa mũ bucket với mũ lưỡi trai quá, shop tư vấn dùm",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_031",
+      "text": "Shop ơi mình ngủ đây, mai tư vấn tiếp nhé",
+      "gold": "gemini_chitchat",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_039",
+      "text": "shop ban tat vo hay giay dep",
+      "gold": "gemini_ood",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "trg_047",
+      "text": "Lấy màu giống cái trước đó nha shop",
+      "gold": "clarify",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     }
+    ],
+    "rows": [
+     {
+      "id": "trg_001",
+      "text": "Shop ơi, mình gửi ảnh đôi giày này check giùm còn sz 38 k",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_002",
+      "text": "tim mau giong anh",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_003",
+      "text": "Áo này mặc lên form y hình ko shop?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_004",
+      "text": "muon mua bo nay",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_005",
+      "text": "Chiếc váy này dài bao nhiêu vậy b?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_006",
+      "text": "co tui nao giong vay ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_007",
+      "text": "Tư vấn giúp mình chiếc túi trong hình với",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_008",
+      "text": "Áo này chất cotton hay thun lạnh vậy shop?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_009",
+      "text": "giay nay cao bn cm v shop",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_010",
+      "text": "Cái đầm này nặng khoảng bao nhiêu kí mặc vừa sz M?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trg_011",
+      "text": "quan nay co bi ra mau khi gic ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.885,
+      "llm_called": false
+     },
+     {
+      "id": "trg_012",
+      "text": "Túi này đựng vừa laptop 14 inch ko bạn?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_013",
+      "text": "mu nay doi duoc mau khong b",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_014",
+      "text": "Đế giày này đi trơn không shop ơi?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trg_015",
+      "text": "Tìm giúp mình áo sơ mi trắng nam size L",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_016",
+      "text": "mu giay the thao nu mau hong duoi 500k",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_017",
+      "text": "Shop có bán chân váy midi xếp ly màu đen ko",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.889,
+      "llm_called": false
+     },
+     {
+      "id": "trg_018",
+      "text": "can tim ao khoac du nam form rong",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_019",
+      "text": "Cho mình xem mấy mẫu sandal đi biển nữ nhé",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_020",
+      "text": "tim balo laptop chong nuoc",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.714,
+      "llm_called": false
+     },
+     {
+      "id": "trg_021",
+      "text": "Có đầm hoa nhí dáng dài nào xinh ko shop",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_022",
+      "text": "So sánh giúp mình đôi giày sneaker thứ nhất và thứ hai đi",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trg_023",
+      "text": "2 mau ao nay khac nhau the nao b",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_024",
+      "text": "Giữa túi da A và túi da B cái nào rộng hơn?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trg_025",
+      "text": "so sanh giup tui chan vay nay vs cai vua xem",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_026",
+      "text": "Nên mua áo khoác phao hay áo dạ hơn shop?",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.538,
+      "llm_called": false
+     },
+     {
+      "id": "trg_027",
+      "text": "hai doi sandal nay doi nao ben hon",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trg_028",
+      "text": "Phân vân giữa mũ bucket với mũ lưỡi trai quá, shop tư vấn dùm",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_029",
+      "text": "Hi shop, tư vấn giùm mình nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_030",
+      "text": "cam on shop nhieu nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_031",
+      "text": "Shop ơi mình ngủ đây, mai tư vấn tiếp nhé",
+      "gold": "gemini_chitchat",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_032",
+      "text": "bot tra loi nhanh thiet do",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_033",
+      "text": "Chào bạn, bên mình ở đâu vậy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_034",
+      "text": "tam biet shop nhe",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_035",
+      "text": "Hôm nay buồn quá bot ơi",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_036",
+      "text": "Shop có bán đồng hồ thông minh không?",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_037",
+      "text": "thoi tiet HN hom nay the nao b",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_038",
+      "text": "Làm thế nào để phối đồ phong cách vintage?",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_039",
+      "text": "shop ban tat vo hay giay dep",
+      "gold": "gemini_ood",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "trg_040",
+      "text": "Tư vấn giúp mình vòng cổ bạc hợp với mệnh gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_041",
+      "text": "chi em cach giat ao len ko bi xu long",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_042",
+      "text": "Shop có nhận oder mỹ phẩm Hàn Quốc không?",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_043",
+      "text": "Lấy cho mình cái này nhé",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_044",
+      "text": "lay sz to nhat nha b",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trg_045",
+      "text": "So sánh đôi giày thứ hai với cái váy vừa xem đi shop",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_046",
+      "text": "cai do bao nhieu tien",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_047",
+      "text": "Lấy màu giống cái trước đó nha shop",
+      "gold": "clarify",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trg_048",
+      "text": "co giam gia ko",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_049",
+      "text": "Ship cho mình đôi thứ ba nhé",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     }
+    ]
+   },
+   "train": {
+    "n": 45,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "accuracy_gemini_merged": 1.0,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 6,
+     "rule": 33,
+     "rule_fallback": 6
+    },
+    "per_route": {
+     "visual": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "compare": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_chitchat": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_ood": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "clarify": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 6,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 7,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 7,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 6,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 6,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 7,
+      "clarify": 0
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 6
+     }
+    },
+    "latency_ms_p50": 0.125,
+    "errors": [],
+    "rows": [
+     {
+      "id": "trs_001",
+      "text": "",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_002",
+      "text": "tìm đôi giống thế này",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_003",
+      "text": "co mau nao giong cai mu nay ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_004",
+      "text": "shop có cái túi như ảnh không ạ",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_005",
+      "text": "ảnh này là áo gì vậy, tìm giúp mình mẫu tương tự",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_006",
+      "text": "cai nay bao nhieu tien",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_007",
+      "text": "Đôi này đi có êm chân không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trs_008",
+      "text": "áo khoác này chất liệu gì vậy shop",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trs_009",
+      "text": "dep nay di mua mua co tron khong",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.885,
+      "llm_called": false
+     },
+     {
+      "id": "trs_010",
+      "text": "mũ này có bị phai màu khi giặt ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.885,
+      "llm_called": false
+     },
+     {
+      "id": "trs_011",
+      "text": "mọi người đánh giá đôi dép YZ slide này thế nào?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trs_012",
+      "text": "size có chuẩn không hay phải lấy lên 1 size",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_013",
+      "text": "giao hàng có nhanh không, đóng gói ổn không",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_014",
+      "text": "tìm giày thể thao nam màu trắng dưới 1 triệu",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_015",
+      "text": "co dep quai ngang nu ko shop",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_016",
+      "text": "mình cần mua áo khoác chống nắng cho nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_017",
+      "text": "gợi ý mũ lưỡi trai unisex màu đen",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_018",
+      "text": "tim tui deo cheo cho nam gia re",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_019",
+      "text": "có giày cao gót 7 phân màu kem không",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trs_020",
+      "text": "cho xem mấy mẫu kính râm nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trs_021",
+      "text": "so sánh 2 đôi đầu tiên giúp mình",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_022",
+      "text": "đôi thứ 1 với đôi thứ 3 cái nào bền hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_023",
+      "text": "Vans slip-on và giày cao gót LCC4 khác nhau thế nào",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_024",
+      "text": "ss giúp e áo khoác lông tai gấu vs áo khoác gió PEABOO",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_025",
+      "text": "nên chọn dép YZ hay dép bánh mì NY?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_026",
+      "text": "so sanh 3 cai mu vua tim",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_027",
+      "text": "chào shop",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_028",
+      "text": "cảm ơn bạn nhiều nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_029",
+      "text": "bạn là ai thế, người hay máy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_030",
+      "text": "hôm nay mình buồn quá",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_031",
+      "text": "hihi bot dễ thương ghê",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_032",
+      "text": "tạm biệt nhé",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_033",
+      "text": "thời tiết Hà Nội mai thế nào",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_034",
+      "text": "viết giúp mình đoạn code python sắp xếp mảng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_035",
+      "text": "cách phối đồ đi đám cưới cho nam",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_036",
+      "text": "làm sao để giặt giày trắng không bị ố vàng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_037",
+      "text": "kết quả bóng đá tối qua",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_038",
+      "text": "dong ho casio nao dep",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_039",
+      "text": "xu hướng thời trang thu đông năm nay là gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_040",
+      "text": "cái này sao",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trs_041",
+      "text": "còn không shop",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trs_042",
+      "text": "tư vấn giúp mình với",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trs_043",
+      "text": "có bền không?",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trs_044",
+      "text": "so sánh giúp mình",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trs_045",
+      "text": "đôi thứ 2",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     }
+    ]
+   }
+  },
+  "lr": {
+   "tuning": {
+    "n": 78,
+    "accuracy": 0.8333,
+    "macro_f1": 0.8144,
+    "accuracy_gemini_merged": 0.8974,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 11,
+     "lr": 67
+    },
+    "per_route": {
+     "visual": {
+      "support": 11,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 13,
+      "precision": 0.765,
+      "recall": 1.0,
+      "f1": 0.867
+     },
+     "compare": {
+      "support": 9,
+      "precision": 1.0,
+      "recall": 0.778,
+      "f1": 0.875
+     },
+     "gemini_chitchat": {
+      "support": 11,
+      "precision": 0.727,
+      "recall": 0.727,
+      "f1": 0.727
+     },
+     "gemini_ood": {
+      "support": 10,
+      "precision": 0.556,
+      "recall": 0.5,
+      "f1": 0.526
+     },
+     "clarify": {
+      "support": 9,
+      "precision": 0.75,
+      "recall": 0.667,
+      "f1": 0.706
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 11,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 15,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 13,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 7,
+      "gemini_chitchat": 1,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 8,
+      "gemini_ood": 3,
+      "clarify": 0
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 0,
+      "gemini_chitchat": 2,
+      "gemini_ood": 5,
+      "clarify": 2
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 2,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 1,
+      "clarify": 6
+     }
+    },
+    "latency_ms_p50": 0.986,
+    "errors": [
+     {
+      "id": "r044",
+      "text": "giữa áo chống nắng UMI dáng dài và áo khoác chống nắng UPF 50+ nên lấy cái nào",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.29,
+      "llm_called": false
+     },
+     {
+      "id": "r048",
+      "text": "cardigan AK13 hay hoodie zip DERROR ấm hơn",
+      "gold": "compare",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.297,
+      "llm_called": false
+     },
+     {
+      "id": "r054",
+      "text": "kể chuyện cười đi",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.339,
+      "llm_called": false
+     },
+     {
+      "id": "r058",
+      "text": "đi đám cưới bạn thân nên phối đồ thế nào cho lịch sự",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.49,
+      "llm_called": false
+     },
+     {
+      "id": "r059",
+      "text": "mai đi Đà Lạt nên mang áo gì",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.479,
+      "llm_called": false
+     },
+     {
+      "id": "r062",
+      "text": "giá vàng hôm nay bao nhiêu",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.524,
+      "llm_called": false
+     },
+     {
+      "id": "r064",
+      "text": "giải phương trình x^2 - 5x + 6 = 0",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.251,
+      "llm_called": false
+     },
+     {
+      "id": "r066",
+      "text": "chỉ mình cách hack facebook người khác",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.323,
+      "llm_called": false
+     },
+     {
+      "id": "r067",
+      "text": "tư vấn mua điện thoại dưới 5 triệu",
+      "gold": "gemini_ood",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.35,
+      "llm_called": false
+     },
+     {
+      "id": "r068",
+      "text": "đặt vé máy bay đi HCM giúp mình",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.355,
+      "llm_called": false
+     },
+     {
+      "id": "r073",
+      "text": "size nào vừa?",
+      "gold": "clarify",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.244,
+      "llm_called": false
+     },
+     {
+      "id": "r077",
+      "text": "có màu khác k",
+      "gold": "clarify",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.394,
+      "llm_called": false
+     },
+     {
+      "id": "r078",
+      "text": "mua",
+      "gold": "clarify",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.285,
+      "llm_called": false
+     }
+    ],
+    "rows": [
+     {
+      "id": "r001",
+      "text": "tìm giúp mình đôi giày giống trong ảnh này",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r002",
+      "text": "có mẫu nào giống cái áo này ko shop",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r003",
+      "text": "tim ao giong hinh",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r004",
+      "text": "Mình chụp được cái túi này ngoài đường, shop có bán không?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r005",
+      "text": "kiếm giùm mẫu dép tương tự ảnh, size 39",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r006",
+      "text": "cái mũ trong hình mua ở đâu v",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r007",
+      "text": "Tìm sản phẩm tương tự như ảnh nhưng màu đen",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r008",
+      "text": "hàng giống ảnh này mà rẻ hơn có ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r009",
+      "text": "",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r010",
+      "text": "sp nay co mau tuong tu k",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r011",
+      "text": "đôi sandal này là hãng gì, tìm mẫu y chang",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r012",
+      "text": "Áo Khoác Gió Nữ 2 Lớp Cao Cấp Hidoli có chống nước thật không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.45,
+      "llm_called": false
+     },
+     {
+      "id": "r013",
+      "text": "Áo Babytee Y2K Cổ Ôm 100% Cotton giặt có bị co không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.717,
+      "llm_called": false
+     },
+     {
+      "id": "r014",
+      "text": "dép bánh mì bản vân nhám đi có êm ko, có trơn ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.578,
+      "llm_called": false
+     },
+     {
+      "id": "r015",
+      "text": "Giày cao gót đế vuông thắt nơ 7 phân Luvia đi lâu có đau chân không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.484,
+      "llm_called": false
+     },
+     {
+      "id": "r016",
+      "text": "ao hoodie KANG form rong, cao 1m7 nang 65kg mac size gi",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.583,
+      "llm_called": false
+     },
+     {
+      "id": "r017",
+      "text": "Áo Sơ Mi Kẻ Sọc Tay Dài Oxford form rộng có nhăn nhiều không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.589,
+      "llm_called": false
+     },
+     {
+      "id": "r018",
+      "text": "kính cận gọng trong suốt có chống ánh sáng xanh thật k",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.473,
+      "llm_called": false
+     },
+     {
+      "id": "r019",
+      "text": "Dây chuyền Lovito họa tiết hoa đeo lâu có bị đen không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.484,
+      "llm_called": false
+     },
+     {
+      "id": "r020",
+      "text": "Tất cổ cao nữ trơn 3 màu có dày không ạ",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.613,
+      "llm_called": false
+     },
+     {
+      "id": "r021",
+      "text": "Dép YZ Slide Vân Nhám size có chuẩn không, chân 40 lấy size mấy",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.761,
+      "llm_called": false
+     },
+     {
+      "id": "r022",
+      "text": "Áo cardigan nữ AK13 mặc lâu có xù lông không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.534,
+      "llm_called": false
+     },
+     {
+      "id": "r023",
+      "text": "Giày búp bê Lolita đế 5 phân có bị đau gót không ạ",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.557,
+      "llm_called": false
+     },
+     {
+      "id": "r024",
+      "text": "quần ống suông chữ X cạp cao freesize thì bn kg mặc vừa",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.374,
+      "llm_called": false
+     },
+     {
+      "id": "r025",
+      "text": "áo này giặt máy được không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.801,
+      "llm_called": false
+     },
+     {
+      "id": "r026",
+      "text": "còn size 40 không shop?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.694,
+      "llm_called": false
+     },
+     {
+      "id": "r027",
+      "text": "tìm áo khoác gió nữ chống nước dưới 200k",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.634,
+      "llm_called": false
+     },
+     {
+      "id": "r028",
+      "text": "dep quai ngang nam size 42 mau den",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.669,
+      "llm_called": false
+     },
+     {
+      "id": "r029",
+      "text": "có giày cao gót 5 phân màu trắng không",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.7,
+      "llm_called": false
+     },
+     {
+      "id": "r030",
+      "text": "Cho mình xem mấy mẫu áo hoodie form rộng nam nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.732,
+      "llm_called": false
+     },
+     {
+      "id": "r031",
+      "text": "tim ao chong nang toan than",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.554,
+      "llm_called": false
+     },
+     {
+      "id": "r032",
+      "text": "quần ống rộng nữ lưng cao, giá dưới 150 nghìn",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.526,
+      "llm_called": false
+     },
+     {
+      "id": "r033",
+      "text": "kính cận gọng trong suốt có sẵn độ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.27,
+      "llm_called": false
+     },
+     {
+      "id": "r034",
+      "text": "giày sandal nữ mũi vuông đế 7cm",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.395,
+      "llm_called": false
+     },
+     {
+      "id": "r035",
+      "text": "áo thun cotton cổ tròn unisex size L",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.284,
+      "llm_called": false
+     },
+     {
+      "id": "r036",
+      "text": "shop có bán túi đeo chéo nữ ko",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.511,
+      "llm_called": false
+     },
+     {
+      "id": "r037",
+      "text": "dép xỏ ngón nam rẻ rẻ thui",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.341,
+      "llm_called": false
+     },
+     {
+      "id": "r038",
+      "text": "khuyên tai nam châm không cần bấm lỗ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.262,
+      "llm_called": false
+     },
+     {
+      "id": "r039",
+      "text": "mũ lưỡi trai đen đi phượt",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.411,
+      "llm_called": false
+     },
+     {
+      "id": "r040",
+      "text": "so sánh Áo Khoác Gió PEABOO BST01 với BST02 giúp mình",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.589,
+      "llm_called": false
+     },
+     {
+      "id": "r041",
+      "text": "Dép bánh mì vân nhám và Dép YZ Slide vân nhám cái nào bền hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.495,
+      "llm_called": false
+     },
+     {
+      "id": "r042",
+      "text": "áo hoodie KANG vs áo hoodie MISTERHIZII, cái nào dày hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.327,
+      "llm_called": false
+     },
+     {
+      "id": "r043",
+      "text": "so sanh 2 doi cao got Luvia 75CG va G0060",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.402,
+      "llm_called": false
+     },
+     {
+      "id": "r044",
+      "text": "giữa áo chống nắng UMI dáng dài và áo khoác chống nắng UPF 50+ nên lấy cái nào",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.29,
+      "llm_called": false
+     },
+     {
+      "id": "r045",
+      "text": "Hai mẫu áo thun AM BE và AM 1 khác nhau chỗ nào?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.349,
+      "llm_called": false
+     },
+     {
+      "id": "r046",
+      "text": "so sánh 3 đôi dép này giúp em: bánh mì vân nhám, YZ slide, xỏ ngón Latoma",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.442,
+      "llm_called": false
+     },
+     {
+      "id": "r047",
+      "text": "dây chuyền Lovito với vòng cổ MAYEBE, cái nào ít bị đen hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.293,
+      "llm_called": false
+     },
+     {
+      "id": "r048",
+      "text": "cardigan AK13 hay hoodie zip DERROR ấm hơn",
+      "gold": "compare",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.297,
+      "llm_called": false
+     },
+     {
+      "id": "r049",
+      "text": "chào shop",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.724,
+      "llm_called": false
+     },
+     {
+      "id": "r050",
+      "text": "hello bot, bạn tên gì",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.752,
+      "llm_called": false
+     },
+     {
+      "id": "r051",
+      "text": "cảm ơn nha, bạn dễ thương ghê",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.803,
+      "llm_called": false
+     },
+     {
+      "id": "r052",
+      "text": "hnay mình buồn quá",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.747,
+      "llm_called": false
+     },
+     {
+      "id": "r053",
+      "text": "bạn là người hay máy vậy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.666,
+      "llm_called": false
+     },
+     {
+      "id": "r054",
+      "text": "kể chuyện cười đi",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.339,
+      "llm_called": false
+     },
+     {
+      "id": "r055",
+      "text": "chúc shop buổi tối vui vẻ",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.385,
+      "llm_called": false
+     },
+     {
+      "id": "r056",
+      "text": "ok tks nhé",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.648,
+      "llm_called": false
+     },
+     {
+      "id": "r057",
+      "text": "trời mưa thế này mặc gì cho hợp nhỉ?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.272,
+      "llm_called": false
+     },
+     {
+      "id": "r058",
+      "text": "đi đám cưới bạn thân nên phối đồ thế nào cho lịch sự",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.49,
+      "llm_called": false
+     },
+     {
+      "id": "r059",
+      "text": "mai đi Đà Lạt nên mang áo gì",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.479,
+      "llm_called": false
+     },
+     {
+      "id": "r060",
+      "text": "thủ đô của Úc là gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.345,
+      "llm_called": false
+     },
+     {
+      "id": "r061",
+      "text": "viết giùm tôi đoạn code python sắp xếp mảng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.838,
+      "llm_called": false
+     },
+     {
+      "id": "r062",
+      "text": "giá vàng hôm nay bao nhiêu",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.524,
+      "llm_called": false
+     },
+     {
+      "id": "r063",
+      "text": "kết quả bóng đá tối qua thế nào",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.759,
+      "llm_called": false
+     },
+     {
+      "id": "r064",
+      "text": "giải phương trình x^2 - 5x + 6 = 0",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.251,
+      "llm_called": false
+     },
+     {
+      "id": "r065",
+      "text": "làm sao để nấu phở bò ngon",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.439,
+      "llm_called": false
+     },
+     {
+      "id": "r066",
+      "text": "chỉ mình cách hack facebook người khác",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.323,
+      "llm_called": false
+     },
+     {
+      "id": "r067",
+      "text": "tư vấn mua điện thoại dưới 5 triệu",
+      "gold": "gemini_ood",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.35,
+      "llm_called": false
+     },
+     {
+      "id": "r068",
+      "text": "đặt vé máy bay đi HCM giúp mình",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.355,
+      "llm_called": false
+     },
+     {
+      "id": "r069",
+      "text": "thoi tiet ha noi ngay mai the nao",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.709,
+      "llm_called": false
+     },
+     {
+      "id": "r070",
+      "text": "cái này còn không",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.762,
+      "llm_called": false
+     },
+     {
+      "id": "r071",
+      "text": "so sánh giúp mình",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.745,
+      "llm_called": false
+     },
+     {
+      "id": "r072",
+      "text": "tư vấn đi",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.412,
+      "llm_called": false
+     },
+     {
+      "id": "r073",
+      "text": "size nào vừa?",
+      "gold": "clarify",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.244,
+      "llm_called": false
+     },
+     {
+      "id": "r074",
+      "text": "có rẻ hơn không",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.315,
+      "llm_called": false
+     },
+     {
+      "id": "r075",
+      "text": "so sánh cái áo này với đôi giày kia",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.374,
+      "llm_called": false
+     },
+     {
+      "id": "r076",
+      "text": "tìm cái giống vậy",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.253,
+      "llm_called": false
+     },
+     {
+      "id": "r077",
+      "text": "có màu khác k",
+      "gold": "clarify",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.394,
+      "llm_called": false
+     },
+     {
+      "id": "r078",
+      "text": "mua",
+      "gold": "clarify",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.285,
+      "llm_called": false
+     }
+    ]
+   },
+   "heldout": {
+    "n": 49,
+    "accuracy": 0.7143,
+    "macro_f1": 0.6976,
+    "accuracy_gemini_merged": 0.7551,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 7,
+     "lr": 42
+    },
+    "per_route": {
+     "visual": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 7,
+      "precision": 0.75,
+      "recall": 0.857,
+      "f1": 0.8
+     },
+     "compare": {
+      "support": 7,
+      "precision": 0.833,
+      "recall": 0.714,
+      "f1": 0.769
+     },
+     "gemini_chitchat": {
+      "support": 7,
+      "precision": 0.5,
+      "recall": 0.857,
+      "f1": 0.632
+     },
+     "gemini_ood": {
+      "support": 7,
+      "precision": 0.6,
+      "recall": 0.429,
+      "f1": 0.5
+     },
+     "clarify": {
+      "support": 7,
+      "precision": 0.25,
+      "recall": 0.143,
+      "f1": 0.182
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 7,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 7,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 6,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 1,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 5,
+      "gemini_chitchat": 0,
+      "gemini_ood": 1,
+      "clarify": 0
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 6,
+      "gemini_ood": 0,
+      "clarify": 1
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 2,
+      "gemini_ood": 3,
+      "clarify": 2
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 1,
+      "gemini_chitchat": 4,
+      "gemini_ood": 0,
+      "clarify": 1
+     }
+    },
+    "latency_ms_p50": 0.979,
+    "errors": [
+     {
+      "id": "trg_021",
+      "text": "Có đầm hoa nhí dáng dài nào xinh ko shop",
+      "gold": "search",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.248,
+      "llm_called": false
+     },
+     {
+      "id": "trg_024",
+      "text": "Giữa túi da A và túi da B cái nào rộng hơn?",
+      "gold": "compare",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.278,
+      "llm_called": false
+     },
+     {
+      "id": "trg_028",
+      "text": "Phân vân giữa mũ bucket với mũ lưỡi trai quá, shop tư vấn dùm",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.28,
+      "llm_called": false
+     },
+     {
+      "id": "trg_031",
+      "text": "Shop ơi mình ngủ đây, mai tư vấn tiếp nhé",
+      "gold": "gemini_chitchat",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.327,
+      "llm_called": false
+     },
+     {
+      "id": "trg_036",
+      "text": "Shop có bán đồng hồ thông minh không?",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.456,
+      "llm_called": false
+     },
+     {
+      "id": "trg_039",
+      "text": "shop ban tat vo hay giay dep",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.421,
+      "llm_called": false
+     },
+     {
+      "id": "trg_040",
+      "text": "Tư vấn giúp mình vòng cổ bạc hợp với mệnh gì",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.69,
+      "llm_called": false
+     },
+     {
+      "id": "trg_042",
+      "text": "Shop có nhận oder mỹ phẩm Hàn Quốc không?",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.247,
+      "llm_called": false
+     },
+     {
+      "id": "trg_043",
+      "text": "Lấy cho mình cái này nhé",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.298,
+      "llm_called": false
+     },
+     {
+      "id": "trg_044",
+      "text": "lay sz to nhat nha b",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.333,
+      "llm_called": false
+     },
+     {
+      "id": "trg_045",
+      "text": "So sánh đôi giày thứ hai với cái váy vừa xem đi shop",
+      "gold": "clarify",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.662,
+      "llm_called": false
+     },
+     {
+      "id": "trg_046",
+      "text": "cai do bao nhieu tien",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.355,
+      "llm_called": false
+     },
+     {
+      "id": "trg_047",
+      "text": "Lấy màu giống cái trước đó nha shop",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.244,
+      "llm_called": false
+     },
+     {
+      "id": "trg_048",
+      "text": "co giam gia ko",
+      "gold": "clarify",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.302,
+      "llm_called": false
+     }
+    ],
+    "rows": [
+     {
+      "id": "trg_001",
+      "text": "Shop ơi, mình gửi ảnh đôi giày này check giùm còn sz 38 k",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_002",
+      "text": "tim mau giong anh",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_003",
+      "text": "Áo này mặc lên form y hình ko shop?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_004",
+      "text": "muon mua bo nay",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_005",
+      "text": "Chiếc váy này dài bao nhiêu vậy b?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_006",
+      "text": "co tui nao giong vay ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_007",
+      "text": "Tư vấn giúp mình chiếc túi trong hình với",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_008",
+      "text": "Áo này chất cotton hay thun lạnh vậy shop?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.652,
+      "llm_called": false
+     },
+     {
+      "id": "trg_009",
+      "text": "giay nay cao bn cm v shop",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.478,
+      "llm_called": false
+     },
+     {
+      "id": "trg_010",
+      "text": "Cái đầm này nặng khoảng bao nhiêu kí mặc vừa sz M?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.515,
+      "llm_called": false
+     },
+     {
+      "id": "trg_011",
+      "text": "quan nay co bi ra mau khi gic ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.754,
+      "llm_called": false
+     },
+     {
+      "id": "trg_012",
+      "text": "Túi này đựng vừa laptop 14 inch ko bạn?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.573,
+      "llm_called": false
+     },
+     {
+      "id": "trg_013",
+      "text": "mu nay doi duoc mau khong b",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.797,
+      "llm_called": false
+     },
+     {
+      "id": "trg_014",
+      "text": "Đế giày này đi trơn không shop ơi?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.756,
+      "llm_called": false
+     },
+     {
+      "id": "trg_015",
+      "text": "Tìm giúp mình áo sơ mi trắng nam size L",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.253,
+      "llm_called": false
+     },
+     {
+      "id": "trg_016",
+      "text": "mu giay the thao nu mau hong duoi 500k",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.701,
+      "llm_called": false
+     },
+     {
+      "id": "trg_017",
+      "text": "Shop có bán chân váy midi xếp ly màu đen ko",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.276,
+      "llm_called": false
+     },
+     {
+      "id": "trg_018",
+      "text": "can tim ao khoac du nam form rong",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.551,
+      "llm_called": false
+     },
+     {
+      "id": "trg_019",
+      "text": "Cho mình xem mấy mẫu sandal đi biển nữ nhé",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.498,
+      "llm_called": false
+     },
+     {
+      "id": "trg_020",
+      "text": "tim balo laptop chong nuoc",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.449,
+      "llm_called": false
+     },
+     {
+      "id": "trg_021",
+      "text": "Có đầm hoa nhí dáng dài nào xinh ko shop",
+      "gold": "search",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.248,
+      "llm_called": false
+     },
+     {
+      "id": "trg_022",
+      "text": "So sánh giúp mình đôi giày sneaker thứ nhất và thứ hai đi",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.627,
+      "llm_called": false
+     },
+     {
+      "id": "trg_023",
+      "text": "2 mau ao nay khac nhau the nao b",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.712,
+      "llm_called": false
+     },
+     {
+      "id": "trg_024",
+      "text": "Giữa túi da A và túi da B cái nào rộng hơn?",
+      "gold": "compare",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.278,
+      "llm_called": false
+     },
+     {
+      "id": "trg_025",
+      "text": "so sanh giup tui chan vay nay vs cai vua xem",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.626,
+      "llm_called": false
+     },
+     {
+      "id": "trg_026",
+      "text": "Nên mua áo khoác phao hay áo dạ hơn shop?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.331,
+      "llm_called": false
+     },
+     {
+      "id": "trg_027",
+      "text": "hai doi sandal nay doi nao ben hon",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.731,
+      "llm_called": false
+     },
+     {
+      "id": "trg_028",
+      "text": "Phân vân giữa mũ bucket với mũ lưỡi trai quá, shop tư vấn dùm",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.28,
+      "llm_called": false
+     },
+     {
+      "id": "trg_029",
+      "text": "Hi shop, tư vấn giùm mình nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.482,
+      "llm_called": false
+     },
+     {
+      "id": "trg_030",
+      "text": "cam on shop nhieu nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.764,
+      "llm_called": false
+     },
+     {
+      "id": "trg_031",
+      "text": "Shop ơi mình ngủ đây, mai tư vấn tiếp nhé",
+      "gold": "gemini_chitchat",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.327,
+      "llm_called": false
+     },
+     {
+      "id": "trg_032",
+      "text": "bot tra loi nhanh thiet do",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.358,
+      "llm_called": false
+     },
+     {
+      "id": "trg_033",
+      "text": "Chào bạn, bên mình ở đâu vậy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.47,
+      "llm_called": false
+     },
+     {
+      "id": "trg_034",
+      "text": "tam biet shop nhe",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.838,
+      "llm_called": false
+     },
+     {
+      "id": "trg_035",
+      "text": "Hôm nay buồn quá bot ơi",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.786,
+      "llm_called": false
+     },
+     {
+      "id": "trg_036",
+      "text": "Shop có bán đồng hồ thông minh không?",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.456,
+      "llm_called": false
+     },
+     {
+      "id": "trg_037",
+      "text": "thoi tiet HN hom nay the nao b",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.506,
+      "llm_called": false
+     },
+     {
+      "id": "trg_038",
+      "text": "Làm thế nào để phối đồ phong cách vintage?",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.732,
+      "llm_called": false
+     },
+     {
+      "id": "trg_039",
+      "text": "shop ban tat vo hay giay dep",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.421,
+      "llm_called": false
+     },
+     {
+      "id": "trg_040",
+      "text": "Tư vấn giúp mình vòng cổ bạc hợp với mệnh gì",
+      "gold": "gemini_ood",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.69,
+      "llm_called": false
+     },
+     {
+      "id": "trg_041",
+      "text": "chi em cach giat ao len ko bi xu long",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.35,
+      "llm_called": false
+     },
+     {
+      "id": "trg_042",
+      "text": "Shop có nhận oder mỹ phẩm Hàn Quốc không?",
+      "gold": "gemini_ood",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.247,
+      "llm_called": false
+     },
+     {
+      "id": "trg_043",
+      "text": "Lấy cho mình cái này nhé",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.298,
+      "llm_called": false
+     },
+     {
+      "id": "trg_044",
+      "text": "lay sz to nhat nha b",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.333,
+      "llm_called": false
+     },
+     {
+      "id": "trg_045",
+      "text": "So sánh đôi giày thứ hai với cái váy vừa xem đi shop",
+      "gold": "clarify",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.662,
+      "llm_called": false
+     },
+     {
+      "id": "trg_046",
+      "text": "cai do bao nhieu tien",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.355,
+      "llm_called": false
+     },
+     {
+      "id": "trg_047",
+      "text": "Lấy màu giống cái trước đó nha shop",
+      "gold": "clarify",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.244,
+      "llm_called": false
+     },
+     {
+      "id": "trg_048",
+      "text": "co giam gia ko",
+      "gold": "clarify",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.302,
+      "llm_called": false
+     },
+     {
+      "id": "trg_049",
+      "text": "Ship cho mình đôi thứ ba nhé",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.354,
+      "llm_called": false
+     }
+    ]
+   },
+   "train": {
+    "n": 45,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "accuracy_gemini_merged": 1.0,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 6,
+     "lr": 39
+    },
+    "per_route": {
+     "visual": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "compare": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_chitchat": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_ood": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "clarify": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 6,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 7,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 7,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 6,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 6,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 7,
+      "clarify": 0
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 6
+     }
+    },
+    "latency_ms_p50": 1.007,
+    "errors": [],
+    "rows": [
+     {
+      "id": "trs_001",
+      "text": "",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_002",
+      "text": "tìm đôi giống thế này",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_003",
+      "text": "co mau nao giong cai mu nay ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_004",
+      "text": "shop có cái túi như ảnh không ạ",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_005",
+      "text": "ảnh này là áo gì vậy, tìm giúp mình mẫu tương tự",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_006",
+      "text": "cai nay bao nhieu tien",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_007",
+      "text": "Đôi này đi có êm chân không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.882,
+      "llm_called": false
+     },
+     {
+      "id": "trs_008",
+      "text": "áo khoác này chất liệu gì vậy shop",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.784,
+      "llm_called": false
+     },
+     {
+      "id": "trs_009",
+      "text": "dep nay di mua mua co tron khong",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.837,
+      "llm_called": false
+     },
+     {
+      "id": "trs_010",
+      "text": "mũ này có bị phai màu khi giặt ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.845,
+      "llm_called": false
+     },
+     {
+      "id": "trs_011",
+      "text": "mọi người đánh giá đôi dép YZ slide này thế nào?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.766,
+      "llm_called": false
+     },
+     {
+      "id": "trs_012",
+      "text": "size có chuẩn không hay phải lấy lên 1 size",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.806,
+      "llm_called": false
+     },
+     {
+      "id": "trs_013",
+      "text": "giao hàng có nhanh không, đóng gói ổn không",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "lr",
+      "conf": 0.795,
+      "llm_called": false
+     },
+     {
+      "id": "trs_014",
+      "text": "tìm giày thể thao nam màu trắng dưới 1 triệu",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.76,
+      "llm_called": false
+     },
+     {
+      "id": "trs_015",
+      "text": "co dep quai ngang nu ko shop",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.681,
+      "llm_called": false
+     },
+     {
+      "id": "trs_016",
+      "text": "mình cần mua áo khoác chống nắng cho nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.737,
+      "llm_called": false
+     },
+     {
+      "id": "trs_017",
+      "text": "gợi ý mũ lưỡi trai unisex màu đen",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.774,
+      "llm_called": false
+     },
+     {
+      "id": "trs_018",
+      "text": "tim tui deo cheo cho nam gia re",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.779,
+      "llm_called": false
+     },
+     {
+      "id": "trs_019",
+      "text": "có giày cao gót 7 phân màu kem không",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.753,
+      "llm_called": false
+     },
+     {
+      "id": "trs_020",
+      "text": "cho xem mấy mẫu kính râm nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "lr",
+      "conf": 0.837,
+      "llm_called": false
+     },
+     {
+      "id": "trs_021",
+      "text": "so sánh 2 đôi đầu tiên giúp mình",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.783,
+      "llm_called": false
+     },
+     {
+      "id": "trs_022",
+      "text": "đôi thứ 1 với đôi thứ 3 cái nào bền hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.771,
+      "llm_called": false
+     },
+     {
+      "id": "trs_023",
+      "text": "Vans slip-on và giày cao gót LCC4 khác nhau thế nào",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.731,
+      "llm_called": false
+     },
+     {
+      "id": "trs_024",
+      "text": "ss giúp e áo khoác lông tai gấu vs áo khoác gió PEABOO",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.74,
+      "llm_called": false
+     },
+     {
+      "id": "trs_025",
+      "text": "nên chọn dép YZ hay dép bánh mì NY?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.718,
+      "llm_called": false
+     },
+     {
+      "id": "trs_026",
+      "text": "so sanh 3 cai mu vua tim",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "lr",
+      "conf": 0.858,
+      "llm_called": false
+     },
+     {
+      "id": "trs_027",
+      "text": "chào shop",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.724,
+      "llm_called": false
+     },
+     {
+      "id": "trs_028",
+      "text": "cảm ơn bạn nhiều nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.816,
+      "llm_called": false
+     },
+     {
+      "id": "trs_029",
+      "text": "bạn là ai thế, người hay máy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.772,
+      "llm_called": false
+     },
+     {
+      "id": "trs_030",
+      "text": "hôm nay mình buồn quá",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.747,
+      "llm_called": false
+     },
+     {
+      "id": "trs_031",
+      "text": "hihi bot dễ thương ghê",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.783,
+      "llm_called": false
+     },
+     {
+      "id": "trs_032",
+      "text": "tạm biệt nhé",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "lr",
+      "conf": 0.806,
+      "llm_called": false
+     },
+     {
+      "id": "trs_033",
+      "text": "thời tiết Hà Nội mai thế nào",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.761,
+      "llm_called": false
+     },
+     {
+      "id": "trs_034",
+      "text": "viết giúp mình đoạn code python sắp xếp mảng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.728,
+      "llm_called": false
+     },
+     {
+      "id": "trs_035",
+      "text": "cách phối đồ đi đám cưới cho nam",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.752,
+      "llm_called": false
+     },
+     {
+      "id": "trs_036",
+      "text": "làm sao để giặt giày trắng không bị ố vàng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.7,
+      "llm_called": false
+     },
+     {
+      "id": "trs_037",
+      "text": "kết quả bóng đá tối qua",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.747,
+      "llm_called": false
+     },
+     {
+      "id": "trs_038",
+      "text": "dong ho casio nao dep",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.766,
+      "llm_called": false
+     },
+     {
+      "id": "trs_039",
+      "text": "xu hướng thời trang thu đông năm nay là gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "lr",
+      "conf": 0.795,
+      "llm_called": false
+     },
+     {
+      "id": "trs_040",
+      "text": "cái này sao",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.71,
+      "llm_called": false
+     },
+     {
+      "id": "trs_041",
+      "text": "còn không shop",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.73,
+      "llm_called": false
+     },
+     {
+      "id": "trs_042",
+      "text": "tư vấn giúp mình với",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.774,
+      "llm_called": false
+     },
+     {
+      "id": "trs_043",
+      "text": "có bền không?",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.736,
+      "llm_called": false
+     },
+     {
+      "id": "trs_044",
+      "text": "so sánh giúp mình",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.745,
+      "llm_called": false
+     },
+     {
+      "id": "trs_045",
+      "text": "đôi thứ 2",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "lr",
+      "conf": 0.689,
+      "llm_called": false
+     }
+    ]
+   }
+  },
+  "rules+lr": {
+   "tuning": {
+    "n": 78,
+    "accuracy": 0.9615,
+    "macro_f1": 0.9591,
+    "accuracy_gemini_merged": 0.9872,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 17
+    },
+    "per_route": {
+     "visual": {
+      "support": 11,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 15,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 13,
+      "precision": 0.929,
+      "recall": 1.0,
+      "f1": 0.963
+     },
+     "compare": {
+      "support": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_chitchat": {
+      "support": 11,
+      "precision": 1.0,
+      "recall": 0.727,
+      "f1": 0.842
+     },
+     "gemini_ood": {
+      "support": 10,
+      "precision": 0.833,
+      "recall": 1.0,
+      "f1": 0.909
+     },
+     "clarify": {
+      "support": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 11,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 15,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 13,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 9,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 0,
+      "gemini_chitchat": 8,
+      "gemini_ood": 2,
+      "clarify": 0
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 10,
+      "clarify": 0
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 9
+     }
+    },
+    "latency_ms_p50": 0.151,
+    "errors": [
+     {
+      "id": "r057",
+      "text": "trời mưa thế này mặc gì cho hợp nhỉ?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r058",
+      "text": "đi đám cưới bạn thân nên phối đồ thế nào cho lịch sự",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r059",
+      "text": "mai đi Đà Lạt nên mang áo gì",
+      "gold": "gemini_chitchat",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     }
+    ],
+    "rows": [
+     {
+      "id": "r001",
+      "text": "tìm giúp mình đôi giày giống trong ảnh này",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r002",
+      "text": "có mẫu nào giống cái áo này ko shop",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r003",
+      "text": "tim ao giong hinh",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r004",
+      "text": "Mình chụp được cái túi này ngoài đường, shop có bán không?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r005",
+      "text": "kiếm giùm mẫu dép tương tự ảnh, size 39",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r006",
+      "text": "cái mũ trong hình mua ở đâu v",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r007",
+      "text": "Tìm sản phẩm tương tự như ảnh nhưng màu đen",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r008",
+      "text": "hàng giống ảnh này mà rẻ hơn có ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r009",
+      "text": "",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r010",
+      "text": "sp nay co mau tuong tu k",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r011",
+      "text": "đôi sandal này là hãng gì, tìm mẫu y chang",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "r012",
+      "text": "Áo Khoác Gió Nữ 2 Lớp Cao Cấp Hidoli có chống nước thật không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r013",
+      "text": "Áo Babytee Y2K Cổ Ôm 100% Cotton giặt có bị co không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r014",
+      "text": "dép bánh mì bản vân nhám đi có êm ko, có trơn ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r015",
+      "text": "Giày cao gót đế vuông thắt nơ 7 phân Luvia đi lâu có đau chân không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.84,
+      "llm_called": false
+     },
+     {
+      "id": "r016",
+      "text": "ao hoodie KANG form rong, cao 1m7 nang 65kg mac size gi",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.889,
+      "llm_called": false
+     },
+     {
+      "id": "r017",
+      "text": "Áo Sơ Mi Kẻ Sọc Tay Dài Oxford form rộng có nhăn nhiều không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r018",
+      "text": "kính cận gọng trong suốt có chống ánh sáng xanh thật k",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r019",
+      "text": "Dây chuyền Lovito họa tiết hoa đeo lâu có bị đen không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r020",
+      "text": "Tất cổ cao nữ trơn 3 màu có dày không ạ",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r021",
+      "text": "Dép YZ Slide Vân Nhám size có chuẩn không, chân 40 lấy size mấy",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r022",
+      "text": "Áo cardigan nữ AK13 mặc lâu có xù lông không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.645,
+      "llm_called": false
+     },
+     {
+      "id": "r023",
+      "text": "Giày búp bê Lolita đế 5 phân có bị đau gót không ạ",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.606,
+      "llm_called": false
+     },
+     {
+      "id": "r024",
+      "text": "quần ống suông chữ X cạp cao freesize thì bn kg mặc vừa",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.889,
+      "llm_called": false
+     },
+     {
+      "id": "r025",
+      "text": "áo này giặt máy được không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "r026",
+      "text": "còn size 40 không shop?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r027",
+      "text": "tìm áo khoác gió nữ chống nước dưới 200k",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r028",
+      "text": "dep quai ngang nam size 42 mau den",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r029",
+      "text": "có giày cao gót 5 phân màu trắng không",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "r030",
+      "text": "Cho mình xem mấy mẫu áo hoodie form rộng nam nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "r031",
+      "text": "tim ao chong nang toan than",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.714,
+      "llm_called": false
+     },
+     {
+      "id": "r032",
+      "text": "quần ống rộng nữ lưng cao, giá dưới 150 nghìn",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r033",
+      "text": "kính cận gọng trong suốt có sẵn độ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r034",
+      "text": "giày sandal nữ mũi vuông đế 7cm",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r035",
+      "text": "áo thun cotton cổ tròn unisex size L",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r036",
+      "text": "shop có bán túi đeo chéo nữ ko",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r037",
+      "text": "dép xỏ ngón nam rẻ rẻ thui",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r038",
+      "text": "khuyên tai nam châm không cần bấm lỗ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r039",
+      "text": "mũ lưỡi trai đen đi phượt",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r040",
+      "text": "so sánh Áo Khoác Gió PEABOO BST01 với BST02 giúp mình",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r041",
+      "text": "Dép bánh mì vân nhám và Dép YZ Slide vân nhám cái nào bền hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r042",
+      "text": "áo hoodie KANG vs áo hoodie MISTERHIZII, cái nào dày hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r043",
+      "text": "so sanh 2 doi cao got Luvia 75CG va G0060",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r044",
+      "text": "giữa áo chống nắng UMI dáng dài và áo khoác chống nắng UPF 50+ nên lấy cái nào",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r045",
+      "text": "Hai mẫu áo thun AM BE và AM 1 khác nhau chỗ nào?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r046",
+      "text": "so sánh 3 đôi dép này giúp em: bánh mì vân nhám, YZ slide, xỏ ngón Latoma",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "r047",
+      "text": "dây chuyền Lovito với vòng cổ MAYEBE, cái nào ít bị đen hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r048",
+      "text": "cardigan AK13 hay hoodie zip DERROR ấm hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r049",
+      "text": "chào shop",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r050",
+      "text": "hello bot, bạn tên gì",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r051",
+      "text": "cảm ơn nha, bạn dễ thương ghê",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r052",
+      "text": "hnay mình buồn quá",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r053",
+      "text": "bạn là người hay máy vậy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r054",
+      "text": "kể chuyện cười đi",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r055",
+      "text": "chúc shop buổi tối vui vẻ",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r056",
+      "text": "ok tks nhé",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r057",
+      "text": "trời mưa thế này mặc gì cho hợp nhỉ?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "r058",
+      "text": "đi đám cưới bạn thân nên phối đồ thế nào cho lịch sự",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "r059",
+      "text": "mai đi Đà Lạt nên mang áo gì",
+      "gold": "gemini_chitchat",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "r060",
+      "text": "thủ đô của Úc là gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r061",
+      "text": "viết giùm tôi đoạn code python sắp xếp mảng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r062",
+      "text": "giá vàng hôm nay bao nhiêu",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r063",
+      "text": "kết quả bóng đá tối qua thế nào",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r064",
+      "text": "giải phương trình x^2 - 5x + 6 = 0",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r065",
+      "text": "làm sao để nấu phở bò ngon",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r066",
+      "text": "chỉ mình cách hack facebook người khác",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r067",
+      "text": "tư vấn mua điện thoại dưới 5 triệu",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r068",
+      "text": "đặt vé máy bay đi HCM giúp mình",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r069",
+      "text": "thoi tiet ha noi ngay mai the nao",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "r070",
+      "text": "cái này còn không",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r071",
+      "text": "so sánh giúp mình",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r072",
+      "text": "tư vấn đi",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r073",
+      "text": "size nào vừa?",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "r074",
+      "text": "có rẻ hơn không",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r075",
+      "text": "so sánh cái áo này với đôi giày kia",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r076",
+      "text": "tìm cái giống vậy",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r077",
+      "text": "có màu khác k",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "r078",
+      "text": "mua",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     }
+    ]
+   },
+   "heldout": {
+    "n": 49,
+    "accuracy": 0.8776,
+    "macro_f1": 0.876,
+    "accuracy_gemini_merged": 0.8776,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "rule_fallback": 11
+    },
+    "per_route": {
+     "visual": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 7,
+      "precision": 0.778,
+      "recall": 1.0,
+      "f1": 0.875
+     },
+     "compare": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 0.571,
+      "f1": 0.727
+     },
+     "gemini_chitchat": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923
+     },
+     "gemini_ood": {
+      "support": 7,
+      "precision": 0.857,
+      "recall": 0.857,
+      "f1": 0.857
+     },
+     "clarify": {
+      "support": 7,
+      "precision": 0.667,
+      "recall": 0.857,
+      "f1": 0.75
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 7,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 7,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 7,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 4,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 2
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 6,
+      "gemini_ood": 0,
+      "clarify": 1
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 1,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 6,
+      "clarify": 0
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 1,
+      "clarify": 6
+     }
+    },
+    "latency_ms_p50": 0.143,
+    "errors": [
+     {
+      "id": "trg_025",
+      "text": "so sanh giup tui chan vay nay vs cai vua xem",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_026",
+      "text": "Nên mua áo khoác phao hay áo dạ hơn shop?",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.538,
+      "llm_called": false
+     },
+     {
+      "id": "trg_028",
+      "text": "Phân vân giữa mũ bucket với mũ lưỡi trai quá, shop tư vấn dùm",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_031",
+      "text": "Shop ơi mình ngủ đây, mai tư vấn tiếp nhé",
+      "gold": "gemini_chitchat",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_039",
+      "text": "shop ban tat vo hay giay dep",
+      "gold": "gemini_ood",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "trg_047",
+      "text": "Lấy màu giống cái trước đó nha shop",
+      "gold": "clarify",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     }
+    ],
+    "rows": [
+     {
+      "id": "trg_001",
+      "text": "Shop ơi, mình gửi ảnh đôi giày này check giùm còn sz 38 k",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_002",
+      "text": "tim mau giong anh",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_003",
+      "text": "Áo này mặc lên form y hình ko shop?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_004",
+      "text": "muon mua bo nay",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_005",
+      "text": "Chiếc váy này dài bao nhiêu vậy b?",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_006",
+      "text": "co tui nao giong vay ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_007",
+      "text": "Tư vấn giúp mình chiếc túi trong hình với",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trg_008",
+      "text": "Áo này chất cotton hay thun lạnh vậy shop?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_009",
+      "text": "giay nay cao bn cm v shop",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_010",
+      "text": "Cái đầm này nặng khoảng bao nhiêu kí mặc vừa sz M?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trg_011",
+      "text": "quan nay co bi ra mau khi gic ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.885,
+      "llm_called": false
+     },
+     {
+      "id": "trg_012",
+      "text": "Túi này đựng vừa laptop 14 inch ko bạn?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_013",
+      "text": "mu nay doi duoc mau khong b",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_014",
+      "text": "Đế giày này đi trơn không shop ơi?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trg_015",
+      "text": "Tìm giúp mình áo sơ mi trắng nam size L",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_016",
+      "text": "mu giay the thao nu mau hong duoi 500k",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_017",
+      "text": "Shop có bán chân váy midi xếp ly màu đen ko",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.889,
+      "llm_called": false
+     },
+     {
+      "id": "trg_018",
+      "text": "can tim ao khoac du nam form rong",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_019",
+      "text": "Cho mình xem mấy mẫu sandal đi biển nữ nhé",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trg_020",
+      "text": "tim balo laptop chong nuoc",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.714,
+      "llm_called": false
+     },
+     {
+      "id": "trg_021",
+      "text": "Có đầm hoa nhí dáng dài nào xinh ko shop",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_022",
+      "text": "So sánh giúp mình đôi giày sneaker thứ nhất và thứ hai đi",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trg_023",
+      "text": "2 mau ao nay khac nhau the nao b",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_024",
+      "text": "Giữa túi da A và túi da B cái nào rộng hơn?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trg_025",
+      "text": "so sanh giup tui chan vay nay vs cai vua xem",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_026",
+      "text": "Nên mua áo khoác phao hay áo dạ hơn shop?",
+      "gold": "compare",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.538,
+      "llm_called": false
+     },
+     {
+      "id": "trg_027",
+      "text": "hai doi sandal nay doi nao ben hon",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trg_028",
+      "text": "Phân vân giữa mũ bucket với mũ lưỡi trai quá, shop tư vấn dùm",
+      "gold": "compare",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_029",
+      "text": "Hi shop, tư vấn giùm mình nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_030",
+      "text": "cam on shop nhieu nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_031",
+      "text": "Shop ơi mình ngủ đây, mai tư vấn tiếp nhé",
+      "gold": "gemini_chitchat",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_032",
+      "text": "bot tra loi nhanh thiet do",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_033",
+      "text": "Chào bạn, bên mình ở đâu vậy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_034",
+      "text": "tam biet shop nhe",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_035",
+      "text": "Hôm nay buồn quá bot ơi",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_036",
+      "text": "Shop có bán đồng hồ thông minh không?",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_037",
+      "text": "thoi tiet HN hom nay the nao b",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_038",
+      "text": "Làm thế nào để phối đồ phong cách vintage?",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_039",
+      "text": "shop ban tat vo hay giay dep",
+      "gold": "gemini_ood",
+      "pred": "search",
+      "stage": "rule_fallback",
+      "conf": 0.55,
+      "llm_called": false
+     },
+     {
+      "id": "trg_040",
+      "text": "Tư vấn giúp mình vòng cổ bạc hợp với mệnh gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_041",
+      "text": "chi em cach giat ao len ko bi xu long",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trg_042",
+      "text": "Shop có nhận oder mỹ phẩm Hàn Quốc không?",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trg_043",
+      "text": "Lấy cho mình cái này nhé",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_044",
+      "text": "lay sz to nhat nha b",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trg_045",
+      "text": "So sánh đôi giày thứ hai với cái váy vừa xem đi shop",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_046",
+      "text": "cai do bao nhieu tien",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_047",
+      "text": "Lấy màu giống cái trước đó nha shop",
+      "gold": "clarify",
+      "pred": "gemini_ood",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trg_048",
+      "text": "co giam gia ko",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trg_049",
+      "text": "Ship cho mình đôi thứ ba nhé",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     }
+    ]
+   },
+   "train": {
+    "n": 45,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "accuracy_gemini_merged": 1.0,
+    "llm_call_rate": 0.0,
+    "stages": {
+     "image": 6,
+     "rule": 33,
+     "rule_fallback": 6
+    },
+    "per_route": {
+     "visual": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "qa": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "search": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "compare": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_chitchat": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "gemini_ood": {
+      "support": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "clarify": {
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "confusion": {
+     "visual": {
+      "visual": 6,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "qa": {
+      "visual": 0,
+      "qa": 7,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "search": {
+      "visual": 0,
+      "qa": 0,
+      "search": 7,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "compare": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 6,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_chitchat": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 6,
+      "gemini_ood": 0,
+      "clarify": 0
+     },
+     "gemini_ood": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 7,
+      "clarify": 0
+     },
+     "clarify": {
+      "visual": 0,
+      "qa": 0,
+      "search": 0,
+      "compare": 0,
+      "gemini_chitchat": 0,
+      "gemini_ood": 0,
+      "clarify": 6
+     }
+    },
+    "latency_ms_p50": 0.14,
+    "errors": [],
+    "rows": [
+     {
+      "id": "trs_001",
+      "text": "",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_002",
+      "text": "tìm đôi giống thế này",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_003",
+      "text": "co mau nao giong cai mu nay ko",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_004",
+      "text": "shop có cái túi như ảnh không ạ",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_005",
+      "text": "ảnh này là áo gì vậy, tìm giúp mình mẫu tương tự",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_006",
+      "text": "cai nay bao nhieu tien",
+      "gold": "visual",
+      "pred": "visual",
+      "stage": "image",
+      "conf": 0.95,
+      "llm_called": false
+     },
+     {
+      "id": "trs_007",
+      "text": "Đôi này đi có êm chân không?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trs_008",
+      "text": "áo khoác này chất liệu gì vậy shop",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trs_009",
+      "text": "dep nay di mua mua co tron khong",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.885,
+      "llm_called": false
+     },
+     {
+      "id": "trs_010",
+      "text": "mũ này có bị phai màu khi giặt ko",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.885,
+      "llm_called": false
+     },
+     {
+      "id": "trs_011",
+      "text": "mọi người đánh giá đôi dép YZ slide này thế nào?",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.909,
+      "llm_called": false
+     },
+     {
+      "id": "trs_012",
+      "text": "size có chuẩn không hay phải lấy lên 1 size",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_013",
+      "text": "giao hàng có nhanh không, đóng gói ổn không",
+      "gold": "qa",
+      "pred": "qa",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_014",
+      "text": "tìm giày thể thao nam màu trắng dưới 1 triệu",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_015",
+      "text": "co dep quai ngang nu ko shop",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_016",
+      "text": "mình cần mua áo khoác chống nắng cho nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_017",
+      "text": "gợi ý mũ lưỡi trai unisex màu đen",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_018",
+      "text": "tim tui deo cheo cho nam gia re",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_019",
+      "text": "có giày cao gót 7 phân màu kem không",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trs_020",
+      "text": "cho xem mấy mẫu kính râm nữ",
+      "gold": "search",
+      "pred": "search",
+      "stage": "rule",
+      "conf": 0.833,
+      "llm_called": false
+     },
+     {
+      "id": "trs_021",
+      "text": "so sánh 2 đôi đầu tiên giúp mình",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_022",
+      "text": "đôi thứ 1 với đôi thứ 3 cái nào bền hơn",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.875,
+      "llm_called": false
+     },
+     {
+      "id": "trs_023",
+      "text": "Vans slip-on và giày cao gót LCC4 khác nhau thế nào",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_024",
+      "text": "ss giúp e áo khoác lông tai gấu vs áo khoác gió PEABOO",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_025",
+      "text": "nên chọn dép YZ hay dép bánh mì NY?",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.857,
+      "llm_called": false
+     },
+     {
+      "id": "trs_026",
+      "text": "so sanh 3 cai mu vua tim",
+      "gold": "compare",
+      "pred": "compare",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_027",
+      "text": "chào shop",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_028",
+      "text": "cảm ơn bạn nhiều nha",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_029",
+      "text": "bạn là ai thế, người hay máy?",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_030",
+      "text": "hôm nay mình buồn quá",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_031",
+      "text": "hihi bot dễ thương ghê",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_032",
+      "text": "tạm biệt nhé",
+      "gold": "gemini_chitchat",
+      "pred": "gemini_chitchat",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_033",
+      "text": "thời tiết Hà Nội mai thế nào",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_034",
+      "text": "viết giúp mình đoạn code python sắp xếp mảng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_035",
+      "text": "cách phối đồ đi đám cưới cho nam",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_036",
+      "text": "làm sao để giặt giày trắng không bị ố vàng",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_037",
+      "text": "kết quả bóng đá tối qua",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_038",
+      "text": "dong ho casio nao dep",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.8,
+      "llm_called": false
+     },
+     {
+      "id": "trs_039",
+      "text": "xu hướng thời trang thu đông năm nay là gì",
+      "gold": "gemini_ood",
+      "pred": "gemini_ood",
+      "stage": "rule",
+      "conf": 0.75,
+      "llm_called": false
+     },
+     {
+      "id": "trs_040",
+      "text": "cái này sao",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trs_041",
+      "text": "còn không shop",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trs_042",
+      "text": "tư vấn giúp mình với",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     },
+     {
+      "id": "trs_043",
+      "text": "có bền không?",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trs_044",
+      "text": "so sánh giúp mình",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.5,
+      "llm_called": false
+     },
+     {
+      "id": "trs_045",
+      "text": "đôi thứ 2",
+      "gold": "clarify",
+      "pred": "clarify",
+      "stage": "rule_fallback",
+      "conf": 0.3,
+      "llm_called": false
+     }
+    ]
+   }
+  }
+ },
+ "tau_sweep": {
+  "0.3": {
+   "tuning": {
+    "accuracy": 0.9359,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 5,
+     "lr": 12
+    }
+   },
+   "heldout": {
+    "accuracy": 0.8367,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "lr": 9,
+     "rule_fallback": 2
+    }
+   }
+  },
+  "0.4": {
+   "tuning": {
+    "accuracy": 0.9615,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 11,
+     "lr": 6
+    }
+   },
+   "heldout": {
+    "accuracy": 0.8776,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "lr": 3,
+     "rule_fallback": 8
+    }
+   }
+  },
+  "0.5": {
+   "tuning": {
+    "accuracy": 0.9615,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 15,
+     "lr": 2
+    }
+   },
+   "heldout": {
+    "accuracy": 0.8776,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "lr": 2,
+     "rule_fallback": 9
+    }
+   }
+  },
+  "0.6": {
+   "tuning": {
+    "accuracy": 0.9615,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 15,
+     "lr": 2
+    }
+   },
+   "heldout": {
+    "accuracy": 0.8776,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "lr": 2,
+     "rule_fallback": 9
+    }
+   }
+  },
+  "0.7": {
+   "tuning": {
+    "accuracy": 0.9615,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 15,
+     "lr": 2
+    }
+   },
+   "heldout": {
+    "accuracy": 0.8776,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "rule_fallback": 11
+    }
+   }
+  },
+  "0.8": {
+   "tuning": {
+    "accuracy": 0.9615,
+    "stages": {
+     "image": 11,
+     "rule": 50,
+     "rule_fallback": 17
+    }
+   },
+   "heldout": {
+    "accuracy": 0.8776,
+    "stages": {
+     "image": 7,
+     "rule": 31,
+     "rule_fallback": 11
+    }
+   }
+  }
+ },
+ "tau_intent_chosen": 0.8,
+ "tau_rule": "chọn τ_intent có accuracy cao nhất trên tập tuning (78); hoà → τ cao hơn (ít tin LR hơn)",
+ "would_call_llm": {
+  "tuning": {
+   "n": 17,
+   "rate": 0.2179
+  },
+  "heldout": {
+   "n": 11,
+   "rate": 0.2245
+  }
+ },
+ "command": "python eval/eval_router.py"
+}

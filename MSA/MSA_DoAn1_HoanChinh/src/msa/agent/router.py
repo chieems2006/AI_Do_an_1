@@ -28,7 +28,9 @@ TAU_R = 0.35       # τ_r retrieval QA
 # ------------------------------------------------------------------ từ vựng (KHÔNG dấu)
 PRODUCT_NOUN = (r"giay|dep|sandal|sandan|xang dan|sneaker|boot|bot|cao got|bup be|guoc|tong|"
                 r"\bao\b|quan|vay|\bdam\b(?! cuoi)|chan vay|khoac|hoodie|so mi|polo|thun|jean|short|"
-                r"\bmu\b|\bnon\b|luoi trai|beanie|bucket|tui|balo|ba lo|that lung|day lung|\bkinh\b|kinh ram|kinh mat")
+                r"\bmu\b|\bnon\b|luoi trai|beanie|bucket|tui|balo|ba lo|that lung|day lung|\bkinh\b|kinh ram|kinh mat|phu kien|"
+                r"bong tai|khuyen tai|hoa tai|trang suc|day chuyen|vong co|vong tay|lac tay|\bnhan\b (bac|vang|nu|nam|doi|cuoi|titan|ho)|"
+                r"chiec nhan|kep toc|bang do|buoc toc|cot toc|\btat\b(?! ca\b)|\bvo\b (nu|nam|co|the thao|tre)|khau trang")
 DEICTIC = r"\b(nay|kia|ay)\b|\b(cai|doi|chiec|mau|sp|san pham|em) do\b|\bno\b|vua (tim|xem|roi)|o tren|ben tren"
 ORDINAL = r"(doi|cai|chiec|mau|sp|san pham|so)\s*(thu)?\s*(\d|nhat|hai|ba|dau|cuoi)|\b(\d) (doi|cai|chiec|mau) (dau|vua)|\bthu (\d|nhat|hai|ba)\b"
 
@@ -60,7 +62,8 @@ CUES: dict[str, list[tuple[str, float]]] = {
         (r"thoi tiet|gia vang|ty gia|gia xang|bong da|tran dau|ty so|code|python|java|lap trinh|nau an|mon an|cong thuc|chinh tri|bau cu|"
          r"phuong trinh|\btoan\b|lich su|dich (sang|giup)|tieng anh la|bitcoin|chung khoan|co phieu|dien thoai|iphone|laptop(?! bag)|"
          r"may tinh|xe may|\bo to\b|\bphim\b|bai hat|ca si|ve may bay|khach san|benh|thuoc|bac si|"
-         r"dong ho|trang suc|khuyen tai|nhan cuoi|vong tay|my pham|son moi|nuoc hoa|kem chong nang|\btat\b(?! ca\b)|\bvo\b", 2.0),
+         # 01/12/2026: trang sức, tất/vớ, khẩu trang, phụ kiện tóc ĐÃ thuộc phạm vi (phụ kiện) – msa.store.scope
+         r"dong ho|my pham|son moi|nuoc hoa|kem chong nang|phong thuy|hop menh|\bmenh\b", 2.0),
         (r"cach phoi|phoi do|mix do|xu huong|\btrend\b|cach giat|giat (giay|ao|quan)|bao quan|ve sinh (giay|tui|ao)|"
          r"mac gi (di|cho|khi)|hop voi (dang|mau da|tone)|dang nguoi|tone da|phong cach .* la gi|lich su (cua )?(giay|ao)", 1.5),
     ],
@@ -69,7 +72,9 @@ _CUES_C = {k: [(re.compile(p), w) for p, w in v] for k, v in CUES.items()}
 _PRODUCT_C = re.compile(PRODUCT_NOUN)
 # Khi người dùng gõ CÓ dấu, dò danh từ trên chữ có dấu để tránh nhầm 'vậy'->'vay'(váy), 'đám'->'dam'(đầm), 'tổng'->'tong'(tông)
 PRODUCT_NOUN_ACC = (r"giày|dép|sandal|xăng đan|sneaker|boot|bốt|cao gót|búp bê|guốc|\btông\b|\báo\b|quần|váy|đầm|khoác|hoodie|"
-                    r"sơ mi|polo|\bthun\b|jean|short|\bmũ\b|\bnón\b|lưỡi trai|beanie|bucket|túi|balo|ba lô|thắt lưng|dây lưng|\bkính\b")
+                    r"sơ mi|polo|\bthun\b|jean|short|\bmũ\b|\bnón\b|lưỡi trai|beanie|bucket|túi|balo|ba lô|thắt lưng|dây lưng|\bkính\b|phụ kiện|"
+                    r"bông tai|khuyên tai|hoa tai|trang sức|dây chuyền|vòng cổ|vòng tay|lắc tay|nhẫn|kẹp tóc|băng đô|buộc tóc|"
+                    r"cột tóc|\btất\b(?! cả)|\bvớ\b|khẩu trang")
 _PRODUCT_ACC_C = re.compile(PRODUCT_NOUN_ACC)
 
 
@@ -89,7 +94,8 @@ _TYPE_WORDS = {
     "footwear": r"giay|dep|sandal|sneaker|boot|cao got|guoc",
     "clothing": r"\bao\b|quan|vay|\bdam\b|khoac|hoodie|so mi",
     "headwear": r"\bmu\b|\bnon\b|luoi trai",
-    "accessory": r"\btui\b|balo|that lung|\bkinh\b",
+    "accessory": r"\btui\b|balo|that lung|\bkinh\b|phu kien|bong tai|khuyen tai|trang suc|day chuyen|vong co|vong tay|"
+                 r"chiec nhan|kep toc|bang do|buoc toc|\btat\b(?! ca\b)|khau trang",
 }
 
 
@@ -223,7 +229,7 @@ class LLMGateway(Protocol):
 
 
 GEMINI_SYSTEM_PROMPT = (
-    "Bạn là trợ lý mua sắm thời trang (giày dép, quần áo, mũ, phụ kiện túi/thắt lưng/kính) của một cửa hàng demo. "
+    "Bạn là trợ lý mua sắm thời trang (giày dép, quần áo, mũ, phụ kiện: túi/balo/thắt lưng/kính, trang sức, phụ kiện tóc, tất/vớ, khẩu trang) của một cửa hàng demo. "
     "Trả lời tiếng Việt, thân thiện, ngắn gọn (tối đa 3 câu). "
     "QUY TẮC: không nêu giá, size cụ thể, tồn kho, khuyến mãi, phí vận chuyển hay chính sách đổi trả của cửa hàng; "
     "nếu người dùng hỏi những điều đó thì nói bạn chưa có thông tin và gợi ý họ tìm sản phẩm trong cửa hàng. "
@@ -300,9 +306,11 @@ class Agent:
                 resp["answer"] = f"Mình tìm được {len(items)} sản phẩm giống ảnh."
                 session["last_results"] = [i["product_id"] for i in items]
         elif route == "search" and self.tools.search:
-            items = self.tools.search(text)
+            res = self.tools.search(text)
+            # công cụ có thể trả list (bản cũ) hoặc {items, answer} (PreciseSearcher – câu trả lời nói rõ số SP khớp đúng)
+            items, note = (res.get("items", []), res.get("answer")) if isinstance(res, dict) else (res, None)
             resp["items"] = items
-            resp["answer"] = f"Có {len(items)} sản phẩm phù hợp." if items else "Mình chưa tìm thấy sản phẩm phù hợp."
+            resp["answer"] = note or (f"Có {len(items)} sản phẩm phù hợp." if items else "Mình chưa tìm thấy sản phẩm phù hợp.")
             if items:
                 session["last_results"] = [i["product_id"] for i in items]
         elif route == "qa" and self.tools.qa:

@@ -58,6 +58,13 @@ Ngoài số tổng, **nhãn lá** cũng lệch: Tác nhân 2 đối chiếu `cat
 
 **Phương án.** (1) Mở rộng phạm vi thêm trang sức/tất · (2) **Giữ 4 nhóm, gắn cờ và đổi nhãn** · (3) Xoá các câu đó.
 
+> **Cập nhật 01/12/2026 – app Streamlit:** chủ dự án chọn **phương án (1)** cho app: trang sức (bông tai, nhẫn, dây chuyền,
+> vòng tay), phụ kiện tóc, tất/vớ, khẩu trang = **phụ kiện** (53/67 SP, `msa.store.scope`, `scripts/expand_scope.py`,
+> `results/data/scope_expansion.json`). Vẫn ngoài phạm vi: đồ lót, đồ ngủ, dù, keo dán, khăn lau kính, huy hiệu, hình xăm
+> dán, dụng cụ bấm lỗ, ống tay/găng tay chống nắng, đồng hồ. Router không còn đẩy trang sức/tất sang `gemini_ood` → khớp
+> nhãn gốc của `eval_router.jsonl` (r019, r020, r038, r047); số đo: `results/agent/router_eval_scope_2026-12-01.md`.
+> Số liệu cũ đã báo cáo (theo phương án 2) giữ nguyên trong các file kết quả cũ.
+
 **Đề xuất: (2).** Phạm vi 4 nhóm là quyết định ở US_01/Tổng quan; mở rộng làm loãng dữ liệu (R16).
 - eval_router v1.1: đổi 4 câu trên sang `gemini_ood` – đây chính là ca kiểm "Gemini không được nhận cửa hàng có bán trang sức" (lỗi 2/40 Trung đã gặp). Vẫn ≥ 60 câu, ≥ 15 câu chitchat/ngoài phạm vi (21 → 25).
 - eval_qa v1.1: thêm trường `in_scope` (false cho 45 câu); **số báo cáo chính tính trên 235 câu in_scope**, số trên 280 câu để phụ lục. Tỉ lệ câu không đáp án phải kiểm lại sau khi tách (yêu cầu > 15%).

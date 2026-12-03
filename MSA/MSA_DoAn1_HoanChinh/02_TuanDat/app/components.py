@@ -92,7 +92,9 @@ def card_fields(item: dict, image_root: str | Path | None = None) -> dict[str, s
         "image": src or "",
         "title": str(item.get("title") or "(Không có tên)"),
         "price": format_price(item.get("price"), item.get("currency") or "VND"),
-        "score": format_score(item.get("score")),
+        # tìm bằng chữ: nhãn khớp loại / màu / giới tính (điểm TF-IDF chỉ để xếp thứ tự, không phải % tương đồng);
+        # tìm bằng ảnh: cosine = độ tương đồng hình ảnh
+        "score": (" · ".join(item["match_labels"]) if item.get("match_labels") else format_score(item.get("score"))),
         "link": str(item.get("source_url") or item.get("url") or ""),
     }
 
@@ -104,7 +106,9 @@ def render_card_html(item: dict, image_root: str | Path | None = None) -> str:
     link = (f'<a href="{html.escape(f["link"])}" target="_blank" rel="noopener">Xem nguồn</a>'
             if f["link"] else "<span>Không có link</span>")
     pid = html.escape(str(item.get("product_id", "")))
-    return (f'<div class="msa-card" data-product-id="{pid}">{img}'
+    # SP cùng loại nhưng khác màu (PreciseSearcher bổ sung khi thiếu SP khớp đúng) → gắn nhãn để khách không nhầm
+    badge = ('<span class="msa-badge related">Gợi ý</span>' if item.get("match") == "related" else "")
+    return (f'<div class="msa-card" data-product-id="{pid}">{img}{badge}'
             f'<div class="msa-title">{html.escape(f["title"])}</div>'
             f'<div class="msa-price">{html.escape(f["price"])}</div>'
             f'<div class="msa-score">{html.escape(f["score"])}</div>'
@@ -118,7 +122,7 @@ CSS = """
 .msa-noimg{height:150px;display:flex;align-items:center;justify-content:center;background:#f2f2f2;color:#888}
 .msa-title{font-weight:600;margin:4px 0}.msa-price{color:#c0392b}.msa-score{color:#555}
 .msa-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;margin-bottom:4px}
-.msa-badge.gemini{background:#e8f0fe;color:#1a56c4}.msa-badge.store{background:#e6f4ea;color:#137333}
+.msa-badge.related{background:#fff4e5;color:#b45309}.msa-badge.gemini{background:#e8f0fe;color:#1a56c4}.msa-badge.store{background:#e6f4ea;color:#137333}
 """
 
 

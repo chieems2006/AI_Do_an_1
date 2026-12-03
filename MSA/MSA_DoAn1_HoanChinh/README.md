@@ -72,13 +72,16 @@ python 02_TuanDat/src/scripts/03_clean.py --out data/build      # 1 lần: 4.385
 python scripts/download_vimrhp_images.py                         # 1 lần: ảnh 428 SP Shopee
 python scripts/build_catalog.py                                  # 1 lần: SQLite data/msa.sqlite
 python scripts/import_extra_images.py --src <thư mục ảnh>         # tuỳ chọn: thêm SP FPI từ thư mục {ao,quan,giay,mu}/*.jpg
+python scripts/tag_collection.py                                 # gắn 400 SP của thư mục đó thành bộ sưu tập (trang Cửa hàng)
 python scripts/build_unified_index.py --model dinov2_s           # 1 lần: FAISS ảnh FPI + Shopee (+ ảnh bổ sung)
 python scripts/build_review_vectors.py --model e5_small          # 1 lần: Chroma (~6 phút, 2 luồng)
 python scripts/check_consistency.py                              # SQLite ⇄ Chroma phải khớp
 streamlit run app/main.py                                        # → http://localhost:8501
 ```
+Windows: bấm đúp **`CHAY_WEB.bat`** (chỉ máy này) · `CHAY_WEB.bat lan` (các bạn trong nhóm cùng mạng LAN vào
+`http://<IP máy này>:8501` – không có đăng nhập, chỉ dùng trong mạng tin cậy) · thêm `mock` để không tốn quota Gemini.
 Kết quả đánh giá và tối ưu của app (RAG, router, latency 6 luồng, RAM server 1.819 MB, bảng Trước/Sau/Δ): **`results/TONG_HOP_KET_QUA_APP.md`**.
-Trang hiện có: **Trợ lý** (chat chữ / ảnh / ảnh + câu hỏi, nhớ SP đang bàn và kết quả gần nhất, mỗi câu trả lời có nhãn nguồn + route + thời gian), **Sản phẩm** (lọc nguồn/nhóm/loại/màu/có review, phân trang), **Chi tiết & review** (thêm/sửa/xoá mềm review, đồng bộ ngay vào chỉ mục; ô **Hỏi về sản phẩm này** – RAG trích dẫn review_id, tự chuyển chế độ trích xuất khi Gemini hết quota), **Quản trị dữ liệu** (kiểm SQLite ⇄ Chroma, sửa lệch, đồng bộ lại toàn bộ).
+Trang hiện có: **Cửa hàng** (mặc định – 400 SP của bộ `dataset_quan_ao_mu_giay`, tìm chính xác theo loại/màu/giới tính, số review cập nhật ngay; trang chi tiết có **Đánh giá tổng quan**: thống kê sao bằng code + nút **Tóm tắt khách quan** ưu/nhược/trái chiều có trích review), **Trợ lý** (chat chữ / ảnh / ảnh + câu hỏi, nhớ SP đang bàn và kết quả gần nhất, mỗi câu trả lời có nhãn nguồn + route + thời gian), **Sản phẩm** (lọc nguồn/nhóm/loại/màu/có review, phân trang), **Chi tiết & review** (thêm/sửa/xoá mềm review, đồng bộ ngay vào chỉ mục; ô **Hỏi về sản phẩm này** – RAG trích dẫn review_id, tự chuyển chế độ trích xuất khi Gemini hết quota), **Quản trị dữ liệu** (kiểm SQLite ⇄ Chroma, sửa lệch, đồng bộ lại toàn bộ).
 
 ## 3. Dữ liệu đã dùng – nguồn, license, cách tái tạo file nặng
 

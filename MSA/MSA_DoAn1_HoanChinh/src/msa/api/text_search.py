@@ -157,7 +157,58 @@ class TextSearcher:
             m &= np.array([s in {_n(str(x)) for x in (sz or [])} for sz in d.sizes])
         return m
 
-    def search(self, query: str, k: int = 10, filters: Filters | None = None) -> list[dict]:
+    def _attrs(self) -> list[tuple]:
+        """(sub_category, brand, họ màu, giới tính, tiêu đề) của từng SP – dùng cho đa dạng hoá (tính 1 lần)."""
+        if getattr(self, "_attr_cache", None) is None:
+            d = self.df
+            brands = d["brand"] if "brand" in d else pd.Series([None] * len(d))
+            self._attr_cache = [
+                (sub, _n(b) if isinstance(b, str) and b else _n((t or "").split(" ")[0]), fs, g, _n(t))
+                for sub, b, fs, g, t in zip(d.sub_category, brands, self.fam, d.gender, d.title)]
+        return self._attr_cache
+
+    def diversify(self, score: np.ndarray, k: int, rel_floor: float = 0.8, mu: float = 0.08,
+                  pool_max: int = 300, attrs: list[tuple] | None = None) -> list[int]:
+        """Chọn k SP theo MMR trên thuộc tính: chỉ đa dạng hoá trong nhóm điểm ≥ rel_floor × điểm cao nhất.
+
+        Câu chung chung ("tìm giày") làm hàng nghìn SP gần hoà điểm TF-IDF → top-k dồn về một cụm (cùng loại/hãng/màu,
+        trùng tiêu đề). Chọn tham lam: giá trị = score/top − mu·Σ sim(SP, các SP đã chọn) (phạt CỘNG DỒN – nhóm nào
+        đã xuất hiện nhiều thì càng bị đẩy xuống; phạt theo max sẽ bão hoà sau 2–3 SP), với
+        sim = 0,35·cùng sub_category + 0,25·cùng brand + 0,2·cùng họ màu + 0,1·cùng giới tính (+1 nếu trùng tiêu đề).
+        Chỉ xét SP có điểm ≥ rel_floor × top (tối thiểu 3k SP điểm cao nhất, điểm > 0) → không kéo SP kém liên quan lên;
+        SP khớp rõ hơn hẳn vẫn đứng đầu.
+        """
+        order = np.argsort(-score, kind="stable")
+        valid = int(np.isfinite(score).sum())
+        if valid == 0:
+            return []
+        top = float(score[order[0]])
+        if top <= 0:
+            return order[: min(k, valid)].tolist()
+        pool = [int(i) for i in order[: min(pool_max, valid)] if score[i] >= rel_floor * top]
+        if len(pool) < 3 * k:  # nhóm gần hoà điểm quá nhỏ (vd toàn bản trùng) → vẫn xét ít nhất 3k SP điểm cao nhất
+            pool = [int(i) for i in order[: min(3 * k, valid)] if score[i] > 0]
+        if len(pool) <= k:
+            return order[: min(k, valid)].tolist()
+        A = attrs if attrs is not None else self._attrs()  # cùng dạng (nhóm, brand, họ màu, giới tính, tiêu đề)
+        rel = {i: float(score[i]) / top for i in pool}
+        pen = dict.fromkeys(pool, 0.0)
+        chosen: list[int] = []
+        while len(chosen) < k and pool:
+            best = max(pool, key=lambda i: rel[i] - mu * pen[i])
+            chosen.append(best)
+            pool.remove(best)
+            sb, bb, fb, gb, tb = A[best]
+            for i in pool:
+                s, b, f, g, t = A[i]
+                sim = (0.35 * (s == sb) + 0.25 * (b == bb) + 0.2 * bool(f & fb or (not f and not fb))
+                       + 0.1 * (g == gb) + (1.0 if t == tb else 0.0))
+                pen[i] += sim
+        return chosen
+
+    def search(self, query: str, k: int = 10, filters: Filters | None = None, diversify: bool = False) -> list[dict]:
+        """`diversify=True`: đa dạng hoá top-k (MMR) khi nhiều SP gần hoà điểm – bật ở /chat và app Streamlit;
+        mặc định tắt để các số đo đã báo cáo của TextSearcher không đổi."""
         f = filters or Filters()
         m = self.mask(f)
         if not m.any():
@@ -171,7 +222,10 @@ class TextSearcher:
         if qf.product_type:
             bonus += 0.05 * (self.df.product_type == qf.product_type).to_numpy()
         score = np.where(m, sims + bonus, -np.inf)
-        idx = np.argsort(-score, kind="stable")[: min(k, int(m.sum()))]
+        if diversify:
+            idx = self.diversify(score, min(k, int(m.sum())))
+        else:
+            idx = np.argsort(-score, kind="stable")[: min(k, int(m.sum()))]
         out = []
         for i in idx:
             r = self.df.iloc[i]

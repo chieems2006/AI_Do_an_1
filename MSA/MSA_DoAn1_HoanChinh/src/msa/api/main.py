@@ -147,6 +147,14 @@ class State:
         return self._text
 
     @property
+    def precise(self):
+        """Tìm chính xác theo loại cụ thể + màu + giới tính (msa.api.product_query) – dùng cho /chat."""
+        if getattr(self, "_precise", None) is None:
+            from .product_query import PreciseSearcher
+            self._precise = PreciseSearcher(self.catalog, text=self.text)
+        return self._precise
+
+    @property
     def qa(self) -> QAProto:
         with self.lock:
             if self._qa is None:
@@ -189,8 +197,11 @@ class State:
         res = self.visual.search(img, k=k)
         return res if res and res[0]["score"] >= self.visual_tau_v else []
 
-    def _tool_search(self, text: str) -> list[dict]:
-        return self.text.search(text, k=10, filters=parse_filters_vi(text))
+    def _tool_search(self, text: str) -> dict:
+        """Lọc cứng loại + màu + giới tính; trả {items, answer} – answer nói rõ số SP khớp đúng / gợi ý nới điều kiện."""
+        from .product_query import describe
+        items, info = self.precise.search_with_info(text, k=10)
+        return {"items": items, "answer": describe(info)}
 
     def _tool_compare(self, product_ids: list[str]) -> dict:
         try:

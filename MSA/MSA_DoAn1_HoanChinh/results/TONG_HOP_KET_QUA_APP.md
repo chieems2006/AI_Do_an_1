@@ -86,6 +86,62 @@ LLM phụ Ollama qwen2.5:1.5b (CPU, 30 câu): p50 10,9 s, 6,7% còn trích dẫn
 Cổng "ảnh + câu hỏi" (`results/agent/visual_gate.json`): chỉ τ_v → precision gắn SP 0,710 (test); **τ_v + δ=0,08** →
 0,941; ảnh Shopee gắn đúng 92,6%, ảnh không chắc → hiện top-3 cho khách chọn.
 
+### 4b. Đa dạng hoá kết quả tìm bằng văn bản – [Thật–tổng hợp] (chưa có người đánh giá độ hài lòng)
+
+Vấn đề: câu chung chung ("tìm giày") làm hàng nghìn SP gần hoà điểm TF-IDF → top-10 dồn về một cụm (API /chat: 10/10 giày nữ
+đế bệt/sandal đen, 5 cái cùng tiêu đề "Catwalk Women Black Flats"). Sửa: `TextSearcher.search(..., diversify=True)` – chọn
+tham lam trong nhóm điểm ≥ 0,8 × top, phạt cộng dồn khi trùng loại con / hãng / họ màu / giới tính / tiêu đề; bật ở `/chat`
+(API) và Agent Streamlit, mặc định của `TextSearcher` không đổi (số đo cũ của Hoàng giữ nguyên).
+`results/search/diversity.md` · `python eval/eval_search_diversity.py` (20 câu chung chung, top-10, trung bình):
+
+| Catalog | Hãng khác nhau | Họ màu khác nhau | Giới tính | Tiêu đề trùng | Điểm TF-IDF giữ lại | Tiêu đề SP làm truy vấn Hit@1 / Hit@10 |
+|---|---|---|---|---|---|---|
+| API /chat (4.593 SP) | 5,1 → 8,2 | 1,9 → 4,35 | 1,4 → 2,0 | 3,3 → 0 | 0,977 | 0,877 → 0,877 / 1,000 → 0,993 |
+| Streamlit (5.078 SP) | 5,3 → 8,0 | 2,05 → 4,0 | 1,45 → 2,0 | 2,55 → 0 | 0,976 | 0,903 → 0,903 / 1,000 → 0,997 |
+
+Hit@10 giảm ở 2 + 1 truy vấn: SP có 6 SP khác trùng y tiêu đề (vd "Catwalk Women Black Flats") – top-10 vẫn có SP cùng
+tiêu đề nhưng khác mã. Số loại con khác nhau chỉ tăng ít (1,1 → 1,4) vì phần lớn câu đã chỉ rõ loại ("giày thể thao", "áo khoác").
+
+### 4c. Tìm chính xác theo loại cụ thể + màu + giới tính – [Thật–tổng hợp] [Chưa người duyệt]
+
+Vấn đề: bộ lọc cũ chỉ hiểu NHÓM lớn ("áo khoác xanh lá" → 3 SP khớp rồi lấp bằng áo thun / kurta; "quần jean nam" → quần
+short trước). Sửa: `msa.api.product_query.PreciseSearcher` – ~28 loại cụ thể (tiêu đề → articleType → sub_category),
+lọc cứng loại + màu (ưu tiên màu ghi trong tiêu đề) + giới tính; thiếu thì CHỈ bổ sung SP cùng loại khác màu, gắn nhãn
+"gợi ý" và nói rõ "chỉ có N …"; dùng ở `/chat` (API) và Agent + trang Cửa hàng (Streamlit).
+`results/search/precision.md` · `python eval/eval_search_precision.py` – 159 truy vấn sinh từ mẫu câu (+4 câu người dùng
+báo lỗi), nhãn = metadata FPI, top-10:
+
+| Hệ thống | P@10 | P@10 phần khớp đúng | R@10 | Đúng LOẠI @10 |
+|---|---|---|---|---|
+| Cũ (/chat trước đây) | 0,490 | 0,490 | 0,574 | 0,490 |
+| Mới – loại theo tiêu đề (như SP FPI trong SQLite) | 0,791 | 0,867 | 0,896 | 0,897 |
+| Mới – tiêu đề + articleType (API) | 0,822 | 0,909 | 0,925 | 0,930 |
+
+Hiển thị: UI không còn hiện điểm TF-IDF (chỉ dùng để xếp thứ tự trong nhóm đã lọc, thường 0,15–0,30, và thứ tự còn
+qua bước "khớp đúng trước gợi ý" + đa dạng hoá nên dễ hiểu nhầm) mà hiện `match_labels`: "✓ áo khoác · ✓ xanh lá · ✓ nam"
+hoặc "⚠ khác màu: đen"; tìm bằng ảnh vẫn hiện "tương đồng ảnh %" (cosine DINOv2).
+Giới hạn: mẫu câu dùng cụm từ mà bộ phân tích biết (đo lọc / xếp, không đo độ phủ ngôn ngữ); metadata FPI có nhiễu
+(vd "Rocia Women Black Flats" gắn Heels) nên số là cận dưới; P@10 bị chặn khi chỉ có < 10 SP đúng.
+
+### 4d. Trang Cửa hàng + tóm tắt khách quan (Module 1 + 2)
+
+Trang **Cửa hàng** (mặc định): 400 SP của bộ `dataset_quan_ao_mu_giay` (`scripts/tag_collection.py`, bảng `collections`).
+Trang chi tiết: thống kê sao bằng CODE + `GroundedQA.summarize` (prompt `rag_grounded_v2.md` khối `summary_*`, v2.1):
+≤ 24 review chọn cân bằng theo số sao → 1 lời gọi Gemini (JSON) → code bỏ ý không có review_id hợp lệ / câu có con số;
+cache theo SP, tự xoá khi review đổi; hết quota → trích nguyên văn review khen / chê. Đã gọi thật 1 lần (SP 16 review,
+1,25★): 4 ý, 0 ý bị bỏ, ~2,0 s. Chất lượng tóm tắt trên nhiều SP: **CHƯA ĐO** (cần người chấm).
+
+### 4e. Mở phạm vi trang sức / phụ kiện tóc / tất / khẩu trang (01/12/2026) – [Thật–thật] / [Thật–tổng hợp]
+
+Quyết định của chủ dự án (QUYET_DINH mục B, phương án 1). `results/data/scope_expansion.json` · `python scripts/expand_scope.py`:
+53/67 SP ngoài phạm vi chuyển thành **phụ kiện** (trang sức 31, phụ kiện tóc 12, tất 7, khẩu trang 3; 1.226 review giờ
+tìm / hỏi được); 14 SP vẫn ngoài (đồ lót, đồ ngủ, dù…). Router: bỏ luật đẩy trang sức/tất sang `gemini_ood`, thêm danh từ
+SP + "phụ kiện"; chặn LR đổi câu chỉ-có-danh-từ-SP ("vòng tay") thành compare/qa khi phiên có kết quả trước.
+Router (không LLM) – `results/agent/router_eval_scope_2026-12-01.md`: tuning 78 câu 0,923 → **0,962** (luật), 0,936 → 0,962
+(luật + LR); held-out 49 câu 0,878 → 0,878. Tầng Gemini với prompt phạm vi mới: **CHƯA ĐO** (`python eval/eval_router.py --llm`).
+Lưu ý: catalog của API `/chat` (UI Gradio) chỉ có 4.593 SP FPI → "bông tai" ở đó trả lời "Cửa hàng chưa có bông tai";
+trang sức chỉ có trong app Streamlit (catalog SQLite).
+
 ## 5. Độ trễ từng luồng (Giai đoạn 5) – 30 lượt/luồng sau 5 lượt warm-up, 2 lõi CPU
 
 `results/latency/latency_final.json` · `python eval/bench_latency.py --encoder torch --img-cache --tag final`

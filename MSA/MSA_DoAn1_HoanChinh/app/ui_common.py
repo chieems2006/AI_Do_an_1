@@ -66,7 +66,8 @@ def render_answer(r: dict) -> None:
     if r.get("cached"):
         meta.append("từ cache")
     if r.get("guard") and r["guard"].get("dropped"):
-        meta.append(f"guard bỏ {r['guard']['dropped']} câu không có nguồn")
+        d = r["guard"]["dropped"]  # QA: số câu; tóm tắt: danh sách ý bị bỏ
+        meta.append(f"guard bỏ {len(d) if isinstance(d, list) else d} {'ý' if isinstance(d, list) else 'câu'} không có nguồn")
     st.caption(" · ".join(meta))
 
 

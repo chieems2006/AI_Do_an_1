@@ -217,19 +217,22 @@ class ShopAgent:
         return r
 
     def _search(self, text: str, session: dict) -> dict:
-        from msa.api.text_search import parse_filters_vi
+        from msa.api.product_query import describe
 
-        f = parse_filters_vi(text)
-        f.price_min = f.price_max = None  # không có giá trong dữ liệu → không lọc giá (nói rõ trong câu trả lời)
-        hits = self.searcher.search(text, k=8, filters=f)
+        # lọc cứng loại cụ thể + màu + giới tính (PreciseSearcher); thiếu → chỉ bổ sung SP cùng loại khác màu
+        hits, info = self.searcher.search_with_info(text, k=8)
         items = self._items(hits)
+        by = {h["product_id"]: h for h in hits}
+        for it in items:  # tìm bằng chữ: hiển thị nhãn khớp, KHÔNG hiển thị điểm TF-IDF (chỉ để xếp thứ tự)
+            h = by.get(it["product_id"], {})
+            it["match"], it["match_labels"] = h.get("match", "exact"), h.get("match_labels", [])
+            it.pop("score", None)
         if items:
             session["last_results"] = [i["product_id"] for i in items]
         note = " (Dữ liệu cửa hàng chưa có giá nên mình chưa lọc theo giá.)" if re.search(r"dưới|trên|\d+\s*k\b|triệu", text.lower()) else ""
-        filt = ", ".join(f"{k}={v}" for k, v in f.active().items())
-        ans = (f"Mình tìm được {len(items)} sản phẩm phù hợp" + (f" (lọc: {filt})" if filt else "") + "."
-               if items else "Mình chưa tìm thấy sản phẩm phù hợp. Bạn thử mô tả khác (loại, màu, nam/nữ) nhé.")
-        return self._resp("search", "store", ans + note, items=items, filters=f.active())
+        filters = {k: v for k, v in (("loại", info["labels"].get("kind")), ("màu", info["labels"].get("color")),
+                                     ("giới tính", info["labels"].get("gender"))) if v}
+        return self._resp("search", "store", describe(info) + note, items=items, filters=filters)
 
     def _compare(self, text: str, session: dict) -> dict:
         from msa.api.compare import CompareError, compare_products
@@ -323,10 +326,10 @@ def build_agent(review_service: Any, qa: Any, llm: Any = None, breaker: Any = No
                 use_llm_router: bool = True, log_path: str | Path | None = None) -> ShopAgent:
     """Ghép Agent từ các thành phần đã nạp (app Streamlit, test, đo latency dùng chung hàm này)."""
     from msa.agent.intent_clf import IntentRouter, LRIntentClassifier
-    from msa.api.text_search import TextSearcher
+    from msa.api.product_query import PreciseSearcher
 
     con = review_service.con
     catalog = catalog_frame(con())
     router = IntentRouter(clf=LRIntentClassifier(), llm=llm if use_llm_router else None, breaker=breaker)
-    return ShopAgent(router, con, visual=visual, gate=load_gate(), qa=qa, searcher=TextSearcher(catalog),
+    return ShopAgent(router, con, visual=visual, gate=load_gate(), qa=qa, searcher=PreciseSearcher(catalog),
                      catalog=catalog, llm=llm, breaker=breaker, log_path=log_path)

@@ -70,8 +70,10 @@ def render(resp: dict, key: str) -> None:
                 show_image(it.get("image_path"), width=110)
                 st.caption(f"**{i + 1}.** {it['title'][:55]}")
                 meta = [vi(it.get("product_type"))]
-                if "score" in it:
-                    meta.append(f"điểm {it['score']:.3f}")
+                if it.get("match_labels"):  # tìm bằng chữ: nhãn khớp loại / màu / giới tính thay cho điểm
+                    st.caption(" · ".join(it["match_labels"]))
+                elif "score" in it:  # tìm bằng ảnh: cosine DINOv2 = độ tương đồng hình ảnh
+                    meta.append(f"tương đồng ảnh {it['score'] * 100:.0f}%")
                 meta.append(f"{it.get('n_reviews', 0)} review")
                 st.caption(" · ".join(meta))
                 if resp.get("needs_choice"):

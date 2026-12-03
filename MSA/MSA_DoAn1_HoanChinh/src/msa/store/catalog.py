@@ -11,7 +11,8 @@ SOURCE_VI = {"fpi": "Fashion Product Images", "vimrhp": "Shopee (ViMRHP)"}
 COLOR_VI = {"black": "đen", "white": "trắng", "grey": "xám", "blue": "xanh dương", "red": "đỏ", "pink": "hồng",
             "purple": "tím", "green": "xanh lá", "yellow": "vàng", "orange": "cam", "brown": "nâu", "beige": "be",
             "multi": "nhiều màu", "unknown": "không rõ", "other": "khác"}
-EXTRA_VI = {"out_of_scope": "Ngoài phạm vi KD", "unknown": "chưa phân loại", "heel_flat": "giày cao gót/búp bê"}
+EXTRA_VI = {"out_of_scope": "Ngoài phạm vi KD", "unknown": "chưa phân loại", "heel_flat": "giày cao gót/búp bê",
+            "jewelry": "trang sức", "hair_accessory": "phụ kiện tóc", "socks": "tất / vớ", "mask": "khẩu trang"}
 
 
 def vi(code: str | None) -> str:
@@ -97,3 +98,35 @@ def product_reviews(con: sqlite3.Connection, product_id: str, page: int = 1, pag
     rows = con.execute(f"SELECT * FROM reviews WHERE product_id = ? AND is_deleted = 0 ORDER BY {order} "
                        f"LIMIT ? OFFSET ?", (product_id, page_size, (max(page, 1) - 1) * page_size)).fetchall()
     return [dict(r) for r in rows], total
+
+
+COLLECTION_FOLDER_VI = {"ao": "Áo", "quan": "Quần", "giay": "Giày", "mu": "Mũ"}
+
+
+def collection_products(con: sqlite3.Connection, name: str, folder: str | None = None, ids: list[str] | None = None,
+                        has_reviews: bool | None = None, sort: str = "folder") -> list[dict]:
+    """SP của 1 bộ sưu tập + số review / điểm TB đọc SỐNG (review vừa thêm hiện ngay). `ids` giữ nguyên thứ tự."""
+    conds, args = ["c.name = ?"], [name]
+    if folder:
+        conds.append("c.folder = ?")
+        args.append(folder)
+    if ids is not None:
+        if not ids:
+            return []
+        conds.append(f"p.product_id IN ({','.join('?' * len(ids))})")
+        args += ids
+    if has_reviews is not None:
+        conds.append("p.has_reviews = ?")
+        args.append(int(has_reviews))
+    order = {"folder": "c.folder, c.file", "reviews": "n_reviews DESC, avg_rating DESC", "rating": "avg_rating DESC NULLS LAST, n_reviews DESC",
+             "title": "p.title"}.get(sort, "c.folder, c.file")
+    rows = [dict(r) for r in con.execute(
+        "SELECT p.*, c.folder, c.file, "
+        "(SELECT COUNT(*) FROM reviews r WHERE r.product_id=p.product_id AND r.is_deleted=0) AS n_reviews, "
+        "(SELECT ROUND(AVG(rating), 2) FROM reviews r WHERE r.product_id=p.product_id AND r.is_deleted=0) AS avg_rating "
+        f"FROM collections c JOIN products p ON p.product_id = c.product_id WHERE {' AND '.join(conds)} ORDER BY {order}",
+        args)]
+    if ids is not None:
+        pos = {pid: i for i, pid in enumerate(ids)}
+        rows.sort(key=lambda r: pos.get(r["product_id"], 1e9))
+    return rows

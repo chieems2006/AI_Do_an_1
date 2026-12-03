@@ -1,0 +1,6888 @@
+{
+ "n_queries": 159,
+ "n_user_reported": 4,
+ "catalog": "shared_data catalog_fpi.parquet",
+ "n_products": 4593,
+ "k": 10,
+ "summary": {
+  "old": {
+   "P@10": 0.4903,
+   "P@10_exact": 0.4903,
+   "R@10": 0.5737,
+   "kind_accuracy@10": 0.4903,
+   "zero_result_rate": 0.0
+  },
+  "old_div": {
+   "P@10": 0.4903,
+   "P@10_exact": 0.4903,
+   "R@10": 0.583,
+   "kind_accuracy@10": 0.4903,
+   "zero_result_rate": 0.0
+  },
+  "new_title": {
+   "P@10": 0.7909,
+   "P@10_exact": 0.8673,
+   "R@10": 0.8956,
+   "kind_accuracy@10": 0.8966,
+   "zero_result_rate": 0.0
+  },
+  "new": {
+   "P@10": 0.8219,
+   "P@10_exact": 0.9086,
+   "R@10": 0.9254,
+   "kind_accuracy@10": 0.9296,
+   "zero_result_rate": 0.0
+  }
+ },
+ "title_kind_vs_articleType": {
+  "n": 4586,
+  "contains": 0.9324,
+  "exact_single": 0.9156
+ },
+ "label": "[Thật–tổng hợp] truy vấn sinh từ mẫu câu, nhãn = metadata FPI (có nhiễu); chưa người duyệt",
+ "command": "python eval/eval_search_precision.py",
+ "seed": 42,
+ "per_query": [
+  {
+   "query": "áo thun trắng",
+   "kind": "tshirt",
+   "color": "white",
+   "gender": null,
+   "n_relevant": 141,
+   "old": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   }
+  },
+  {
+   "query": "tìm áo phông màu trắng cho nam",
+   "kind": "tshirt",
+   "color": "white",
+   "gender": "Men",
+   "n_relevant": 102,
+   "old": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   }
+  },
+  {
+   "query": "có áo thun nữ màu trắng không",
+   "kind": "tshirt",
+   "color": "white",
+   "gender": "Women",
+   "n_relevant": 25,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt",
+     "Tonga Women White Shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt",
+     "Tonga Women White Shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt",
+     "United Colors of Benetton Women White T-shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt",
+     "United Colors of Benetton Women White T-shirt"
+    ]
+   }
+  },
+  {
+   "query": "áo thun nữ",
+   "kind": "tshirt",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 126,
+   "old": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "Nike Women Black T-shirt",
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Nike Women Black T-shirt",
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black T-shirt",
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black T-shirt",
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua áo phông màu tím",
+   "kind": "tshirt",
+   "color": "purple",
+   "gender": null,
+   "n_relevant": 36,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Myntra Men Purple T-shirt",
+     "Myntra Men Purple T-shirt",
+     "Scullers Men Purple T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Myntra Men Purple T-shirt",
+     "Scullers Men Purple T-shirt",
+     "Femella Women Purple Top"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Purple T-shirt",
+     "Scullers Men Purple T-shirt",
+     "ADIDAS Men Purple Printed T-shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Purple T-shirt",
+     "Scullers Men Purple T-shirt",
+     "ADIDAS Men Purple Printed T-shirt"
+    ]
+   }
+  },
+  {
+   "query": "áo thun",
+   "kind": "tshirt",
+   "color": null,
+   "gender": null,
+   "n_relevant": 839,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Women Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Women Black T-shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Women Black T-shirt"
+    ]
+   }
+  },
+  {
+   "query": "áo sơ mi xanh dương",
+   "kind": "shirt",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 109,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Blue Shirt",
+     "Arrow Men Blue Shirt",
+     "French Connection Men Blue Shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Blue Shirt",
+     "Arrow Men Blue Shirt",
+     "French Connection Men Blue Shirt"
+    ]
+   }
+  },
+  {
+   "query": "tìm áo sơ mi màu trắng cho nam",
+   "kind": "shirt",
+   "color": "white",
+   "gender": "Men",
+   "n_relevant": 61,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men White Check Shirt",
+     "Indigo Nation Men White Shirt",
+     "Genesis Men White Shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men White Check Shirt",
+     "Indigo Nation Men White Shirt",
+     "Genesis Men White Shirt"
+    ]
+   }
+  },
+  {
+   "query": "có sơ mi nam màu xanh navy không",
+   "kind": "shirt",
+   "color": "blue",
+   "gender": "Men",
+   "n_relevant": 97,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Navy Blue T-shirt",
+     "Scullers Men Navy Blue Shirt",
+     "Proline Men Navy Polo T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "ADIDAS Men Navy Blue T-shirt",
+     "Scullers Men Navy Blue Shirt",
+     "Proline Men Navy Polo T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Scullers Men Navy Blue Shirt",
+     "French Connection Men Navy Blue Shirt",
+     "Locomotive Men Navy Striped Shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Scullers Men Navy Blue Shirt",
+     "French Connection Men Navy Blue Shirt",
+     "Locomotive Men Navy Striped Shirt"
+    ]
+   }
+  },
+  {
+   "query": "áo sơ mi nam",
+   "kind": "shirt",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 336,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Blue Shirt",
+     "Highlander Men Grey Shirt",
+     "Peter England Men Black Shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Blue Shirt",
+     "Highlander Men Grey Shirt",
+     "Peter England Men Black Shirt"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua sơ mi màu nâu",
+   "kind": "shirt",
+   "color": "brown",
+   "gender": null,
+   "n_relevant": 7,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Brown Top",
+     "Proline Men Brown Polo T-Shirt",
+     "ONLY Women Brown Top"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Brown Top",
+     "Proline Men Brown Polo T-Shirt",
+     "ONLY Women Brown Top"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Arrow Men Stripes Brown Shirts",
+     "Wrangler Men Glamorgan Brown Shirt",
+     "U.S. Polo Assn. Men Stripes Brown Shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Arrow Men Stripes Brown Shirts",
+     "Wrangler Men Glamorgan Brown Shirt",
+     "U.S. Polo Assn. Men Stripes Brown Shirt"
+    ]
+   }
+  },
+  {
+   "query": "áo sơ mi",
+   "kind": "shirt",
+   "color": null,
+   "gender": null,
+   "n_relevant": 379,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Women Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Blue Shirt",
+     "Highlander Men Grey Shirt",
+     "Tonga Women White Shirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Myntra Men Blue Shirt",
+     "Highlander Men Grey Shirt",
+     "Tonga Women White Shirt"
+    ]
+   }
+  },
+  {
+   "query": "áo kiểu hồng",
+   "kind": "top",
+   "color": "pink",
+   "gender": null,
+   "n_relevant": 38,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Femella Women Pink T-shirt",
+     "Myntra Women Pink Top",
+     "ADIDAS Women Pink TShirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Femella Women Pink T-shirt",
+     "Myntra Women Pink Top",
+     "ADIDAS Women Pink TShirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Myntra Women Pink Top",
+     "Sepia Women Pink Top",
+     "French Connection Women Pink Top"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Myntra Women Pink Top",
+     "Sepia Women Pink Top",
+     "French Connection Women Pink Top"
+    ]
+   }
+  },
+  {
+   "query": "tìm áo kiểu màu hồng cho nữ",
+   "kind": "top",
+   "color": "pink",
+   "gender": "Women",
+   "n_relevant": 31,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Femella Women Pink T-shirt",
+     "Myntra Women Pink Top",
+     "ADIDAS Women Pink TShirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Femella Women Pink T-shirt",
+     "Myntra Women Pink Top",
+     "ADIDAS Women Pink TShirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Myntra Women Pink Top",
+     "Sepia Women Pink Top",
+     "French Connection Women Pink Top"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Myntra Women Pink Top",
+     "Sepia Women Pink Top",
+     "French Connection Women Pink Top"
+    ]
+   }
+  },
+  {
+   "query": "có áo kiểu nữ màu hồng không",
+   "kind": "top",
+   "color": "pink",
+   "gender": "Women",
+   "n_relevant": 31,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Femella Women Pink T-shirt",
+     "Myntra Women Pink Top",
+     "ADIDAS Women Pink TShirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Femella Women Pink T-shirt",
+     "Myntra Women Pink Top",
+     "ADIDAS Women Pink TShirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Myntra Women Pink Top",
+     "Sepia Women Pink Top",
+     "French Connection Women Pink Top"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Myntra Women Pink Top",
+     "Sepia Women Pink Top",
+     "French Connection Women Pink Top"
+    ]
+   }
+  },
+  {
+   "query": "áo kiểu nữ",
+   "kind": "top",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 185,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Nike Women Black T-shirt",
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Nike Women Black T-shirt",
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Tonga Women Black Top",
+     "Arrow Women Black Top",
+     "Elle Women Blue Top"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Tonga Women Black Top",
+     "Arrow Women Black Top",
+     "Elle Women Blue Top"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua áo kiểu màu trắng",
+   "kind": "top",
+   "color": "white",
+   "gender": null,
+   "n_relevant": 34,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt",
+     "Puma Men White T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men White T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Tonga Women White Top",
+     "Jealous 21 Women White Top",
+     "Elle Women White Tops"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Tonga Women White Top",
+     "Jealous 21 Women White Top",
+     "Elle Women White Tops"
+    ]
+   }
+  },
+  {
+   "query": "áo kiểu",
+   "kind": "top",
+   "color": null,
+   "gender": null,
+   "n_relevant": 210,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Women Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Tonga Women Black Top",
+     "Arrow Women Black Top",
+     "Elle Women Blue Top"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Tonga Women Black Top",
+     "Arrow Women Black Top",
+     "Elle Women Blue Top"
+    ]
+   }
+  },
+  {
+   "query": "áo kurta xanh lá cây",
+   "kind": "kurta",
+   "color": "green",
+   "gender": null,
+   "n_relevant": 23,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vishudh Women Green Kurta",
+     "Fabindia Women Green Kurta",
+     "Fabindia Men Green Kurta"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vishudh Women Green Kurta",
+     "Fabindia Women Green Kurta",
+     "Aurelia Women Green Kurta"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vishudh Women Green Kurta",
+     "Fabindia Women Green Kurta",
+     "Aurelia Women Green Kurta"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vishudh Women Green Kurta",
+     "Fabindia Women Green Kurta",
+     "Aurelia Women Green Kurta"
+    ]
+   }
+  },
+  {
+   "query": "tìm áo kurta màu đỏ cho nam",
+   "kind": "kurta",
+   "color": "red",
+   "gender": "Men",
+   "n_relevant": 1,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Fabindia Men Rust Khadi Kurta",
+     "ADIDAS Men Red T-shirt",
+     "Basics Men Red T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Fabindia Men Rust Khadi Kurta",
+     "ADIDAS Men Red T-shirt",
+     "Basics Men Red T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Fabindia Men Rust Khadi Kurta",
+     "Tantra Kid's Unisex Cute Mom Red Kidswear",
+     "Gini and Jony Boy's King White Red Blue Infant Kidswear"
+    ]
+   },
+   "new": {
+    "n": 9,
+    "p": 0.111,
+    "top3": [
+     "Fabindia Men Rust Khadi Kurta",
+     "Fabindia Men Blue Kurta",
+     "Fabindia Men Printed Black Kurta"
+    ]
+   }
+  },
+  {
+   "query": "có áo kurta nữ màu đỏ không",
+   "kind": "kurta",
+   "color": "red",
+   "gender": "Women",
+   "n_relevant": 18,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Aneri Women Red Kurta",
+     "Span Women Red Kurta",
+     "Myntra Women Red Printed Kurta"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Aneri Women Red Kurta",
+     "Span Women Red Kurta",
+     "Myntra Women Red Printed Kurta"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Aneri Women Red Kurta",
+     "Span Women Red Kurta",
+     "Myntra Women Red Printed Kurta"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Aneri Women Red Kurta",
+     "Span Women Red Kurta",
+     "Myntra Women Red Printed Kurta"
+    ]
+   }
+  },
+  {
+   "query": "áo kurta nữ",
+   "kind": "kurta",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 210,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "W Women White Kurta",
+     "Fabindia Women Blue Kurta"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "Fabindia Women Blue Kurta",
+     "BIBA Women White Kurta"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "Fabindia Women Blue Kurta",
+     "W Women White Kurta"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "Fabindia Women Blue Kurta",
+     "W Women White Kurta"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua áo kurta màu trắng",
+   "kind": "kurta",
+   "color": "white",
+   "gender": null,
+   "n_relevant": 37,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women White Kurta",
+     "BIBA Women White Kurta",
+     "ALayna Women Black Kurta"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women White Kurta",
+     "BIBA Women White Kurta",
+     "ALayna Women Black Kurta"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women White Kurta",
+     "BIBA Women White Kurta",
+     "Diva Women White Kurta"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women White Kurta",
+     "BIBA Women White Kurta",
+     "Diva Women White Kurta"
+    ]
+   }
+  },
+  {
+   "query": "áo kurta",
+   "kind": "kurta",
+   "color": null,
+   "gender": null,
+   "n_relevant": 219,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "W Women White Kurta",
+     "Fabindia Women Blue Kurta"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "Fabindia Women Blue Kurta",
+     "BIBA Women White Kurta"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "Fabindia Women Blue Kurta",
+     "W Women White Kurta"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "W Women Black Kurta",
+     "Fabindia Women Blue Kurta",
+     "W Women White Kurta"
+    ]
+   }
+  },
+  {
+   "query": "áo nỉ xám",
+   "kind": "sweater",
+   "color": "grey",
+   "gender": null,
+   "n_relevant": 21,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Proline Men Grey T-shirt",
+     "Nike Men Grey T-shirt",
+     "Locomotive Men Grey Shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Proline Men Grey T-shirt",
+     "Nike Men Grey T-shirt",
+     "Locomotive Men Grey Shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Quiksilver Men Grey Sweatshirt",
+     "ADIDAS Men Grey Printed Sweatshirt",
+     "Nike Men Stripes Grey Sweatshirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Quiksilver Men Grey Sweatshirt",
+     "ADIDAS Men Grey Printed Sweatshirt",
+     "Nike Men Stripes Grey Sweatshirt"
+    ]
+   }
+  },
+  {
+   "query": "tìm áo nỉ màu đen cho nam",
+   "kind": "sweater",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 15,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Nike Men Black T-shirt",
+     "ADIDAS Men Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Sweatshirt",
+     "Arrow Men Black Sweater",
+     "Spykar Men Black Sweaters"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Sweatshirt",
+     "Arrow Men Black Sweater",
+     "Spykar Men Black Sweaters"
+    ]
+   }
+  },
+  {
+   "query": "có áo len nam màu xanh lá không",
+   "kind": "sweater",
+   "color": "green",
+   "gender": "Men",
+   "n_relevant": 8,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Green T-shirt",
+     "ADIDAS Men Green T-shirt",
+     "Basics Men Green T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Green T-shirt",
+     "ADIDAS Men Green T-shirt",
+     "Basics Men Green T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "ADIDAS Men Stripes Green Sweater",
+     "ADIDAS Men Solid Green Sweaters",
+     "United Colors of Benetton Men Printed Green Sweater"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "ADIDAS Men Stripes Green Sweater",
+     "ADIDAS Men Solid Green Sweaters",
+     "United Colors of Benetton Men Printed Green Sweater"
+    ]
+   }
+  },
+  {
+   "query": "áo nỉ nam",
+   "kind": "sweater",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 61,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Men Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Sweatshirt",
+     "Arrow Men Black Sweater",
+     "Nike Men White Sweater"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Sweatshirt",
+     "Arrow Men Black Sweater",
+     "Nike Men White Sweater"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua áo len màu xám",
+   "kind": "sweater",
+   "color": "grey",
+   "gender": null,
+   "n_relevant": 21,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Proline Men Grey T-shirt",
+     "Nike Men Grey T-shirt",
+     "Locomotive Men Grey Shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Proline Men Grey T-shirt",
+     "Nike Men Grey T-shirt",
+     "Femella Women Grey Shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Quiksilver Men Grey Sweatshirt",
+     "ADIDAS Men Grey Printed Sweatshirt",
+     "Nike Men Stripes Grey Sweatshirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Quiksilver Men Grey Sweatshirt",
+     "ADIDAS Men Grey Printed Sweatshirt",
+     "Nike Men Stripes Grey Sweatshirt"
+    ]
+   }
+  },
+  {
+   "query": "áo len",
+   "kind": "sweater",
+   "color": null,
+   "gender": null,
+   "n_relevant": 74,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "ADIDAS Men White T-shirt",
+     "Nike Women Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Sweatshirt",
+     "Arrow Men Black Sweater",
+     "Nike Men White Sweater"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Sweatshirt",
+     "Arrow Men Black Sweater",
+     "Nike Men White Sweater"
+    ]
+   }
+  },
+  {
+   "query": "áo khoác be",
+   "kind": "jacket",
+   "color": "beige",
+   "gender": null,
+   "n_relevant": 1,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Wildcraft Men Solid Khaki Jacket",
+     "Locomotive Men Beige T-shirt",
+     "Femella Women Beige Top"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Wildcraft Men Solid Khaki Jacket",
+     "Femella Women Beige Top",
+     "Locomotive Men Beige T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Wildcraft Men Solid Khaki Jacket",
+     "Palm Tree Kids Boys Solid White Jackets",
+     "Domyos Unisex Feather-light Jacket"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Wildcraft Men Solid Khaki Jacket",
+     "Palm Tree Kids Boys Solid White Jackets",
+     "Domyos Unisex Feather-light Jacket"
+    ]
+   }
+  },
+  {
+   "query": "tìm áo khoác màu đen cho nam",
+   "kind": "jacket",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 11,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   }
+  },
+  {
+   "query": "có áo khoác nam màu đen không",
+   "kind": "jacket",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 11,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Nike Men Solid Black Jackets",
+     "ADIDAS Men Solid Black Jackets"
+    ]
+   }
+  },
+  {
+   "query": "áo khoác nữ",
+   "kind": "jacket",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 8,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket",
+     "United Colors Of Benetton Women Light Winter Black Jackets"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket",
+     "ADIDAS Originals Women Firebird Red Jacket"
+    ]
+   },
+   "new_title": {
+    "n": 8,
+    "p": 1.0,
+    "top3": [
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket",
+     "United Colors Of Benetton Women Light Winter Black Jackets"
+    ]
+   },
+   "new": {
+    "n": 8,
+    "p": 1.0,
+    "top3": [
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket",
+     "United Colors Of Benetton Women Light Winter Black Jackets"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua áo khoác màu đen",
+   "kind": "jacket",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 15,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   }
+  },
+  {
+   "query": "áo khoác",
+   "kind": "jacket",
+   "color": null,
+   "gender": null,
+   "n_relevant": 44,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Jacket",
+     "Elle Women Black Jacket",
+     "Wildcraft Women Black Jacket"
+    ]
+   }
+  },
+  {
+   "query": "blazer xám",
+   "kind": "blazer",
+   "color": "grey",
+   "gender": null,
+   "n_relevant": 1,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Scullers For Her Charcoal Blazer",
+     "Proline Men Grey T-shirt",
+     "Nike Men Grey T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Scullers For Her Charcoal Blazer",
+     "Proline Men Grey T-shirt",
+     "Nike Men Grey T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 9,
+    "p": 0.111,
+    "top3": [
+     "Scullers For Her Charcoal Blazer",
+     "Reid & Taylor Men Charcoal Grey Blazer",
+     "Reid & Taylor Men Blue Blazer"
+    ]
+   },
+   "new": {
+    "n": 8,
+    "p": 0.125,
+    "top3": [
+     "Scullers For Her Charcoal Blazer",
+     "Reid & Taylor Men Charcoal Grey Blazer",
+     "Reid & Taylor Men Blue Blazer"
+    ]
+   }
+  },
+  {
+   "query": "tìm áo vest màu nâu cho nam",
+   "kind": "blazer",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 1,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Proline Men Brown Polo T-Shirt",
+     "French Connection Men Brown Printed T-shirt",
+     "Lee Men's Brown Polo T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Proline Men Brown Polo T-Shirt",
+     "French Connection Men Brown Printed T-shirt",
+     "Lee Men's Brown Polo T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 6,
+    "p": 0.167,
+    "top3": [
+     "Reid & Taylor Men Brown Blazer",
+     "Reid & Taylor Men Blue Blazer",
+     "Reid & Taylor Men Charcoal Grey Blazer"
+    ]
+   },
+   "new": {
+    "n": 5,
+    "p": 0.2,
+    "top3": [
+     "Reid & Taylor Men Brown Blazer",
+     "Reid & Taylor Men Blue Blazer",
+     "Reid & Taylor Men Charcoal Grey Blazer"
+    ]
+   }
+  },
+  {
+   "query": "có áo vest nam màu đen không",
+   "kind": "blazer",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 2,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Black T-shirt",
+     "Nike Men Black T-shirt",
+     "ADIDAS Men Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 6,
+    "p": 0.333,
+    "top3": [
+     "Reid & Taylor Men Semi Formal Black Blazer",
+     "Wildcraft Men Black Rain Cheater'13",
+     "Reid & Taylor Men Charcoal Grey Blazer"
+    ]
+   },
+   "new": {
+    "n": 5,
+    "p": 0.4,
+    "top3": [
+     "Reid & Taylor Men Semi Formal Black Blazer",
+     "Reid & Taylor Men Charcoal Grey Blazer",
+     "Reid & Taylor Men Blue Blazer"
+    ]
+   }
+  },
+  {
+   "query": "áo vest nam",
+   "kind": "blazer",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 5,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Knitted Vest Grey Sweater",
+     "Puma Men Black T-shirt",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Knitted Vest Grey Sweater",
+     "Nike Men Black T-shirt",
+     "ADIDAS Men White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 6,
+    "p": 0.833,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Reid & Taylor Men Brown Blazer",
+     "Reid & Taylor Men Charcoal Grey Blazer"
+    ]
+   },
+   "new": {
+    "n": 5,
+    "p": 1.0,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Reid & Taylor Men Brown Blazer",
+     "Reid & Taylor Men Charcoal Grey Blazer"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua blazer màu xanh dương",
+   "kind": "blazer",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 2,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Gini and Jony Boys Printed Navy Blue Blazer",
+     "Puma Men Blue T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Gini and Jony Boys Printed Navy Blue Blazer",
+     "Puma Men Blue T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 9,
+    "p": 0.222,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Gini and Jony Boys Printed Navy Blue Blazer",
+     "Reid & Taylor Men Brown Blazer"
+    ]
+   },
+   "new": {
+    "n": 8,
+    "p": 0.25,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Gini and Jony Boys Printed Navy Blue Blazer",
+     "Reid & Taylor Men Brown Blazer"
+    ]
+   }
+  },
+  {
+   "query": "blazer",
+   "kind": "blazer",
+   "color": null,
+   "gender": null,
+   "n_relevant": 8,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Basics Men Black Blazer Jacket",
+     "ADIDAS Women Blazer Sports Shoes",
+     "Reid & Taylor Men Blue Blazer"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Basics Men Black Blazer Jacket",
+     "ADIDAS Women Blazer Sports Shoes",
+     "Reid & Taylor Men Blue Blazer"
+    ]
+   },
+   "new_title": {
+    "n": 9,
+    "p": 0.889,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Reid & Taylor Men Brown Blazer",
+     "Scullers For Her Black Blazer"
+    ]
+   },
+   "new": {
+    "n": 8,
+    "p": 1.0,
+    "top3": [
+     "Reid & Taylor Men Blue Blazer",
+     "Reid & Taylor Men Brown Blazer",
+     "Scullers For Her Black Blazer"
+    ]
+   }
+  },
+  {
+   "query": "quần bò xanh dương",
+   "kind": "jeans",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 59,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Spykar Women Blue Jeans"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Spykar Women Blue Jeans",
+     "Elle Blue Jeans",
+     "Flying Machine Men Blue Jeans"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Spykar Women Blue Jeans",
+     "Elle Blue Jeans",
+     "Flying Machine Men Blue Jeans"
+    ]
+   }
+  },
+  {
+   "query": "tìm quần bò màu xanh dương cho nữ",
+   "kind": "jeans",
+   "color": "blue",
+   "gender": "Women",
+   "n_relevant": 27,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Elle Women Blue Top",
+     "Spykar Women Blue Jeans",
+     "Elle Blue Jeans"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Elle Women Blue Top",
+     "Spykar Women Blue Jeans",
+     "Sepia Women Blue Top"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Spykar Women Blue Jeans",
+     "Elle Blue Jeans",
+     "Jealous 21 Women Blue Jeans"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Spykar Women Blue Jeans",
+     "Elle Blue Jeans",
+     "Jealous 21 Women Blue Jeans"
+    ]
+   }
+  },
+  {
+   "query": "có quần bò nam màu đen không",
+   "kind": "jeans",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 4,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Puma Men Black T-shirt",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "French Connection Men Black Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "French Connection Men Black Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   }
+  },
+  {
+   "query": "quần jean nữ",
+   "kind": "jeans",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 33,
+   "old": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Femella Women Black Trousers",
+     "Femella Women Black Skirt",
+     "Only  Women Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Femella Women Black Trousers",
+     "Spykar Women Blue Jeans",
+     "Only  Women Black Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Spykar Women Blue Jeans",
+     "Lee Women Black Jeans",
+     "Elle Blue Jeans"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Spykar Women Blue Jeans",
+     "Lee Women Black Jeans",
+     "Elle Blue Jeans"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua quần jean màu đen",
+   "kind": "jeans",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 12,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Femella Women Black Trousers"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "Lee Women Black Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "Lee Women Black Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   }
+  },
+  {
+   "query": "quần jean",
+   "kind": "jeans",
+   "color": null,
+   "gender": null,
+   "n_relevant": 73,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Spykar Women Blue Jeans"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "Spykar Women Blue Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "Spykar Women Blue Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   }
+  },
+  {
+   "query": "quần đùi đen",
+   "kind": "shorts",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 19,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Puma Men Black T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Only  Women Black Shorts"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Only  Women Black Shorts"
+    ]
+   }
+  },
+  {
+   "query": "tìm quần đùi màu xanh lá cây cho nam",
+   "kind": "shorts",
+   "color": "green",
+   "gender": "Men",
+   "n_relevant": 4,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Green T-shirt",
+     "ADIDAS Men Green T-shirt",
+     "Basics Men Green T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Green T-shirt",
+     "ADIDAS Men Green T-shirt",
+     "Basics Men Green T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Proline Men Olive Green Checked Shorts",
+     "French Connection Men Green & White Check Cargo Shorts",
+     "Deni Yo Men Solid Olive Short"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Proline Men Olive Green Checked Shorts",
+     "French Connection Men Green & White Check Cargo Shorts",
+     "Deni Yo Men Solid Olive Short"
+    ]
+   }
+  },
+  {
+   "query": "có quần short nam màu đen không",
+   "kind": "shorts",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 17,
+   "old": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "Nike Men Black Shorts",
+     "ADIDAS Men Black Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "Nike Men Black Shorts",
+     "ADIDAS Men Black Shorts"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "Nike Men Black Shorts",
+     "ADIDAS Men Black Shorts"
+    ]
+   }
+  },
+  {
+   "query": "quần short nam",
+   "kind": "shorts",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 48,
+   "old": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "ADIDAS Men Navy Blue Short",
+     "ADIDAS Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "ADIDAS Men Navy Blue Short",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "ADIDAS Men Navy Blue Short",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men's Black Short",
+     "ADIDAS Men Navy Blue Short",
+     "Nike Men Black Shorts"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua quần short màu xanh lá",
+   "kind": "shorts",
+   "color": "green",
+   "gender": null,
+   "n_relevant": 5,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Basics Men Green Trousers",
+     "HIghlander Men Olive Trousers",
+     "Scullers Women Olive Trousers"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Basics Men Green Trousers",
+     "HIghlander Men Olive Trousers",
+     "Scullers Women Olive Trousers"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "Deni Yo Men Solid Olive Short",
+     "Proline Men Olive Green Checked Shorts",
+     "French Connection Men Green & White Check Cargo Shorts"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "Deni Yo Men Solid Olive Short",
+     "Proline Men Olive Green Checked Shorts",
+     "French Connection Men Green & White Check Cargo Shorts"
+    ]
+   }
+  },
+  {
+   "query": "quần đùi",
+   "kind": "shorts",
+   "color": null,
+   "gender": null,
+   "n_relevant": 66,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Spykar Women Blue Jeans"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Proline Men Blue Shorts"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Proline Men Blue Shorts"
+    ]
+   }
+  },
+  {
+   "query": "quần tây nâu",
+   "kind": "trousers",
+   "color": "brown",
+   "gender": null,
+   "n_relevant": 7,
+   "old": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "ONLY Women Brown Shorts",
+     "Peter England Men Brown Trousers"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "Femella Women Brown Top",
+     "ONLY Women Brown Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "Peter England Men Brown Trousers",
+     "Black Coffee  Brown Formal Trousers"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "Peter England Men Brown Trousers",
+     "Black Coffee  Brown Formal Trousers"
+    ]
+   }
+  },
+  {
+   "query": "tìm quần kaki màu xanh dương cho nam",
+   "kind": "trousers",
+   "color": "blue",
+   "gender": "Men",
+   "n_relevant": 9,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Highlander Men Solid Blue Trouser",
+     "Arrow Men Navy Blue Trousers",
+     "French Connection Men Navy Blue Trousers"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Highlander Men Solid Blue Trouser",
+     "Arrow Men Navy Blue Trousers",
+     "French Connection Men Navy Blue Trousers"
+    ]
+   }
+  },
+  {
+   "query": "có quần kaki nam màu nâu không",
+   "kind": "trousers",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 6,
+   "old": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "Proline Men Brown Polo T-Shirt",
+     "Peter England Men Brown Trousers"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "Proline Men Brown Polo T-Shirt",
+     "Peter England Men Brown Trousers"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "Peter England Men Brown Trousers",
+     "Black Coffee  Brown Formal Trousers"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Highlander Men Brown Trousers",
+     "Peter England Men Brown Trousers",
+     "Black Coffee  Brown Formal Trousers"
+    ]
+   }
+  },
+  {
+   "query": "quần tây nam",
+   "kind": "trousers",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 52,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Proline Men Blue Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Highlander Men Black Trousers",
+     "Basics Men Black Trousers",
+     "Highlander Men Brown Trousers"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Highlander Men Black Trousers",
+     "Basics Men Black Trousers",
+     "Highlander Men Brown Trousers"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua quần kaki màu be",
+   "kind": "trousers",
+   "color": "beige",
+   "gender": null,
+   "n_relevant": 12,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Scullers Men Beige Trousers",
+     "Locomotive Men Beige T-shirt",
+     "Femella Women Beige Top"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Scullers Men Beige Trousers",
+     "Femella Women Beige Top",
+     "Locomotive Men Beige T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Scullers Men Beige Trousers",
+     "Highlander Men Solid Beige Trouser",
+     "Scullers For Her Beige Trouser"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Scullers Men Beige Trousers",
+     "Highlander Men Solid Beige Trouser",
+     "Scullers For Her Beige Trouser"
+    ]
+   }
+  },
+  {
+   "query": "quần kaki",
+   "kind": "trousers",
+   "color": null,
+   "gender": null,
+   "n_relevant": 63,
+   "old": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Spykar Women Blue Jeans"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Highlander Men Black Trousers",
+     "Basics Men Black Trousers",
+     "Femella Women Black Trousers"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Highlander Men Black Trousers",
+     "Basics Men Black Trousers",
+     "Femella Women Black Trousers"
+    ]
+   }
+  },
+  {
+   "query": "quần jogger xanh dương",
+   "kind": "track_pants",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 10,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Spykar Women Blue Jeans"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Puma Men Blue Track Pants",
+     "Proline Men Blue Track Pants",
+     "Nike Women Navy Blue Track Pant"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Blue Track Pants",
+     "Proline Men Blue Track Pants",
+     "Nike Women Navy Blue Track Pant"
+    ]
+   }
+  },
+  {
+   "query": "tìm quần thể thao màu đen cho nam",
+   "kind": "track_pants",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 6,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Puma Men Black T-shirt",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Nike Men Breakline Black Track Pants",
+     "ADIDAS Men's Foamy Striped Track Pants"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Nike Men Breakline Black Track Pants",
+     "ADIDAS Men's Foamy Striped Track Pants"
+    ]
+   }
+  },
+  {
+   "query": "có quần thể thao nam màu xanh dương không",
+   "kind": "track_pants",
+   "color": "blue",
+   "gender": "Men",
+   "n_relevant": 6,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Puma Men Blue T-shirt",
+     "ADIDAS Men Blue T-shirt",
+     "Myntra Men Blue T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Puma Men Blue Track Pants",
+     "Proline Men Blue Track Pants",
+     "Proline Men Navy Track Pants"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Puma Men Blue Track Pants",
+     "Proline Men Blue Track Pants",
+     "Proline Men Navy Track Pants"
+    ]
+   }
+  },
+  {
+   "query": "quần thể thao nam",
+   "kind": "track_pants",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 24,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Proline Men Blue Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Puma Men Blue Track Pants",
+     "Nike Men Grey Track Pant"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Puma Men Blue Track Pants",
+     "Nike Men Grey Track Pant"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua quần thể thao màu đen",
+   "kind": "track_pants",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 11,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Puma Men Black T-shirt",
+     "Femella Women Black Trousers"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Nike Women Black  Track Pants",
+     "Nike Women Black Track Pants"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Nike Women Black  Track Pants",
+     "Nike Women Black Track Pants"
+    ]
+   }
+  },
+  {
+   "query": "quần thể thao",
+   "kind": "track_pants",
+   "color": null,
+   "gender": null,
+   "n_relevant": 39,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Spykar Women Blue Jeans"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Puma Men Blue Track Pants",
+     "Nike Women Black  Track Pants"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Men Black  Track Pant",
+     "Puma Men Blue Track Pants",
+     "Nike Women Black  Track Pants"
+    ]
+   }
+  },
+  {
+   "query": "quần legging xám",
+   "kind": "leggings",
+   "color": "grey",
+   "gender": null,
+   "n_relevant": 10,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Scullers Men Grey Shorts",
+     "Highlander Men Grey Trousers",
+     "Proline Men Grey T-shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Scullers Men Grey Shorts",
+     "Proline Men Grey T-shirt",
+     "Highlander Men Grey Trousers"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Grey Leggings",
+     "Femella Women Grey Leggings",
+     "Kraus Jeans Women Grey leggings"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Grey Leggings",
+     "Femella Women Grey Leggings",
+     "Kraus Jeans Women Grey leggings"
+    ]
+   }
+  },
+  {
+   "query": "tìm quần legging màu trắng cho nữ",
+   "kind": "leggings",
+   "color": "white",
+   "gender": "Women",
+   "n_relevant": 2,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Lotto Women White T-shirt",
+     "ADIDAS Women Printed White T-shirt",
+     "Tonga Women White Shirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Lotto Women White T-shirt",
+     "Aurelia Women White Leggings",
+     "ADIDAS Women Printed White T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Aurelia Women White Leggings",
+     "Kraus Jeans Women White Capris",
+     "Forever New Women Length Legging Black Capri"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Aurelia Women White Leggings",
+     "Kraus Jeans Women White Capris",
+     "Forever New Women Length Legging Black Capri"
+    ]
+   }
+  },
+  {
+   "query": "có quần legging nữ màu xám không",
+   "kind": "leggings",
+   "color": "grey",
+   "gender": "Women",
+   "n_relevant": 10,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Femella Women Grey Shirt",
+     "Nike Women Printed Grey T-shirt",
+     "Femella Women Grey Leggings"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Femella Women Grey Shirt",
+     "Fabindia Women Grey Skirt",
+     "Nike Women Printed Grey T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Grey Leggings",
+     "Femella Women Grey Leggings",
+     "Kraus Jeans Women Grey leggings"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Grey Leggings",
+     "Femella Women Grey Leggings",
+     "Kraus Jeans Women Grey leggings"
+    ]
+   }
+  },
+  {
+   "query": "quần legging nữ",
+   "kind": "leggings",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 61,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "Femella Women Black Trousers",
+     "Femella Women Black Skirt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "Spykar Women Blue Jeans",
+     "ONLY Women Brown Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "Femella Women Grey Leggings",
+     "Aurelia Women White Leggings"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "Femella Women Grey Leggings",
+     "Aurelia Women White Leggings"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua quần legging màu đỏ",
+   "kind": "leggings",
+   "color": "red",
+   "gender": null,
+   "n_relevant": 4,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ADIDAS Men Red T-shirt",
+     "Basics Men Red T-shirt",
+     "Puma Men Red T-shirts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "ADIDAS Men Red T-shirt",
+     "French Connection Women Red Shorts",
+     "Basics Men Red T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Flying Machine Women Red Leggings",
+     "Aurelia Women Solid Red Leggings",
+     "W Women Solid Maroon Leggings"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Flying Machine Women Red Leggings",
+     "Aurelia Women Solid Red Leggings",
+     "W Women Solid Maroon Leggings"
+    ]
+   }
+  },
+  {
+   "query": "quần legging",
+   "kind": "leggings",
+   "color": null,
+   "gender": null,
+   "n_relevant": 75,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "Proline Men Blue Shorts",
+     "Highlander Men Brown Trousers"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "Femella Women Grey Leggings",
+     "Aurelia Women White Leggings"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Forever New Women Length Legging Black Capri",
+     "Femella Women Grey Leggings",
+     "Aurelia Women White Leggings"
+    ]
+   }
+  },
+  {
+   "query": "chân váy trắng",
+   "kind": "skirt",
+   "color": "white",
+   "gender": null,
+   "n_relevant": 2,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Tonga Women Purple Dress",
+     "Tonga Women Printed Brown Dress",
+     "Forever New Women White Playsuit"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Tonga Women Purple Dress",
+     "Forever New Women White Playsuit",
+     "Gini and Jony Girls White Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Forever New Women's Printed White Skirt",
+     "Elle Women Off-White & Orange Floral Print Tulip Skirt",
+     "Gini and Jony Girls White Pedal Pusher"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Forever New Women's Printed White Skirt",
+     "Elle Women Off-White & Orange Floral Print Tulip Skirt",
+     "Elle Women Yellow Skirt"
+    ]
+   }
+  },
+  {
+   "query": "tìm chân váy màu đen cho nữ",
+   "kind": "skirt",
+   "color": "black",
+   "gender": "Women",
+   "n_relevant": 9,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "Femella Women Black Printed Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "United Colors of Benetton Women Black Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Femella Women Black Skirt",
+     "Elle Women Black Skirt",
+     "Tonga Women Black Skirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Femella Women Black Skirt",
+     "Elle Women Black Skirt",
+     "Tonga Women Black Skirt"
+    ]
+   }
+  },
+  {
+   "query": "có chân váy nữ màu xanh dương không",
+   "kind": "skirt",
+   "color": "blue",
+   "gender": "Women",
+   "n_relevant": 8,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ONLY Women Blue Dress",
+     "French Connection Women Blue Dress",
+     "Arrow Woman Women Blue Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "ONLY Women Blue Dress",
+     "French Connection Women Blue Dress",
+     "Arrow Woman Women Blue Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Elle Women Blue Skirt",
+     "Elle Women Blue Skirt",
+     "Palm Tree Women Washed Blue Skirts"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Elle Women Blue Skirt",
+     "Elle Women Blue Skirt",
+     "Palm Tree Women Washed Blue Skirts"
+    ]
+   }
+  },
+  {
+   "query": "chân váy nữ",
+   "kind": "skirt",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 32,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "Tonga Women Purple Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Skirt",
+     "Elle Women Blue Skirt",
+     "Elle Women Black Skirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Skirt",
+     "Elle Women Blue Skirt",
+     "Elle Women Black Skirt"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua chân váy màu đen",
+   "kind": "skirt",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 9,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "Femella Women Black Printed Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "United Colors of Benetton Women Black Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Femella Women Black Skirt",
+     "Elle Women Black Skirt",
+     "Tonga Women Black Skirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Femella Women Black Skirt",
+     "Elle Women Black Skirt",
+     "Tonga Women Black Skirt"
+    ]
+   }
+  },
+  {
+   "query": "chân váy",
+   "kind": "skirt",
+   "color": null,
+   "gender": null,
+   "n_relevant": 39,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "Tonga Women Purple Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Elle Women Yellow Skirt",
+     "Gini and Jony Girls Washed Blue Skirt",
+     "Fabindia Women Grey Skirt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Elle Women Yellow Skirt",
+     "Gini and Jony Girls Washed Blue Skirt",
+     "Fabindia Women Grey Skirt"
+    ]
+   }
+  },
+  {
+   "query": "đầm xanh dương",
+   "kind": "dress",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 13,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ONLY Women Blue Dress",
+     "French Connection Women Blue Dress",
+     "Arrow Woman Women Blue Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "ONLY Women Blue Dress",
+     "French Connection Women Blue Dress",
+     "Arrow Woman Women Blue Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ONLY Women Blue Dress",
+     "French Connection Women Blue Dress",
+     "Arrow Woman Women Blue Dress"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ONLY Women Blue Dress",
+     "French Connection Women Blue Dress",
+     "Arrow Woman Women Blue Dress"
+    ]
+   }
+  },
+  {
+   "query": "tìm đầm màu hồng cho nữ",
+   "kind": "dress",
+   "color": "pink",
+   "gender": "Women",
+   "n_relevant": 10,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   }
+  },
+  {
+   "query": "có váy nữ màu xanh lá không",
+   "kind": "dress",
+   "color": "green",
+   "gender": "Women",
+   "n_relevant": 3,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Tonga Women Beige Jumpsuit",
+     "Latin Quarters Women Black Printed Dress",
+     "Arrow Woman Olive Jumpsuit"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Tonga Women Beige Jumpsuit",
+     "Latin Quarters Women Black Printed Dress",
+     "ADIDAS Women Green T-shirt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Arrow Woman Olive Jumpsuit",
+     "Tonga Women Beige Jumpsuit",
+     "Avirate Multicoloured Dress"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Arrow Woman Olive Jumpsuit",
+     "Tonga Women Beige Jumpsuit",
+     "Avirate Multicoloured Dress"
+    ]
+   }
+  },
+  {
+   "query": "đầm nữ",
+   "kind": "dress",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 61,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "Tonga Women Purple Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua đầm màu hồng",
+   "kind": "dress",
+   "color": "pink",
+   "gender": null,
+   "n_relevant": 16,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "AND Women Pink Dress",
+     "Tonga Women Plum Dress",
+     "Jealous 21 Women Pink Printed Dress"
+    ]
+   }
+  },
+  {
+   "query": "váy",
+   "kind": "dress",
+   "color": null,
+   "gender": null,
+   "n_relevant": 72,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Jealous 21 Women Black Dress",
+     "Tonga Women Purple Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Femella Women Black Dress",
+     "Tonga Women Purple Dress",
+     "ONLY Women Blue Dress"
+    ]
+   }
+  },
+  {
+   "query": "giày cao gót xanh navy",
+   "kind": "heels",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 17,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "Catwalk Women Blue Casual Shoes",
+     "Catwalk Women Blue Heels"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "Catwalk Women Blue Casual Shoes",
+     "HM Women Blue Flats"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Catwalk Women Blue Heels",
+     "Cobblerz Women Blue Heels",
+     "HM Women Blue Heels"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Catwalk Women Blue Heels",
+     "Cobblerz Women Blue Heels",
+     "HM Women Blue Heels"
+    ]
+   }
+  },
+  {
+   "query": "tìm giày cao gót màu cam cho nữ",
+   "kind": "heels",
+   "color": "orange",
+   "gender": "Women",
+   "n_relevant": 1,
+   "old": {
+    "n": 4,
+    "p": 0.25,
+    "top3": [
+     "Enroute Women Coral Shoes",
+     "Senorita Women Orange Flats",
+     "Nike Unisex Solarsoft Thong Orange Flip Flops"
+    ]
+   },
+   "old_div": {
+    "n": 4,
+    "p": 0.25,
+    "top3": [
+     "Enroute Women Coral Shoes",
+     "Senorita Women Orange Flats",
+     "Nike Unisex Solarsoft Thong Orange Flip Flops"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Enroute Women Coral Shoes",
+     "HM Women Multicoloured Heels",
+     "Catwalk Women Multi-Coloured Heels"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "HM Women Multicoloured Heels",
+     "Catwalk Women Multi-Coloured Heels",
+     "Catwalk Women Multi Colour Heels"
+    ]
+   }
+  },
+  {
+   "query": "có giày cao gót nữ màu đen không",
+   "kind": "heels",
+   "color": "black",
+   "gender": "Women",
+   "n_relevant": 49,
+   "old": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels",
+     "Catwalk Women Black Flats"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Rocia Women Black Sandals",
+     "Cobblerz Women Black Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Rocia Women Black Heels",
+     "Enroute Women Black Heels"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Rocia Women Black Heels",
+     "Enroute Women Black Heels"
+    ]
+   }
+  },
+  {
+   "query": "giày cao gót nữ",
+   "kind": "heels",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 196,
+   "old": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels",
+     "Catwalk Women Black Flats"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Rocia Women Black Sandals",
+     "Catwalk Women Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Rocia Women Black Heels",
+     "Enroute Women Black Heels"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Rocia Women Black Heels",
+     "Enroute Women Black Heels"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua giày cao gót màu xanh dương",
+   "kind": "heels",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 17,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "Catwalk Women Blue Casual Shoes",
+     "Catwalk Women Blue Heels"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "Catwalk Women Blue Casual Shoes",
+     "HM Women Blue Flats"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Catwalk Women Blue Heels",
+     "Cobblerz Women Blue Heels",
+     "HM Women Blue Heels"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Catwalk Women Blue Heels",
+     "Cobblerz Women Blue Heels",
+     "HM Women Blue Heels"
+    ]
+   }
+  },
+  {
+   "query": "giày cao gót",
+   "kind": "heels",
+   "color": null,
+   "gender": null,
+   "n_relevant": 196,
+   "old": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels",
+     "Catwalk Women Black Flats"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Rocia Women Black Sandals",
+     "Catwalk Women Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Rocia Women Black Heels",
+     "Enroute Women Black Heels"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Rocia Women Black Heels",
+     "Enroute Women Black Heels"
+    ]
+   }
+  },
+  {
+   "query": "giày búp bê đen",
+   "kind": "flats",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 24,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels",
+     "Catwalk Women Black Flats"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Rocia Women Black Sandals",
+     "Cobblerz Women Black Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Rocia Women Black Flats",
+     "HM Women Black Flats"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Enroute Women Black Shoes",
+     "Rocia Women Black Flats"
+    ]
+   }
+  },
+  {
+   "query": "tìm giày búp bê màu xanh dương cho nữ",
+   "kind": "flats",
+   "color": "blue",
+   "gender": "Women",
+   "n_relevant": 3,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "Catwalk Women Blue Casual Shoes",
+     "Catwalk Women Blue Heels"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "Catwalk Women Blue Casual Shoes",
+     "HM Women Blue Flats"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "HM Women Blue Flats",
+     "Catwalk Women Casual Blue Flats"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Blue Flats",
+     "HM Women Blue Flats",
+     "Catwalk Women Casual Blue Flats"
+    ]
+   }
+  },
+  {
+   "query": "có giày búp bê nữ màu trắng không",
+   "kind": "flats",
+   "color": "white",
+   "gender": "Women",
+   "n_relevant": 4,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Catwalk Women White Sandals",
+     "Catwalk Women White Flats",
+     "Catwalk Women White Heels"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Catwalk Women White Sandals",
+     "Catwalk Women White Flats",
+     "Portia Women White Flats"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Catwalk Women White Flats",
+     "Portia Women White Flats",
+     "Enroute Women Casual White Flats"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Catwalk Women White Flats",
+     "Portia Women White Flats",
+     "Enroute Women Casual White Flats"
+    ]
+   }
+  },
+  {
+   "query": "giày búp bê nữ",
+   "kind": "flats",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 74,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels",
+     "Catwalk Women Black Flats"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Rocia Women Black Sandals",
+     "Catwalk Women Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Rocia Women Black Flats",
+     "Catwalk Women White Flats"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Enroute Women Black Shoes",
+     "Rocia Women Black Flats"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua giày bệt màu đen",
+   "kind": "flats",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 24,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Sandals",
+     "Arrow Men Black Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Rocia Women Black Flats",
+     "HM Women Black Flats"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Enroute Women Black Shoes",
+     "Rocia Women Black Flats"
+    ]
+   }
+  },
+  {
+   "query": "giày búp bê",
+   "kind": "flats",
+   "color": null,
+   "gender": null,
+   "n_relevant": 74,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels",
+     "Catwalk Women Black Flats"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Rocia Women Black Sandals",
+     "Catwalk Women Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Rocia Women Black Flats",
+     "Catwalk Women White Flats"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Black Flats",
+     "Enroute Women Black Shoes",
+     "Rocia Women Black Flats"
+    ]
+   }
+  },
+  {
+   "query": "giày tây đen",
+   "kind": "formal_shoe",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 58,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Red Tape Men Black Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Fortune Men Black Formal Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Fortune Men Black Formal Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Fortune Men Black Formal Shoes"
+    ]
+   }
+  },
+  {
+   "query": "tìm giày da màu nâu cho nam",
+   "kind": "formal_shoe",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 35,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Arrow Men Brown Formal Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Red Tape Men Brown Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Red Tape Men Brown Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Red Tape Men Brown Shoes"
+    ]
+   }
+  },
+  {
+   "query": "có giày da nam màu nâu không",
+   "kind": "formal_shoe",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 35,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Arrow Men Brown Formal Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Red Tape Men Brown Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Red Tape Men Brown Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Shoes",
+     "Arrow Men Brown Formal Shoes",
+     "Red Tape Men Brown Shoes"
+    ]
+   }
+  },
+  {
+   "query": "giày da nam",
+   "kind": "formal_shoe",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 95,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Red Tape Men Black Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua giày da màu đen",
+   "kind": "formal_shoe",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 58,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Red Tape Men Black Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Fortune Men Black Formal Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Fortune Men Black Formal Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Fortune Men Black Formal Shoes"
+    ]
+   }
+  },
+  {
+   "query": "giày tây",
+   "kind": "formal_shoe",
+   "color": null,
+   "gender": null,
+   "n_relevant": 95,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Red Tape Men Black Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Shoes",
+     "Red Tape Men Black Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   }
+  },
+  {
+   "query": "sneaker đen",
+   "kind": "sneaker",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 202,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Basics Men Black Casual Shoes",
+     "Catwalk Women Black Casual Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Casual Shoes",
+     "Basics Men Black Casual Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Casual Shoes",
+     "Basics Men Black Casual Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Casual Shoes",
+     "Basics Men Black Casual Shoes"
+    ]
+   }
+  },
+  {
+   "query": "tìm giày thể thao màu nâu cho nam",
+   "kind": "sneaker",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 89,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vans Men Brown Shoes",
+     "GAS Men Brown Casual Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vans Men Brown Shoes",
+     "GAS Men Brown Casual Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vans Men Brown Shoes",
+     "GAS Men Brown Casual Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Vans Men Brown Shoes",
+     "GAS Men Brown Casual Shoes",
+     "Ganuchi Men Brown Shoes"
+    ]
+   }
+  },
+  {
+   "query": "có sneaker nam màu trắng không",
+   "kind": "sneaker",
+   "color": "white",
+   "gender": "Men",
+   "n_relevant": 171,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Lotto Men White Casual Shoes",
+     "Puma Men White Shoe"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Puma Men White Shoe",
+     "Nike Men White Sports Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Puma Men White Shoe",
+     "Nike Men White Sports Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Puma Men White Shoe",
+     "Nike Men White Sports Shoes"
+    ]
+   }
+  },
+  {
+   "query": "sneaker nam",
+   "kind": "sneaker",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 613,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Lotto Men White Shoes",
+     "Basics Men Black Casual Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Basics Men Black Casual Shoes",
+     "Lotto Men White Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Basics Men Black Casual Shoes",
+     "Lotto Men White Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Basics Men Black Casual Shoes",
+     "Lotto Men White Shoes"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua sneaker màu trắng",
+   "kind": "sneaker",
+   "color": "white",
+   "gender": null,
+   "n_relevant": 208,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Lotto Men White Casual Shoes",
+     "Catwalk Women White Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Catwalk Women White Shoes",
+     "Puma Men White Shoe"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Catwalk Women White Shoes",
+     "Puma Men White Shoe"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men White Shoes",
+     "Catwalk Women White Shoes",
+     "Puma Men White Shoe"
+    ]
+   }
+  },
+  {
+   "query": "giày thể thao",
+   "kind": "sneaker",
+   "color": null,
+   "gender": null,
+   "n_relevant": 729,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Lotto Men White Shoes",
+     "Basics Men Black Casual Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Casual Shoes",
+     "Lotto Men White Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Casual Shoes",
+     "Lotto Men White Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Lotto Men Black Shoes",
+     "Catwalk Women Black Casual Shoes",
+     "Lotto Men White Shoes"
+    ]
+   }
+  },
+  {
+   "query": "xăng đan xám",
+   "kind": "sandal",
+   "color": "grey",
+   "gender": null,
+   "n_relevant": 11,
+   "old": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Puma Women Grey Sandals",
+     "Nike Men Straprunner Grey Sandals",
+     "ADIDAS Men Hispana Grey Sandals"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Puma Women Grey Sandals",
+     "Nike Men Straprunner Grey Sandals",
+     "ADIDAS Men Hispana Grey Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Puma Women Grey Sandals",
+     "Nike Men Straprunner Grey Sandals",
+     "ADIDAS Men Hispana Grey Sandals"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Women Grey Sandals",
+     "Nike Men Straprunner Grey Sandals",
+     "ADIDAS Men Hispana Grey Sandals"
+    ]
+   }
+  },
+  {
+   "query": "tìm xăng đan màu nâu cho nam",
+   "kind": "sandal",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 41,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Enroute Men Brown Sandals"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Enroute Men Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Enroute Men Brown Sandals"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Enroute Men Brown Sandals"
+    ]
+   }
+  },
+  {
+   "query": "có sandal nữ màu nâu không",
+   "kind": "sandal",
+   "color": "brown",
+   "gender": "Women",
+   "n_relevant": 3,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Timberland Women Brown Sandals",
+     "Crocs Unisex Crocband Khaki Sandal",
+     "Warner Bros Kids Unisex TJ Playlogs Brown Sandals"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Timberland Women Brown Sandals",
+     "Crocs Unisex Crocband Khaki Sandal",
+     "Warner Bros Kids Unisex TJ Playlogs Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Timberland Women Brown Sandals",
+     "Warner Bros Kids Unisex TJ Playlogs Brown Sandals",
+     "Hush Puppies Unisex Slip on Brown Floaters"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Timberland Women Brown Sandals",
+     "Warner Bros Kids Unisex TJ Playlogs Brown Sandals",
+     "Hush Puppies Unisex Slip on Brown Floaters"
+    ]
+   }
+  },
+  {
+   "query": "sandal nam",
+   "kind": "sandal",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 144,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Sandal",
+     "Ganuchi Men Brown Sandal",
+     "Arrow Men Black Sandals"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Sandal",
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Alumin Sandal"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Sandal",
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Alumin Sandal"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Ganuchi Men Brown Sandal",
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Alumin Sandal"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua sandal màu đen",
+   "kind": "sandal",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 73,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Alumin Sandal",
+     "ADIDAS Men Black Cobalt Sandal"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Alumin Sandal",
+     "Puma Men Black Floater"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Alumin Sandal",
+     "Puma Men Black Floater"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Alumin Sandal",
+     "Puma Men Black Floater"
+    ]
+   }
+  },
+  {
+   "query": "xăng đan",
+   "kind": "sandal",
+   "color": null,
+   "gender": null,
+   "n_relevant": 169,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Sandals",
+     "Puma Men Black Floater"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Sandals",
+     "Arrow Men Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Sandals",
+     "Arrow Men Brown Sandals"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Sandals",
+     "Arrow Men Brown Sandals"
+    ]
+   }
+  },
+  {
+   "query": "dép tông xanh dương",
+   "kind": "flipflop",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 28,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Catwalk Women Blue Shoes",
+     "Ganuchi Men Blue Shoes",
+     "ID Men Blue Shoes"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Catwalk Women Blue Shoes",
+     "Ganuchi Men Blue Shoes",
+     "Nike Men Blue Flip Flops"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Nike Men Blue Flip Flops",
+     "ADIDAS Women Blue Flip Flops",
+     "Lotto Men Blue Flip Flops"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Nike Men Blue Flip Flops",
+     "ADIDAS Women Blue Flip Flops",
+     "Lotto Men Blue Flip Flops"
+    ]
+   }
+  },
+  {
+   "query": "tìm dép lê màu đen cho nam",
+   "kind": "flipflop",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 28,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Sandals",
+     "Puma Men Black Floater"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "Lotto Men Black Shoes",
+     "ADIDAS Men Black Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "Ganuchi Men Casual Black Slipper",
+     "Numero Uno Men Casual Black Slipper",
+     "Fila Men Black Flip Flops"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.5,
+    "top3": [
+     "Ganuchi Men Casual Black Slipper",
+     "Numero Uno Men Casual Black Slipper",
+     "Fila Men Black Flip Flops"
+    ]
+   }
+  },
+  {
+   "query": "có dép lê nam màu tím không",
+   "kind": "flipflop",
+   "color": "purple",
+   "gender": "Men",
+   "n_relevant": 2,
+   "old": {
+    "n": 5,
+    "p": 0.4,
+    "top3": [
+     "Nike Men's Mercurial Purple Shoe",
+     "ADIDAS Men Blue ADIDAS Tread Slippers",
+     "Converse Men Rainbow Purple Flip Flop"
+    ]
+   },
+   "old_div": {
+    "n": 5,
+    "p": 0.4,
+    "top3": [
+     "Nike Men's Mercurial Purple Shoe",
+     "ADIDAS Men Blue ADIDAS Tread Slippers",
+     "Converse Men Rainbow Purple Flip Flop"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Converse Men Rainbow Purple Flip Flop",
+     "ADIDAS Men Blue ADIDAS Tread Slippers",
+     "Ganuchi Men Casual Black Slipper"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Converse Men Rainbow Purple Flip Flop",
+     "ADIDAS Men Blue ADIDAS Tread Slippers",
+     "Ganuchi Men Casual Black Slipper"
+    ]
+   }
+  },
+  {
+   "query": "dép tông nam",
+   "kind": "flipflop",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 92,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Sandals",
+     "Puma Men Black Floater"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Puma Men Black Floater"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Ganuchi Men Casual Black Slipper",
+     "Numero Uno Men Casual Black Slipper",
+     "Nike Men Blue Flip Flops"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Ganuchi Men Casual Black Slipper",
+     "Numero Uno Men Casual Black Slipper",
+     "Nike Men Blue Flip Flops"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua dép lê màu nâu",
+   "kind": "flipflop",
+   "color": "brown",
+   "gender": null,
+   "n_relevant": 14,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Brown Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Enroute Men Brown Sandals"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Brown Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Vans Men Brown Shoes"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Lotto Men Brown Flip Flops",
+     "Playboy Men Brown Flip Flops",
+     "Gas Men Brown & Blue Flip Flops"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Lotto Men Brown Flip Flops",
+     "Playboy Men Brown Flip Flops",
+     "Gas Men Brown & Blue Flip Flops"
+    ]
+   }
+  },
+  {
+   "query": "dép tông",
+   "kind": "flipflop",
+   "color": null,
+   "gender": null,
+   "n_relevant": 137,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Black Sandals",
+     "Puma Men Black Floater"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Arrow Men Black Sandals",
+     "ADIDAS Men Casual Brown Sandals",
+     "Puma Men Black Floater"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Ganuchi Men Casual Black Slipper",
+     "Numero Uno Men Casual Black Slipper",
+     "Nike Men Blue Flip Flops"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Ganuchi Men Casual Black Slipper",
+     "Numero Uno Men Casual Black Slipper",
+     "Nike Men Blue Flip Flops"
+    ]
+   }
+  },
+  {
+   "query": "mũ lưỡi trai đen",
+   "kind": "cap",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 80,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Puma Men Black Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   }
+  },
+  {
+   "query": "tìm mũ lưỡi trai màu xanh navy cho nam",
+   "kind": "cap",
+   "color": "blue",
+   "gender": "Men",
+   "n_relevant": 69,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Blue Cap",
+     "Arrow Men Navy Blue Cap",
+     "Lee Men Navy Blue Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Blue Cap",
+     "Arrow Men Navy Blue Cap",
+     "Lee Men Navy Blue Cap"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Blue Cap",
+     "Arrow Men Navy Blue Cap",
+     "Lee Men Navy Blue Cap"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Men Blue Cap",
+     "Arrow Men Navy Blue Cap",
+     "Lee Men Navy Blue Cap"
+    ]
+   }
+  },
+  {
+   "query": "có nón kết nam màu đỏ không",
+   "kind": "cap",
+   "color": "red",
+   "gender": "Men",
+   "n_relevant": 31,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Red Cap",
+     "Arrow Men Red Cap",
+     "Basics Men Red Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Red Cap",
+     "Arrow Men Red Cap",
+     "Basics Men Red Cap"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Red Cap",
+     "Arrow Men Red Cap",
+     "Basics Men Red Cap"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Red Cap",
+     "Arrow Men Red Cap",
+     "Basics Men Red Cap"
+    ]
+   }
+  },
+  {
+   "query": "mũ lưỡi trai nữ",
+   "kind": "cap",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 168,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Unisex Black Cap",
+     "ADIDAS Unisex Black Cap",
+     "ADIDAS Unisex Black Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Unisex Black Cap",
+     "ADIDAS Unisex Black Cap",
+     "Puma Unisex Black Cap"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Unisex Black Cap",
+     "ADIDAS Unisex Black Cap",
+     "Puma Unisex Black Cap"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Unisex Black Cap",
+     "ADIDAS Unisex Black Cap",
+     "Puma Unisex Black Cap"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua mũ lưỡi trai màu đen",
+   "kind": "cap",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 80,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Puma Men Black Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   }
+  },
+  {
+   "query": "mũ lưỡi trai",
+   "kind": "cap",
+   "color": null,
+   "gender": null,
+   "n_relevant": 283,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Puma Men Black Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Men Black Cap",
+     "Puma Men Black Cap",
+     "Arrow Men Black Cap"
+    ]
+   }
+  },
+  {
+   "query": "mũ rộng vành đen",
+   "kind": "hat",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 2,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Timberland Unisex Casual Black Skull Caps",
+     "ADIDAS Unisex Beanie Black Skull Caps",
+     "Nike Men Black Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Timberland Unisex Casual Black Skull Caps",
+     "ADIDAS Unisex Beanie Black Skull Caps",
+     "Nike Men Black Cap"
+    ]
+   },
+   "new_title": {
+    "n": 7,
+    "p": 0.0,
+    "top3": [
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat"
+    ]
+   },
+   "new": {
+    "n": 7,
+    "p": 0.0,
+    "top3": [
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua mũ rộng vành màu đen",
+   "kind": "hat",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 2,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Timberland Unisex Casual Black Skull Caps",
+     "ADIDAS Unisex Beanie Black Skull Caps",
+     "Nike Men Black Cap"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Timberland Unisex Casual Black Skull Caps",
+     "ADIDAS Unisex Beanie Black Skull Caps",
+     "Nike Men Black Cap"
+    ]
+   },
+   "new_title": {
+    "n": 7,
+    "p": 0.0,
+    "top3": [
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat"
+    ]
+   },
+   "new": {
+    "n": 7,
+    "p": 0.0,
+    "top3": [
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat"
+    ]
+   }
+  },
+  {
+   "query": "mũ rộng vành",
+   "kind": "hat",
+   "color": null,
+   "gender": null,
+   "n_relevant": 3,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Timberland Unisex Casual Black Skull Caps",
+     "ADIDAS Unisex Beanie Black Skull Caps",
+     "Timberland Unisex Casual Red Skull Caps"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Timberland Unisex Casual Black Skull Caps",
+     "ADIDAS Unisex Beanie Black Skull Caps",
+     "Timberland Unisex Casual Red Skull Caps"
+    ]
+   },
+   "new_title": {
+    "n": 7,
+    "p": 0.0,
+    "top3": [
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat"
+    ]
+   },
+   "new": {
+    "n": 7,
+    "p": 0.0,
+    "top3": [
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat",
+     "Flying Machine Men Black Hat"
+    ]
+   }
+  },
+  {
+   "query": "balo nâu",
+   "kind": "backpack",
+   "color": "brown",
+   "gender": null,
+   "n_relevant": 3,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Murcia Women Brown Handbag",
+     "Murcia Women Brown Handbag",
+     "Murcia Women Brown Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Murcia Women Brown Handbag",
+     "Baggit Women Brown Handbag",
+     "Kiara Women Brown Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "American Tourister Unisex Brown Backpack",
+     "American Tourister Unisex Brown Backpack",
+     "OTLS Unisex Mustard Brown Backpack"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "American Tourister Unisex Brown Backpack",
+     "American Tourister Unisex Brown Backpack",
+     "Newfeel Brown 22L Bag"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua balo màu xanh dương",
+   "kind": "backpack",
+   "color": "blue",
+   "gender": null,
+   "n_relevant": 19,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Murcia Women Blue Handbag",
+     "Kiara Women Blue Handbag",
+     "Kiara Women Blue Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Murcia Women Blue Handbag",
+     "Kiara Women Blue Handbag",
+     "Baggit Women Grey Bag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Puma Unisex Blue Backpack",
+     "Wildcraft Unisex Blue Backpack",
+     "ADIDAS Unisex Blue Backpack"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Puma Unisex Blue Backpack",
+     "Wildcraft Unisex Blue Backpack",
+     "ADIDAS Unisex Blue Backpack"
+    ]
+   }
+  },
+  {
+   "query": "balo",
+   "kind": "backpack",
+   "color": null,
+   "gender": null,
+   "n_relevant": 95,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Brown Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Unisex Black Backpack",
+     "ADIDAS Unisex Black Backpack",
+     "Puma Unisex Black Backpack"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Unisex Black Backpack",
+     "ADIDAS Unisex Black Backpack",
+     "Puma Unisex Black Backpack"
+    ]
+   }
+  },
+  {
+   "query": "túi du lịch đen",
+   "kind": "other_bag",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 48,
+   "old": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Fastrack Men Black Gym Bag",
+     "Fastrack Men Black Gym Bag",
+     "ADIDAS Unisex Black Laptop Sleeve"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Bag",
+     "Murcia Women Black Laptop Bag",
+     "Fastrack Men Black Gym Bag"
+    ]
+   }
+  },
+  {
+   "query": "tìm túi du lịch màu nâu cho nam",
+   "kind": "other_bag",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 12,
+   "old": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Basics Men Brown Messenger Bag",
+     "Wrangler Men Mustard Canvas Bag",
+     "American Tourister Unisex Brown Backpack"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Basics Men Brown Messenger Bag",
+     "Wrangler Men Mustard Canvas Bag",
+     "American Tourister Unisex Brown Backpack"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "Fastrack Men Black Gym Bag",
+     "ADIDAS Unisex Black Laptop Sleeve",
+     "OTLS Unisex Blue Gym Bag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Basics Men Brown Messenger Bag",
+     "Wrangler Men Chocolate Canvas Bag",
+     "Paridhan Unisex Brown Duffle Bag"
+    ]
+   }
+  },
+  {
+   "query": "túi du lịch nam",
+   "kind": "other_bag",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 103,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Nike Unisex Black Backpack",
+     "ADIDAS Unisex Black Backpack",
+     "Puma Unisex Black Backpack"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "Nike Unisex Black Backpack",
+     "ADIDAS Unisex Black Backpack",
+     "Puma Unisex Black Backpack"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "Fastrack Men Black Gym Bag",
+     "ADIDAS Unisex Black Laptop Sleeve",
+     "OTLS Unisex Blue Gym Bag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Bag",
+     "Basics Men Brown Messenger Bag",
+     "Fastrack Unisex Blue Bag"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua túi du lịch màu xanh lá cây",
+   "kind": "other_bag",
+   "color": "green",
+   "gender": null,
+   "n_relevant": 12,
+   "old": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Baggit Green Handbag",
+     "Baggit Women Green Bag",
+     "Murcia Women Casual Green Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.1,
+    "top3": [
+     "Baggit Green Handbag",
+     "Murcia Women Casual Green Handbag",
+     "Lino Perros Women Green Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.0,
+    "top3": [
+     "OTLS Unisex Blue Gym Bag",
+     "Fastrack Men Black Gym Bag",
+     "Footloose Unisex Jump Duffle Blue Travel Bag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Men Olive Canvas Bag",
+     "Lee Unisex Casual Olive Bag",
+     "Skybags Unisex Green Duffle Bag"
+    ]
+   }
+  },
+  {
+   "query": "túi laptop",
+   "kind": "other_bag",
+   "color": null,
+   "gender": null,
+   "n_relevant": 109,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Murcia Women Black Laptop Bag",
+     "Cabarelli Men Black Laptop Bag",
+     "Cabarelli Men Black Laptop Bag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Murcia Women Black Laptop Bag",
+     "Cabarelli Men Black Laptop Bag",
+     "United Colors of Benetton Men Black Laptop Bag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "ADIDAS Unisex Black Laptop Sleeve",
+     "ADIDAS Unisex Black Laptop Sleeve",
+     "Belkin Unisex Dash Laptop 16"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Murcia Women Black Laptop Bag",
+     "Cabarelli Men Black Laptop Bag",
+     "United Colors of Benetton Men Black Laptop Bag"
+    ]
+   }
+  },
+  {
+   "query": "túi xách đen",
+   "kind": "handbag",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 58,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   }
+  },
+  {
+   "query": "tìm túi xách màu đen cho nữ",
+   "kind": "handbag",
+   "color": "black",
+   "gender": "Women",
+   "n_relevant": 58,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   }
+  },
+  {
+   "query": "có túi xách nữ màu hồng không",
+   "kind": "handbag",
+   "color": "pink",
+   "gender": "Women",
+   "n_relevant": 17,
+   "old": {
+    "n": 10,
+    "p": 0.8,
+    "top3": [
+     "ADIDAS Women Pink Handbag",
+     "Stoln Women Pink Handbag",
+     "Wildcraft Women Pink Backpack"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.7,
+    "top3": [
+     "ADIDAS Women Pink Handbag",
+     "Stoln Women Pink Handbag",
+     "Wildcraft Women Pink Backpack"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Women Pink Handbag",
+     "Stoln Women Pink Handbag",
+     "Murcia Women Pink Kate Handbag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "ADIDAS Women Pink Handbag",
+     "Stoln Women Pink Handbag",
+     "Murcia Women Pink Kate Handbag"
+    ]
+   }
+  },
+  {
+   "query": "túi xách nữ",
+   "kind": "handbag",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 260,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua túi xách màu nâu",
+   "kind": "handbag",
+   "color": "brown",
+   "gender": null,
+   "n_relevant": 48,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Murcia Women Brown Handbag",
+     "Murcia Women Brown Handbag",
+     "Murcia Women Brown Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Murcia Women Brown Handbag",
+     "Baggit Women Brown Handbag",
+     "Kiara Women Brown Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Murcia Women Brown Handbag",
+     "Baggit Women Brown Handbag",
+     "Kiara Women Brown Handbag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Murcia Women Brown Handbag",
+     "Baggit Women Brown Handbag",
+     "Kiara Women Brown Handbag"
+    ]
+   }
+  },
+  {
+   "query": "túi xách",
+   "kind": "handbag",
+   "color": null,
+   "gender": null,
+   "n_relevant": 261,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.9,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Nike Women Black Handbag",
+     "Puma Women Black Handbag",
+     "Murcia Women Black Handbag"
+    ]
+   }
+  },
+  {
+   "query": "thắt lưng be",
+   "kind": "belt",
+   "color": "beige",
+   "gender": null,
+   "n_relevant": 4,
+   "old": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Pieces Women Beige Belt",
+     "Lino Perros Women Camel Belt",
+     "Baggit Women Ditto Taj Beige Belt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Pieces Women Beige Belt",
+     "Lino Perros Women Camel Belt",
+     "Baggit Women Ditto Taj Beige Belt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Pieces Women Beige Belt",
+     "Lino Perros Women Camel Belt",
+     "Baggit Women Ditto Taj Beige Belt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.4,
+    "top3": [
+     "Pieces Women Beige Belt",
+     "Lino Perros Women Camel Belt",
+     "Baggit Women Ditto Taj Beige Belt"
+    ]
+   }
+  },
+  {
+   "query": "tìm thắt lưng màu đen cho nữ",
+   "kind": "belt",
+   "color": "black",
+   "gender": "Women",
+   "n_relevant": 12,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "Stoln Women Black Belt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "United Colors of Benetton Women Black Belt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "United Colors of Benetton Women Black Belt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "United Colors of Benetton Women Black Belt"
+    ]
+   }
+  },
+  {
+   "query": "có thắt lưng nam màu nâu không",
+   "kind": "belt",
+   "color": "brown",
+   "gender": "Men",
+   "n_relevant": 24,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Belt",
+     "Turtle Men Brown Belt",
+     "Peter England Men Brown Belt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Belt",
+     "Turtle Men Brown Belt",
+     "Peter England Men Brown Belt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Belt",
+     "Turtle Men Brown Belt",
+     "Peter England Men Brown Belt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Arrow Men Brown Belt",
+     "Turtle Men Brown Belt",
+     "Peter England Men Brown Belt"
+    ]
+   }
+  },
+  {
+   "query": "thắt lưng nữ",
+   "kind": "belt",
+   "color": null,
+   "gender": "Women",
+   "n_relevant": 32,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "Stoln Women Black Belt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "Lino Perros Women Brown Belt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "Lino Perros Women Brown Belt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Stoln Women Black Belt",
+     "Lino Perros Women Brown Belt"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua thắt lưng màu đen",
+   "kind": "belt",
+   "color": "black",
+   "gender": null,
+   "n_relevant": 47,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Fastrack Men Black Belt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Fastrack Men Black Belt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Fastrack Men Black Belt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Fastrack Men Black Belt"
+    ]
+   }
+  },
+  {
+   "query": "thắt lưng",
+   "kind": "belt",
+   "color": null,
+   "gender": null,
+   "n_relevant": 100,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Fastrack Men Black Belt"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Basics Men White Belt"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Basics Men White Belt"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Wrangler Women Black Belt",
+     "Arrow Men Black Belt",
+     "Basics Men White Belt"
+    ]
+   }
+  },
+  {
+   "query": "kính mát tím",
+   "kind": "sunglasses",
+   "color": "purple",
+   "gender": null,
+   "n_relevant": 6,
+   "old": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Fastrack Women Purple Sunglasses",
+     "Vogue Women Purple Sunglasses",
+     "Fastrack Men Sunglasses P119BR2"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Fastrack Women Purple Sunglasses",
+     "Vogue Women Purple Sunglasses",
+     "Fastrack Men Sunglasses P119BR2"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Fastrack Women Purple Sunglasses",
+     "Vogue Women Purple Sunglasses",
+     "Fastrack Men Sunglasses P119BR2"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "Fastrack Women Purple Sunglasses",
+     "Vogue Women Purple Sunglasses",
+     "Fastrack Men Sunglasses P119BR2"
+    ]
+   }
+  },
+  {
+   "query": "tìm kính mát màu đen cho nam",
+   "kind": "sunglasses",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 30,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Fastrack Men Black Sunglasses",
+     "Polaroid Men Sunglasses"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Fastrack Men Black Sunglasses"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Fastrack Men Black Sunglasses"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Fastrack Men Black Sunglasses"
+    ]
+   }
+  },
+  {
+   "query": "có kính mát nam màu đen không",
+   "kind": "sunglasses",
+   "color": "black",
+   "gender": "Men",
+   "n_relevant": 30,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Fastrack Men Black Sunglasses",
+     "Polaroid Men Sunglasses"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Fastrack Men Black Sunglasses"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Fastrack Men Black Sunglasses"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Fastrack Men Black Sunglasses"
+    ]
+   }
+  },
+  {
+   "query": "kính râm nam",
+   "kind": "sunglasses",
+   "color": null,
+   "gender": "Men",
+   "n_relevant": 94,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Fastrack Men Black Sunglasses",
+     "Polaroid Men Sunglasses"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Idee Men Brown Sunglasses"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Idee Men Brown Sunglasses"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Idee Men Brown Sunglasses"
+    ]
+   }
+  },
+  {
+   "query": "mình muốn mua kính râm màu nâu",
+   "kind": "sunglasses",
+   "color": "brown",
+   "gender": null,
+   "n_relevant": 44,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Idee Men Brown Sunglasses",
+     "Fastrack Women Brown Sunglasses",
+     "Oakley Men Brown Sunglasses"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Idee Men Brown Sunglasses",
+     "Fastrack Women Brown Sunglasses",
+     "Oakley Men Brown Sunglasses"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Idee Men Brown Sunglasses",
+     "Fastrack Women Brown Sunglasses",
+     "Oakley Men Brown Sunglasses"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Idee Men Brown Sunglasses",
+     "Fastrack Women Brown Sunglasses",
+     "Oakley Men Brown Sunglasses"
+    ]
+   }
+  },
+  {
+   "query": "kính râm",
+   "kind": "sunglasses",
+   "color": null,
+   "gender": null,
+   "n_relevant": 135,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Fastrack Men Black Sunglasses",
+     "Polaroid Men Sunglasses"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Idee Men Brown Sunglasses"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Idee Men Brown Sunglasses"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Fastrack Men Sunglasses",
+     "Polaroid Men Sunglasses",
+     "Idee Men Brown Sunglasses"
+    ]
+   }
+  },
+  {
+   "query": "áo khoác màu xanh lá cây",
+   "kind": "jacket",
+   "color": "green",
+   "gender": null,
+   "user_reported": true,
+   "n_relevant": 2,
+   "old": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Just Natural Men Olive Jacket",
+     "Reid & Taylor Men Semi Formal Olive Blazer",
+     "Just Natural Men Military Shade Rain Jacket"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Just Natural Men Olive Jacket",
+     "Reid & Taylor Men Semi Formal Olive Blazer",
+     "Just Natural Men Military Shade Rain Jacket"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Just Natural Men Olive Jacket",
+     "Just Natural Men Military Shade Rain Jacket",
+     "ADIDAS Men Solid Blue Jacket"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "Just Natural Men Olive Jacket",
+     "Just Natural Men Military Shade Rain Jacket",
+     "ADIDAS Men Solid Blue Jacket"
+    ]
+   }
+  },
+  {
+   "query": "quần jean nam",
+   "kind": "jeans",
+   "color": null,
+   "gender": "Men",
+   "user_reported": true,
+   "n_relevant": 31,
+   "old": {
+    "n": 10,
+    "p": 0.3,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Nike Men Black Shorts"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.2,
+    "top3": [
+     "ADIDAS Men Black Shorts",
+     "Nike Men Black Shorts",
+     "Proline Men Blue Shorts"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "Flying Machine Men Blue Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "French Connection Men Black Jeans",
+     "Flying Machine Men Blue Jeans",
+     "Denizen Men Black Jeans"
+    ]
+   }
+  },
+  {
+   "query": "váy đỏ",
+   "kind": "dress",
+   "color": "red",
+   "gender": null,
+   "user_reported": true,
+   "n_relevant": 6,
+   "old": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "French Connection Women Red Dress",
+     "French Connection Women Red Dress",
+     "Tonga Women Printed Red Dress"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "French Connection Women Red Dress",
+     "Tonga Women Printed Red Dress",
+     "Arrow Woman Rima Red Dress"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "French Connection Women Red Dress",
+     "French Connection Women Red Dress",
+     "Tonga Women Printed Red Dress"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 0.6,
+    "top3": [
+     "French Connection Women Red Dress",
+     "French Connection Women Red Dress",
+     "Tonga Women Printed Red Dress"
+    ]
+   }
+  },
+  {
+   "query": "tìm giày",
+   "kind": null,
+   "color": null,
+   "gender": null,
+   "user_reported": true,
+   "n_relevant": 1094,
+   "old": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Catwalk Women Black Heels",
+     "Catwalk Women Black Flats"
+    ]
+   },
+   "old_div": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Catwalk Women Black Sandals",
+     "Lotto Men Black Shoes",
+     "Catwalk Women Brown Sandals"
+    ]
+   },
+   "new_title": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Rocia Women Black Flats",
+     "Lotto Men Black Shoes"
+    ]
+   },
+   "new": {
+    "n": 10,
+    "p": 1.0,
+    "top3": [
+     "Catwalk Women Black Heels",
+     "Enroute Women Black Shoes",
+     "Lotto Men Black Shoes"
+    ]
+   }
+  }
+ ]
+}

@@ -4,7 +4,8 @@
 Nguồn (không sửa file gốc):
 - FPI: `data/build/catalog_clean.parquet` (02_TuanDat/src/scripts/03_clean.py --out data/build).
 - ViMRHP: `msa.rag.data.load_vimrhp()` (bỏ đồng hồ, khử review trùng) + nhãn taxonomy v1 của Trung
-  (`01_Trung/data/vimrhp_taxonomy_v1.csv`: action=exclude → in_scope=0, product_type='out_of_scope').
+  (`01_Trung/data/vimrhp_taxonomy_v1.csv`: action=exclude → in_scope=0, product_type='out_of_scope'), trừ phần phạm vi
+  mở rộng 01/12/2026 (`msa.store.scope`: trang sức, phụ kiện tóc, tất/vớ, khẩu trang → accessory, in_scope=1).
 - ViMRHP không có tên người review (chỉ UserId + cờ Anonymous) → author_name = "Khách hàng Shopee (ẩn danh)".
 - Màu/giới tính ViMRHP suy từ tiêu đề + nhóm con (FPI có sẵn trường) – ghi rõ trong results/data/catalog_build.json.
 
@@ -32,6 +33,7 @@ import pandas as pd  # noqa: E402
 from msa.paths import TRUNG, clean_catalog_path, db_path, results_dir, vimrhp_images_dir  # noqa: E402
 from msa.rag.data import DATA_VERSION, load_vimrhp  # noqa: E402
 from msa.store import db  # noqa: E402
+from msa.store.scope import expanded_sub  # noqa: E402
 from msa.textnorm import strip_accents  # noqa: E402
 
 VIMRHP_TAXONOMY = TRUNG / "data" / "vimrhp_taxonomy_v1.csv"
@@ -90,6 +92,9 @@ def vimrhp_rows(products: list[dict]) -> tuple[list[dict], list[dict], dict]:
         in_scope = 0 if action == "exclude" else 1
         ptype = (t["product_type"] if t is not None else p["product_type"])
         sub = (t["sub_category"] if t is not None and isinstance(t["sub_category"], str) else "unknown")
+        if in_scope == 0 and (new_sub := expanded_sub(p["title"])):  # phạm vi mở rộng 01/12/2026 (msa.store.scope)
+            in_scope, ptype, sub = 1, "accessory", new_sub
+            stats["scope_expanded"] += 1
         has_img = (img_dir / f"{pid}.jpg").exists()
         stats["with_image"] += has_img
         stats["out_of_scope"] += 1 - in_scope

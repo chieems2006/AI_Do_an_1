@@ -90,7 +90,7 @@ class FakeVisual:
 @pytest.fixture()
 def agent(tmp_path, clf):
     from msa.agent.shop_agent import ShopAgent, catalog_frame
-    from msa.api.text_search import TextSearcher
+    from msa.api.product_query import PreciseSearcher
     from msa.rag.grounded import GroundedQA
     from msa.rag.retriever import DummyEmbedder
     from msa.rag.review_retriever import ReviewHybridRetriever
@@ -122,7 +122,7 @@ def agent(tmp_path, clf):
     vis = FakeVisual()
     chat = StubLLM(answer="Chào bạn! Mình có thể giúp bạn tìm giày, áo, mũ, phụ kiện.")
     a = ShopAgent(IntentRouter(clf=clf), svc.con, visual=vis, gate={"tau_v": 0.59, "delta": 0.08}, qa=qa,
-                  searcher=TextSearcher(cat), catalog=cat, llm=chat, breaker=br, log_path=tmp_path / "requests.jsonl")
+                  searcher=PreciseSearcher(cat), catalog=cat, llm=chat, breaker=br, log_path=tmp_path / "requests.jsonl")
     a.vis, a.svc, a.chat = vis, svc, chat
     return a
 

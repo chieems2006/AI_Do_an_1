@@ -1,0 +1,1068 @@
+{
+ "k": 10,
+ "generic_queries": [
+  "tìm giày",
+  "giày",
+  "giày nam",
+  "giày nữ",
+  "giày đen",
+  "giày thể thao",
+  "dép",
+  "áo",
+  "áo nữ",
+  "áo trắng",
+  "áo khoác",
+  "quần",
+  "quần jean",
+  "váy",
+  "mũ",
+  "mũ nữ",
+  "túi",
+  "balo",
+  "kính",
+  "thắt lưng"
+ ],
+ "diversify_params": {
+  "rel_floor": 0.8,
+  "mu": 0.08,
+  "pool_max": 300
+ },
+ "label": "[Thật–tổng hợp] truy vấn tự viết (generic) + tiêu đề SP làm truy vấn; chưa có người đánh giá độ hài lòng",
+ "command": "python eval/eval_search_diversity.py",
+ "runs": [
+  {
+   "catalog": "api_chat",
+   "n_products": 4593,
+   "generic_top10_mean": {
+    "base": {
+     "sub": 1.1,
+     "brand": 5.1,
+     "color": 1.9,
+     "gender": 1.4,
+     "dup_titles": 3.3,
+     "max_sub_share": 0.97
+    },
+    "div": {
+     "sub": 1.4,
+     "brand": 8.2,
+     "color": 4.35,
+     "gender": 2.0,
+     "dup_titles": 0.0,
+     "max_sub_share": 0.88
+    },
+    "score_retention_mean": 0.9767,
+    "score_retention_min": 0.9601
+   },
+   "title_queries": {
+    "base": {
+     "hit@1": 0.8767,
+     "hit@10": 1.0
+    },
+    "div": {
+     "hit@1": 0.8767,
+     "hit@10": 0.9933
+    },
+    "n": 300
+   },
+   "per_query": [
+    {
+     "query": "tìm giày",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 2,
+      "color": 1,
+      "gender": 1,
+      "dup_titles": 6,
+      "max_sub_share": 1.0,
+      "mean_score": 0.24436010000000002
+     },
+     "div": {
+      "n": 10,
+      "sub": 3,
+      "brand": 8,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.5,
+      "mean_score": 0.23593539999999996
+     },
+     "score_retention": 0.9655
+    },
+    {
+     "query": "giày",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 2,
+      "color": 1,
+      "gender": 1,
+      "dup_titles": 6,
+      "max_sub_share": 1.0,
+      "mean_score": 0.24436010000000002
+     },
+     "div": {
+      "n": 10,
+      "sub": 3,
+      "brand": 8,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.5,
+      "mean_score": 0.23593539999999996
+     },
+     "score_retention": 0.9655
+    },
+    {
+     "query": "giày nam",
+     "base": {
+      "n": 10,
+      "sub": 2,
+      "brand": 8,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 1,
+      "max_sub_share": 0.7,
+      "mean_score": 0.23779699999999998
+     },
+     "div": {
+      "n": 10,
+      "sub": 2,
+      "brand": 9,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.6,
+      "mean_score": 0.23195079999999998
+     },
+     "score_retention": 0.9754
+    },
+    {
+     "query": "giày nữ",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 2,
+      "color": 1,
+      "gender": 1,
+      "dup_titles": 6,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2486329
+     },
+     "div": {
+      "n": 10,
+      "sub": 2,
+      "brand": 7,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.6,
+      "mean_score": 0.2387128
+     },
+     "score_retention": 0.9601
+    },
+    {
+     "query": "giày đen",
+     "base": {
+      "n": 10,
+      "sub": 2,
+      "brand": 3,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 4,
+      "max_sub_share": 0.7,
+      "mean_score": 0.3082706
+     },
+     "div": {
+      "n": 10,
+      "sub": 3,
+      "brand": 10,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.4,
+      "mean_score": 0.3056441
+     },
+     "score_retention": 0.9915
+    },
+    {
+     "query": "giày thể thao",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 9,
+      "color": 2,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.36863850000000004
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3650886
+     },
+     "score_retention": 0.9904
+    },
+    {
+     "query": "dép",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 5,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 4,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2075413
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 3,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2034195
+     },
+     "score_retention": 0.9801
+    },
+    {
+     "query": "áo",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 3,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 6,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2852112
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.27435339999999997
+     },
+     "score_retention": 0.9619
+    },
+    {
+     "query": "áo nữ",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 9,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.29308270000000003
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 6,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2905585
+     },
+     "score_retention": 0.9914
+    },
+    {
+     "query": "áo trắng",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 5,
+      "color": 1,
+      "gender": 1,
+      "dup_titles": 3,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3530149
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3450899
+     },
+     "score_retention": 0.9776
+    },
+    {
+     "query": "áo khoác",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 3,
+      "gender": 2,
+      "dup_titles": 1,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3672429
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3612574
+     },
+     "score_retention": 0.9837
+    },
+    {
+     "query": "quần",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 3,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2231474
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 10,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.21997139999999998
+     },
+     "score_retention": 0.9858
+    },
+    {
+     "query": "quần jean",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 3,
+      "max_sub_share": 1.0,
+      "mean_score": 0.30527819999999994
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 10,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.30059579999999997
+     },
+     "score_retention": 0.9847
+    },
+    {
+     "query": "váy",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 7,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2372363
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 7,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.23436390000000001
+     },
+     "score_retention": 0.9879
+    },
+    {
+     "query": "mũ",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 4,
+      "color": 3,
+      "gender": 1,
+      "dup_titles": 3,
+      "max_sub_share": 1.0,
+      "mean_score": 0.31310150000000003
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 5,
+      "gender": 3,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3034545
+     },
+     "score_retention": 0.9692
+    },
+    {
+     "query": "mũ nữ",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 4,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 5,
+      "max_sub_share": 1.0,
+      "mean_score": 0.29924129999999993
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 5,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2898663
+     },
+     "score_retention": 0.9687
+    },
+    {
+     "query": "túi",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 4,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 5,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2940854
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 6,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2839437
+     },
+     "score_retention": 0.9655
+    },
+    {
+     "query": "balo",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 4,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 5,
+      "max_sub_share": 1.0,
+      "mean_score": 0.19416100000000003
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 6,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.18817109999999998
+     },
+     "score_retention": 0.9691
+    },
+    {
+     "query": "kính",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 2,
+      "gender": 2,
+      "dup_titles": 2,
+      "max_sub_share": 1.0,
+      "mean_score": 0.38678880000000004
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 6,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.37910499999999997
+     },
+     "score_retention": 0.9801
+    },
+    {
+     "query": "thắt lưng",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 3,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3514881999999999
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 10,
+      "color": 5,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3442426
+     },
+     "score_retention": 0.9794
+    }
+   ]
+  },
+  {
+   "catalog": "streamlit",
+   "n_products": 5078,
+   "generic_top10_mean": {
+    "base": {
+     "sub": 1.3,
+     "brand": 5.3,
+     "color": 2.05,
+     "gender": 1.45,
+     "dup_titles": 2.55,
+     "max_sub_share": 0.93
+    },
+    "div": {
+     "sub": 1.45,
+     "brand": 8.0,
+     "color": 4.05,
+     "gender": 2.05,
+     "dup_titles": 0.0,
+     "max_sub_share": 0.88
+    },
+    "score_retention_mean": 0.9757,
+    "score_retention_min": 0.9389
+   },
+   "title_queries": {
+    "base": {
+     "hit@1": 0.9033,
+     "hit@10": 1.0
+    },
+    "div": {
+     "hit@1": 0.9033,
+     "hit@10": 0.9967
+    },
+    "n": 300
+   },
+   "per_query": [
+    {
+     "query": "tìm giày",
+     "base": {
+      "n": 10,
+      "sub": 2,
+      "brand": 5,
+      "color": 1,
+      "gender": 1,
+      "dup_titles": 3,
+      "max_sub_share": 0.6,
+      "mean_score": 0.2519968
+     },
+     "div": {
+      "n": 10,
+      "sub": 2,
+      "brand": 8,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.6,
+      "mean_score": 0.2450233
+     },
+     "score_retention": 0.9723
+    },
+    {
+     "query": "giày",
+     "base": {
+      "n": 10,
+      "sub": 2,
+      "brand": 5,
+      "color": 1,
+      "gender": 1,
+      "dup_titles": 3,
+      "max_sub_share": 0.6,
+      "mean_score": 0.2519968
+     },
+     "div": {
+      "n": 10,
+      "sub": 2,
+      "brand": 8,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.6,
+      "mean_score": 0.2450233
+     },
+     "score_retention": 0.9723
+    },
+    {
+     "query": "giày nam",
+     "base": {
+      "n": 10,
+      "sub": 3,
+      "brand": 7,
+      "color": 3,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 0.7,
+      "mean_score": 0.11989409999999998
+     },
+     "div": {
+      "n": 10,
+      "sub": 3,
+      "brand": 9,
+      "color": 4,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 0.5,
+      "mean_score": 0.1185937
+     },
+     "score_retention": 0.9892
+    },
+    {
+     "query": "giày nữ",
+     "base": {
+      "n": 10,
+      "sub": 2,
+      "brand": 6,
+      "color": 3,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 0.8,
+      "mean_score": 0.21589200000000003
+     },
+     "div": {
+      "n": 10,
+      "sub": 2,
+      "brand": 7,
+      "color": 3,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.8,
+      "mean_score": 0.2148323
+     },
+     "score_retention": 0.9951
+    },
+    {
+     "query": "giày đen",
+     "base": {
+      "n": 10,
+      "sub": 2,
+      "brand": 8,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 1,
+      "max_sub_share": 0.9,
+      "mean_score": 0.3292163
+     },
+     "div": {
+      "n": 10,
+      "sub": 3,
+      "brand": 7,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.5,
+      "mean_score": 0.3208194
+     },
+     "score_retention": 0.9745
+    },
+    {
+     "query": "giày thể thao",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 2,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.4106021999999999
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.4072122
+     },
+     "score_retention": 0.9917
+    },
+    {
+     "query": "dép",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 3,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 5,
+      "max_sub_share": 1.0,
+      "mean_score": 0.22699919999999998
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 5,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.22049599999999997
+     },
+     "score_retention": 0.9714
+    },
+    {
+     "query": "áo",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 3,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 4,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3040279
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.29440310000000003
+     },
+     "score_retention": 0.9683
+    },
+    {
+     "query": "áo nữ",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.30861930000000004
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 9,
+      "color": 4,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3068779
+     },
+     "score_retention": 0.9944
+    },
+    {
+     "query": "áo trắng",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 2,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3663719
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 9,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.36018930000000005
+     },
+     "score_retention": 0.9831
+    },
+    {
+     "query": "áo khoác",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 3,
+      "gender": 3,
+      "dup_titles": 1,
+      "max_sub_share": 1.0,
+      "mean_score": 0.38332920000000004
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 3,
+      "gender": 3,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3797974
+     },
+     "score_retention": 0.9908
+    },
+    {
+     "query": "quần",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 5,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 4,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2615269
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 10,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.25342560000000003
+     },
+     "score_retention": 0.969
+    },
+    {
+     "query": "quần jean",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 5,
+      "color": 1,
+      "gender": 2,
+      "dup_titles": 4,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3505037
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 10,
+      "color": 4,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.33862000000000003
+     },
+     "score_retention": 0.9661
+    },
+    {
+     "query": "váy",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 5,
+      "gender": 1,
+      "dup_titles": 1,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2694235
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 9,
+      "color": 7,
+      "gender": 1,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.2659758
+     },
+     "score_retention": 0.9872
+    },
+    {
+     "query": "mũ",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 4,
+      "color": 3,
+      "gender": 1,
+      "dup_titles": 4,
+      "max_sub_share": 1.0,
+      "mean_score": 0.33621179999999995
+     },
+     "div": {
+      "n": 10,
+      "sub": 2,
+      "brand": 8,
+      "color": 4,
+      "gender": 3,
+      "dup_titles": 0,
+      "max_sub_share": 0.8,
+      "mean_score": 0.3162644
+     },
+     "score_retention": 0.9407
+    },
+    {
+     "query": "mũ nữ",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 3,
+      "color": 1,
+      "gender": 1,
+      "dup_titles": 6,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3232557
+     },
+     "div": {
+      "n": 10,
+      "sub": 2,
+      "brand": 7,
+      "color": 5,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 0.8,
+      "mean_score": 0.3035111
+     },
+     "score_retention": 0.9389
+    },
+    {
+     "query": "túi",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 4,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 5,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3200752
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 5,
+      "gender": 3,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3094135
+     },
+     "score_retention": 0.9667
+    },
+    {
+     "query": "balo",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 4,
+      "color": 2,
+      "gender": 1,
+      "dup_titles": 5,
+      "max_sub_share": 1.0,
+      "mean_score": 0.21061490000000002
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 8,
+      "color": 5,
+      "gender": 3,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.20427430000000002
+     },
+     "score_retention": 0.9699
+    },
+    {
+     "query": "kính",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 6,
+      "color": 2,
+      "gender": 2,
+      "dup_titles": 1,
+      "max_sub_share": 1.0,
+      "mean_score": 0.4246473
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 5,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.41795670000000007
+     },
+     "score_retention": 0.9842
+    },
+    {
+     "query": "thắt lưng",
+     "base": {
+      "n": 10,
+      "sub": 1,
+      "brand": 7,
+      "color": 3,
+      "gender": 2,
+      "dup_titles": 2,
+      "max_sub_share": 1.0,
+      "mean_score": 0.3897364
+     },
+     "div": {
+      "n": 10,
+      "sub": 1,
+      "brand": 9,
+      "color": 5,
+      "gender": 2,
+      "dup_titles": 0,
+      "max_sub_share": 1.0,
+      "mean_score": 0.38475360000000003
+     },
+     "score_retention": 0.9872
+    }
+   ]
+  }
+ ]
+}

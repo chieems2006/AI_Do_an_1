@@ -352,6 +352,170 @@ class GroundedQA:
                           llm_attempts=attempts)
 
 
+SUMMARY_VERSION = "rag_summary_v2.1"
+SUMMARY_KEY = "__tom_tat_khach_quan__"   # khoá cache trả lời (xoá cùng cache của SP khi review đổi)
+SUMMARY_GROUPS = [("uu_diem", "Ưu điểm"), ("nhuoc_diem", "Nhược điểm"), ("trai_chieu", "Ý kiến trái chiều")]
+
+
+def review_stats(con: Any, product_id: str) -> dict:
+    """Thống kê review bằng CODE (không LLM): số review, điểm TB, phân bố sao, tỉ lệ ≥ 4★ / ≤ 2★."""
+    rows = con.execute("SELECT rating, COUNT(*) FROM reviews WHERE product_id=? AND is_deleted=0 GROUP BY rating",
+                       (product_id,)).fetchall()
+    dist = {s: 0 for s in range(1, 6)}
+    for r, n in rows:
+        dist[int(r)] = int(n)
+    n = sum(dist.values())
+    avg = round(sum(s * c for s, c in dist.items()) / n, 2) if n else None
+    return {"n": n, "avg": avg, "dist": dist, "pos_share": round((dist[4] + dist[5]) / n, 3) if n else None,
+            "neg_share": round((dist[1] + dist[2]) / n, 3) if n else None}
+
+
+def balanced_reviews(con: Any, product_id: str, limit: int = 24) -> list[dict]:
+    """Chọn ≤ limit review CÂN BẰNG theo số sao (mỗi mức sao lấy theo tỉ lệ, tối thiểu 2 nếu có), ưu tiên review dài
+    (nhiều thông tin) rồi mới nhất – để bản tóm tắt nghe đủ hai phía chứ không chỉ phía đông hơn."""
+    rows = [dict(r) for r in con.execute(
+        "SELECT review_id, product_id, author_name, rating, text, created_at FROM reviews "
+        "WHERE product_id=? AND is_deleted=0 ORDER BY length(text) DESC, created_at DESC", (product_id,))]
+    if len(rows) <= limit:
+        return rows
+    by = {s: [r for r in rows if r["rating"] == s] for s in range(1, 6)}
+    quota = {s: min(len(v), max(2, round(limit * len(v) / len(rows)))) for s, v in by.items()}
+    while sum(quota.values()) > limit:  # bớt ở mức sao đông nhất
+        s = max(quota, key=lambda x: (quota[x], x))
+        quota[s] -= 1
+    picked = [r for s in range(1, 6) for r in by[s][: quota[s]]]
+    return sorted(picked, key=lambda r: r["created_at"] or "", reverse=True)
+
+
+def _parse_json(text: str) -> dict | None:
+    import json
+
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        return None
+    try:
+        obj = json.loads(m.group(0))
+    except ValueError:
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
+def guard_summary(obj: dict, valid_ids: set[str]) -> tuple[dict, dict]:
+    """Giữ ý có ≥ 1 review_id hợp lệ (bỏ mã sai); bỏ con số do LLM tự đưa (thống kê là việc của code)."""
+    out, dropped = {}, []
+    for key, _ in SUMMARY_GROUPS:
+        kept = []
+        for it in (obj.get(key) or [])[:5]:
+            if not isinstance(it, dict):
+                continue
+            ids = [str(i).strip(" []") for i in (it.get("ids") or [])]
+            good = list(dict.fromkeys(i for i in ids if i in valid_ids))
+            text = re.sub(r"\s*\[[^\]]*\]", "", str(it.get("y") or "")).strip()
+            if good and text:
+                kept.append({"y": text, "ids": good})
+            else:
+                dropped.append(text or str(it)[:80])
+        out[key] = kept
+    tt = str(obj.get("tom_tat") or "").strip()
+    out["tom_tat"] = "" if re.search(r"\d", tt) else re.sub(r"\s*\[[^\]]*\]", "", tt)
+    return out, {"dropped": dropped, "n_kept": sum(len(out[k]) for k, _ in SUMMARY_GROUPS)}
+
+
+def extractive_summary(reviews: list[dict], n: int = 2) -> dict:
+    """Không có LLM: trích nguyên văn review khen (≥ 4★) và chê (≤ 2★) dài nhất – không diễn giải."""
+    pos = [r for r in reviews if r["rating"] >= 4][:n]
+    neg = [r for r in reviews if r["rating"] <= 2][:n]
+    cut = lambda t: (t[:180] + "…") if len(t) > 180 else t  # noqa: E731
+    return {"uu_diem": [{"y": f"“{cut(r['text'])}”", "ids": [r["review_id"]]} for r in pos],
+            "nhuoc_diem": [{"y": f"“{cut(r['text'])}”", "ids": [r["review_id"]]} for r in neg],
+            "trai_chieu": [], "tom_tat": ""}
+
+
+def _summary_answer(s: dict, stats: dict, order: list[str], mode: str) -> str:
+    num = {rid: i + 1 for i, rid in enumerate(order)}
+    lines = []
+    if mode == "extractive":
+        lines.append(EXTRACTIVE_INTRO.replace("liên quan nhất", "khen và chê tiêu biểu"))
+    elif s.get("tom_tat"):
+        lines.append(s["tom_tat"])
+    for key, lab in SUMMARY_GROUPS:
+        if s.get(key):
+            lines.append(f"\n**{lab}**")
+            for it in s[key]:
+                k = len(it["ids"])
+                lines.append(f"- {it['y']} ({k} review) " + "".join(f"[{num[i]}]" for i in it["ids"]))
+    if not any(s.get(k) for k, _ in SUMMARY_GROUPS):
+        lines.append("Các review hiện có chưa đủ nội dung để tóm tắt ưu / nhược điểm.")
+    return "\n".join(lines).strip()
+
+
+def _summarize(self: "GroundedQA", product_id: str, use_cache: bool = True, force_mode: str | None = None,
+               limit: int = 24) -> dict:
+    """Tóm tắt KHÁCH QUAN về SP từ review: thống kê bằng code + ưu / nhược / trái chiều có trích review_id.
+
+    1 lời gọi LLM (JSON), cache theo SP (tự xoá khi review đổi); hết quota / lỗi → trích xuất nguyên văn khen & chê.
+    """
+    t0 = time.perf_counter()
+    con = self.get_con()
+    row = con.execute("SELECT * FROM products WHERE product_id = ?", (product_id,)).fetchone()
+    if row is None:
+        return self._resp(t0, route="summary", answer=f"Không tìm thấy sản phẩm {product_id}.", label="system",
+                          refused=True, mode="error")
+    product = dict(row)
+    stats = review_stats(con, product_id)
+    items = [{"product_id": product_id, "title": product["title"]}]
+    if stats["n"] == 0:
+        return self._resp(t0, route="summary", answer=NO_REVIEW_MSG, label="system", refused=True, mode="no_reviews",
+                          items=items, stats=stats)
+    variant = f"{self._llm_name(self.llm) if self.llm else 'none'}|{SUMMARY_VERSION}|n{limit}"
+    if use_cache and self.answer_cache and force_mode is None:
+        hit = self.answer_cache.get(product_id, SUMMARY_KEY, variant)
+        if hit:
+            return self._resp(t0, **{**hit, "cached": True, "request_id": uuid.uuid4().hex, "stats": stats})
+    revs = balanced_reviews(con, product_id, limit)
+    by_id = {r["review_id"]: r for r in revs}
+    common = {"route": "summary", "items": items, "contexts": list(by_id), "stats": stats, "n_used": len(revs)}
+    attempts, summary, mode, gmeta, meta, key = [], None, "extractive", None, None, None
+    llm = self.llm
+    if force_mode != "extractive" and llm is not None and not self.breaker.is_open():
+        ctx = "\n".join(f"[{r['review_id']}] ({r['rating']}★) {r['text'][:400]}" for r in revs)
+        prompt = self.blocks["summary_user"].format(title=product["title"], k=len(revs), n_reviews=stats["n"],
+                                                    contexts=ctx)
+        kw = {**self.gen_kw, "max_output_tokens": 900, "json_mode": True}
+        res = llm.generate(prompt, system=self.blocks["summary_system"], **kw)
+        meta = {k: res.get(k) for k in ("cached", "tokens_in", "tokens_out", "latency_ms", "error", "source")}
+        meta["llm"] = self._llm_name(llm)
+        attempts.append(meta)
+        obj = None if (res.get("error") or res.get("source") == "fallback") else _parse_json(res.get("answer", ""))
+        if obj is None:
+            if res.get("error") or res.get("source") == "fallback":
+                self.breaker.record_failure(str(res.get("error")))
+        else:
+            self.breaker.record_success()
+            summary, gmeta = guard_summary(obj, set(by_id))
+            gmeta["raw_answer"] = res.get("answer")
+            mode = "llm"
+            key = llm.cache_key(prompt, self.blocks["summary_system"], kw) if hasattr(llm, "cache_key") else None
+    elif llm is not None and force_mode != "extractive":
+        attempts.append({"llm": self._llm_name(llm), "skipped": "circuit_open"})
+    if summary is None:
+        summary = extractive_summary(revs)
+    order = list(dict.fromkeys(i for k, _ in SUMMARY_GROUPS for it in summary[k] for i in it["ids"]))
+    cites = self._citations(order, by_id, {})
+    if mode == "extractive":
+        for c in cites:
+            c["excerpt"] = by_id[c["review_id"]]["text"][:220]
+    out = self._resp(t0, **common, answer=_summary_answer(summary, stats, order, mode), citations=cites, mode=mode,
+                     summary=summary, llm=meta, guard=gmeta, llm_attempts=attempts)
+    if self.answer_cache and mode == "llm":
+        self.answer_cache.put(product_id, SUMMARY_KEY, {k: v for k, v in out.items() if k not in ("latency_ms", "request_id")},
+                              variant=variant, llm_key=key)
+    return out
+
+
+GroundedQA.summarize = _summarize
+
+
 def format_citation(c: dict) -> str:
     """Dạng hiển thị: Tên người review – ID – số sao – trích đoạn."""
     stars = "★" * int(c.get("rating") or 0)
